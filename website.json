@@ -33,16 +33,16 @@
       {
         "route": "/",
         "name": "Home",
-        "purpose": "Introduce the brand, show the modern lawn-care promise, push visitors to text for a quote, and route visitors to services, about, and contact.",
+        "purpose": "Show the work with a scroll tour of one yard, then get the visitor to ask for a quote.",
         "sections": [
-          "Interactive lawn hero",
-          "Visual showcase",
-          "Problem-first service preview",
-          "Quote visit process",
+          "Yard tour",
+          "Services",
+          "Before and after",
+          "How a quote works",
           "Owner note",
-          "Trust and service standard",
+          "Spring sign-up (winter only)",
           "FAQ",
-          "Final text-for-quote CTA"
+          "Quote form"
         ]
       },
       {
@@ -136,34 +136,34 @@
     "inkMuted": "#7a807a",
     "line": "#e2e0d6",
     "grass": "#7cb342",
-    "heroBadge": "Bradford/BWG only",
-    "heroTitle": "Modern Lawn Care In Bradford",
-    "heroEmphasis": "with a clean finish.",
-    "heroBody": "Mowing, trimming, edging, and seasonal yard care by Remy. Request a quote, book a visit, and come home to a sharper lawn.",
-    "heroPhotoLabel": "interactive lawn hero - overgrown to clean cut Bradford yard",
+    "heroBadge": "Bradford West Gwillimbury only",
+    "heroTitle": "Bradford lawns,",
+    "heroEmphasis": "cut clean.",
+    "heroBody": "I'm Remy. I mow, trim and tidy yards in Bradford West Gwillimbury. Tell me about yours, and I'll take a look and text you a clear price.",
+    "heroPhotoLabel": "Yard tour: example images of one Bradford-style property",
     "socialScore": "3 years",
     "socialCount": "Local lawn care experience, with regular mowing clients in Bradford",
     "googleBusinessProfileUrl": "https://www.google.com/search?q=The%20Lawn%20Guy%20Bradford%20ON",
     "trustBadges": [
       {
         "icon": "MapPin",
-        "label": "Bradford/BWG only"
+        "label": "Bradford West Gwillimbury only"
       },
       {
         "icon": "MessageCircle",
-        "label": "Text-first quotes"
+        "label": "A clear price by text"
       },
       {
         "icon": "Scissors",
-        "label": "Cut + trim + blow"
+        "label": "Every mow: cut, trim, blow"
       },
       {
         "icon": "CalendarDays",
-        "label": "Evening/weekend quote visits"
+        "label": "Quote visits on evenings and weekends"
       },
       {
         "icon": "ThumbsUp",
-        "label": "48-hour fix fallback"
+        "label": "Missed a spot? Fixed within 48 hours"
       }
     ],
     "quoteServices": [
@@ -211,7 +211,7 @@
         "enabled": true,
         "order": 30,
         "data": {
-          "label": "Quote Visit",
+          "label": "Quote visit",
           "href": "/quote-visit"
         }
       },
@@ -228,7 +228,7 @@
     ],
     "services": [
       {
-        "title": "Overgrown or uneven grass",
+        "title": "Long or uneven grass",
         "slug": "mowing",
         "enabled": true,
         "order": 10,
@@ -237,16 +237,16 @@
           "icon": "Mower",
           "price": 0,
           "includes": [
-            "Mow the lawn at a clean, healthy height",
-            "Trim around edges, fences, trees, and obstacles",
-            "Blow grass off walkways, driveway edges, and visible hard surfaces",
-            "Mulch clippings by default when conditions allow",
-            "Quick finish check before leaving when possible"
+            "Mowing at a clean, healthy height",
+            "Trimming around fences, trees and posts",
+            "Grass blown off the walks and driveway",
+            "Clippings mulched back into the lawn when it is dry enough",
+            "A last look around before I leave"
           ],
-          "freq": "Weekly, biweekly, or as-needed",
-          "beforeImageSrc": "/images/service-uncut.webp",
-          "afterImageSrc": "/images/service-cut.webp",
-          "itemImageSrc": "/images/service-cut.webp",
+          "freq": "Weekly, every two weeks, or once",
+          "beforeImageSrc": "/tour/mow-before-1600.webp",
+          "afterImageSrc": "/tour/mow-after-1600.webp",
+          "itemImageSrc": "/tour/mow-after-1600.webp",
           "reviewKeywords": [
             "mow",
             "mowing",
@@ -256,9 +256,9 @@
             "biweekly",
             "clean finish"
           ],
-          "problem": "The lawn is getting long, uneven, or hard to keep up with.",
-          "result": "A cleaner cut that makes the whole yard feel cared for.",
-          "quoteNote": "Quoted after seeing the yard."
+          "problem": "The grass is getting long, and the weekend is already full.",
+          "result": "An even cut and a yard that looks cared for all season.",
+          "quoteNote": "I give you a price after seeing the yard."
         }
       },
       {
@@ -271,15 +271,15 @@
           "icon": "Scissors",
           "price": 0,
           "includes": [
-            "Trim around fences, posts, trees, and tight areas",
-            "Sharpen visible borders where practical",
-            "Clean up grass on hard surfaces",
-            "Pair with mowing for a finished look"
+            "Trimming around fences, posts and trees",
+            "A clean edge along walks and driveways where it is practical",
+            "Clippings swept off the pavement",
+            "Goes well with any mow"
           ],
-          "freq": "With mowing or as quoted",
-          "beforeImageSrc": "/images/service-untrim.webp",
-          "afterImageSrc": "/images/service-trim.webp",
-          "itemImageSrc": "/images/service-trim.webp",
+          "freq": "With a mow, or on its own",
+          "beforeImageSrc": "/tour/edge-before-1600.webp",
+          "afterImageSrc": "/tour/edge-after-1600.webp",
+          "itemImageSrc": "/tour/edge-after-1600.webp",
           "reviewKeywords": [
             "edge",
             "edging",
@@ -288,13 +288,13 @@
             "clean edges",
             "walkways"
           ],
-          "problem": "The cut may be done, but the borders still look messy.",
-          "result": "Sharper lines around the parts people notice first.",
-          "quoteNote": "Usually included with standard mowing."
+          "problem": "The lawn is cut, but the edges still look shaggy.",
+          "result": "Straight, sharp lines where people look first.",
+          "quoteNote": "Trimming is part of every standard mow. Edging is priced after I see it."
         }
       },
       {
-        "title": "Leaves and yard debris",
+        "title": "Leaves everywhere",
         "slug": "leaf-cleanup",
         "enabled": true,
         "order": 30,
@@ -303,15 +303,15 @@
           "icon": "Leaf",
           "price": 0,
           "includes": [
-            "Collect or move leaves from lawn areas",
-            "Blow visible hard surfaces clean",
-            "Focus on practical cleanup for a better-looking yard",
-            "Quote disposal or bagging needs after seeing the property"
+            "Leaves taken off the lawn",
+            "Walks and driveway blown clean",
+            "Twigs and loose debris picked up",
+            "Bagging or removal if you need it"
           ],
-          "freq": "Fall and as-needed",
-          "beforeImageSrc": "/images/service-unleafs.webp",
-          "afterImageSrc": "/images/service-leafs.webp",
-          "itemImageSrc": "/images/service-leafs.webp",
+          "freq": "Fall, or whenever you need it",
+          "beforeImageSrc": "/tour/leaves-before-1600.webp",
+          "afterImageSrc": "/tour/leaves-after-1600.webp",
+          "itemImageSrc": "/tour/leaves-after-1600.webp",
           "reviewKeywords": [
             "leaf",
             "leaves",
@@ -319,13 +319,13 @@
             "yard cleanup",
             "debris"
           ],
-          "problem": "Leaves and debris make the yard look neglected and can smother the lawn.",
-          "result": "A tidy, healthier-looking lawn and property.",
-          "quoteNote": "Quoted based on amount of leaves and cleanup scope."
+          "problem": "Leaves are piling up and smothering the grass.",
+          "result": "A clear lawn that can breathe before winter.",
+          "quoteNote": "The price depends on how many leaves there are and where they go."
         }
       },
       {
-        "title": "Seasonal reset",
+        "title": "A yard that needs a reset",
         "slug": "seasonal-cleanup",
         "enabled": true,
         "order": 40,
@@ -334,16 +334,15 @@
           "icon": "Flower",
           "price": 0,
           "includes": [
-            "Spring or fall property tidy-up",
-            "Basic debris cleanup",
-            "First or final mow when needed",
-            "Light bed and edge cleanup when within scope",
-            "Suggestions for mowing or add-ons after the visit"
+            "Spring or fall yard tidy-up",
+            "Sticks and loose debris cleared",
+            "The first or last mow of the year",
+            "A light tidy of beds and edges"
           ],
           "freq": "Spring and fall",
-          "beforeImageSrc": "/images/service-unseasonalCleanup.webp",
-          "afterImageSrc": "/images/service-seasonalCleanup.webp",
-          "itemImageSrc": "/images/service-seasonalCleanup.webp",
+          "beforeImageSrc": "/tour/spring-before-1600.webp",
+          "afterImageSrc": "/tour/arrive-after-1600.webp",
+          "itemImageSrc": "/tour/arrive-after-1600.webp",
           "reviewKeywords": [
             "seasonal cleanup",
             "spring cleanup",
@@ -351,13 +350,13 @@
             "yard reset",
             "cleanup"
           ],
-          "problem": "The yard needs a reset before or after the main growing season.",
-          "result": "A cleaner starting point for the next part of the season.",
-          "quoteNote": "Quoted after a walk-through."
+          "problem": "Winter left the yard flat, brown and full of bits.",
+          "result": "A fresh start, ready for the first mow.",
+          "quoteNote": "I give you a price after we walk the yard."
         }
       },
       {
-        "title": "Thin or tired-looking lawn",
+        "title": "A thin or tired lawn",
         "slug": "seeding-fertilizing",
         "enabled": true,
         "order": 50,
@@ -366,15 +365,15 @@
           "icon": "Sprout",
           "price": 0,
           "includes": [
-            "Discuss thin areas during the quote visit",
-            "Seed where appropriate",
-            "Apply fertilizer where appropriate and label-compliant",
-            "Set simple expectations for watering and follow-up"
+            "A look at the thin spots during the quote visit",
+            "Seed where it will help",
+            "Fertilizer where it fits, used as the label says",
+            "Plain advice on watering"
           ],
-          "freq": "Seasonal and as-needed",
-          "beforeImageSrc": "/images/service-unairated.webp",
-          "afterImageSrc": "/images/service-airated.webp",
-          "itemImageSrc": "/images/service-airated.webp",
+          "freq": "Spring and fall",
+          "beforeImageSrc": "/tour/thin-before-1600.webp",
+          "afterImageSrc": "/tour/mow-after-1600.webp",
+          "itemImageSrc": "/tour/mow-after-1600.webp",
           "reviewKeywords": [
             "seed",
             "seeding",
@@ -383,13 +382,13 @@
             "green lawn",
             "lawn health"
           ],
-          "problem": "The lawn looks thin, patchy, or tired.",
-          "result": "A practical plan to help the lawn look fuller over time.",
-          "quoteNote": "Quoted after seeing lawn condition."
+          "problem": "The lawn is thin, patchy or worn out.",
+          "result": "A simple plan to help it fill in over time.",
+          "quoteNote": "Priced after I see the lawn. Grass takes time, so I will not promise overnight results."
         }
       },
       {
-        "title": "Messy garden areas",
+        "title": "Overgrown garden beds",
         "slug": "garden-maintenance",
         "enabled": true,
         "order": 60,
@@ -398,15 +397,15 @@
           "icon": "Flower2",
           "price": 0,
           "includes": [
-            "Light garden tidy-up",
-            "Basic weeding by hand where practical",
-            "Clean visible edges and small areas",
-            "Suggest only what the yard actually needs"
+            "A light tidy of the beds",
+            "Basic weeding by hand",
+            "Clean edges around small areas",
+            "Only the work your yard needs"
           ],
-          "freq": "As-needed add-on",
-          "beforeImageSrc": "/images/service-ungarden.webp",
-          "afterImageSrc": "/images/service-garden.webp",
-          "itemImageSrc": "/images/service-garden.webp",
+          "freq": "When you need it",
+          "beforeImageSrc": "/tour/garden-before-1600.webp",
+          "afterImageSrc": "/tour/garden-after-1600.webp",
+          "itemImageSrc": "/tour/garden-after-1600.webp",
           "reviewKeywords": [
             "garden",
             "garden maintenance",
@@ -414,9 +413,9 @@
             "tidy",
             "yard care"
           ],
-          "problem": "Overgrown garden areas can make an otherwise clean yard look neglected.",
-          "result": "A tidier property without turning the job into major landscaping.",
-          "quoteNote": "Light maintenance only; major landscaping is out of scope."
+          "problem": "The beds are taking over and the front looks untidy.",
+          "result": "Neat beds, without a big landscaping bill.",
+          "quoteNote": "Light work only. I leave the big landscaping to landscapers."
         }
       },
       {
@@ -510,119 +509,119 @@
     ],
     "process-steps": [
       {
-        "title": "Text Remy",
+        "title": "Tell me about your yard",
         "slug": "text-remy",
         "enabled": true,
         "order": 10,
         "data": {
           "number": "01",
           "icon": "MessageCircle",
-          "title": "Text Remy",
-          "description": "Send your address, what you need, and a few photos if you have them."
+          "title": "Tell me about your yard",
+          "description": "Use the form, the chat or a text. Send your address and what you need. A few photos help."
         }
       },
       {
-        "title": "Book a quick look",
+        "title": "I come and take a look",
         "slug": "book-quick-look",
         "enabled": true,
         "order": 20,
         "data": {
           "number": "02",
           "icon": "CalendarDays",
-          "title": "Book a quick look",
-          "description": "Quote visits usually happen evenings or weekends so the yard can be checked properly."
+          "title": "I come and take a look",
+          "description": "We pick a time, most often an evening or a weekend. It is short and there is no pressure."
         }
       },
       {
-        "title": "Get a clear quote",
+        "title": "You get a clear price by text",
         "slug": "clear-quote",
         "enabled": true,
         "order": 30,
         "data": {
           "number": "03",
           "icon": "ClipboardCheck",
-          "title": "Get a clear quote",
-          "description": "On the first appointment, the quote is discussed in person and summarized by text afterward."
+          "title": "You get a clear price by text",
+          "description": "I list what is included and what it costs, so you have it in writing."
         }
       },
       {
-        "title": "Come home proud",
+        "title": "I do the work, you come home to it",
         "slug": "come-home-proud",
         "enabled": true,
         "order": 40,
         "data": {
           "number": "04",
           "icon": "Sparkles",
-          "title": "Come home proud",
-          "description": "Mowing visits focus on a clean cut, sharp trim, blown hard surfaces, and a better-looking yard."
+          "title": "I do the work, you come home to it",
+          "description": "You do not have to be there. If I missed something, I fix it within 48 hours when the weather allows."
         }
       }
     ],
     "benefits": [
       {
-        "title": "Bradford only",
+        "title": "Close by",
         "slug": "bradford-only",
         "enabled": true,
         "order": 10,
         "data": {
           "icon": "MapPin",
-          "title": "Bradford only",
-          "description": "A focused local service area keeps the brand personal and easier to manage."
+          "title": "Close by",
+          "description": "I only work in Bradford West Gwillimbury, so I am never far away."
         }
       },
       {
-        "title": "Mowing-first service",
+        "title": "Mowing comes first",
         "slug": "mowing-first",
         "enabled": true,
         "order": 20,
         "data": {
           "icon": "Mower",
-          "title": "Mowing-first service",
-          "description": "Recurring cuts are the core, with add-ons suggested only when the yard actually needs them."
+          "title": "Mowing comes first",
+          "description": "Regular cuts are most of what I do. I suggest extras only when your yard needs them."
         }
       },
       {
-        "title": "Simple quotes",
+        "title": "Easy to reach",
         "slug": "simple-quotes",
         "enabled": true,
         "order": 30,
         "data": {
           "icon": "MessageCircle",
-          "title": "Simple quotes",
-          "description": "Text first, quick visit, clear scope, and pricing after the yard is seen."
+          "title": "Easy to reach",
+          "description": "Text, email or use the form. You talk to me, not a call centre."
         }
       },
       {
-        "title": "Clean finish",
+        "title": "A clean finish",
         "slug": "clean-finish",
         "enabled": true,
         "order": 40,
         "data": {
           "icon": "Scissors",
-          "title": "Clean finish",
-          "description": "Cut, trim, blow, and check the result before leaving when possible."
+          "title": "A clean finish",
+          "description": "I cut, trim, blow the pavement clean, and look the yard over before I go."
         }
       },
       {
-        "title": "Owner-led",
+        "title": "The same person every time",
         "slug": "owner-led",
         "enabled": true,
         "order": 50,
         "data": {
           "icon": "UserRound",
-          "title": "Owner-led",
-          "description": "Visitors hear from Remy directly instead of a faceless platform or franchise."
+          "title": "The same person every time",
+          "description": "I look at your yard, I give you the price, and I do the work."
         }
       },
       {
-        "title": "Fair pricing",
+        "title": "Fair prices",
         "slug": "fair-pricing",
         "enabled": true,
         "order": 60,
         "data": {
           "icon": "ShieldCheck",
-          "title": "Fair pricing",
-          "description": "Quotes stay practical and fair, based on the yard size, lawn condition, and the work you actually need."
+          "title": "Fair prices",
+          "description": "Your price depends on the size of the yard, its condition, and the work you want."
         }
       }
     ],
@@ -633,19 +632,15 @@
         "enabled": true,
         "order": 10,
         "data": {
-          "eyebrow": "The clean finish",
-          "title": "Same yard.",
-          "emphasis": "Sharper result.",
-          "subtitle": "Drag to see what a first cut does for an overgrown yard. Example images, until this season's yards are photographed.",
-          "badges": [
-            "Cut + trim + blow",
-            "Bradford/BWG",
-            "Example images"
-          ],
-          "beforeImageSrc": "/images/service-uncut.webp",
-          "afterImageSrc": "/images/service-cut.webp",
-          "beforeLabel": "before - overgrown lawn",
-          "afterLabel": "after - clean cut lawn",
+          "eyebrow": "",
+          "title": "One yard,",
+          "emphasis": "one visit.",
+          "subtitle": "Drag the handle to see what the first cut does. These are example images. Photos of real Bradford yards will replace them this season.",
+          "badges": [],
+          "beforeImageSrc": "/tour/arrive-before-1600.webp",
+          "afterImageSrc": "/tour/arrive-after-1600.webp",
+          "beforeLabel": "Before",
+          "afterLabel": "After",
           "beforeTone": "before",
           "afterTone": "after"
         }
@@ -662,19 +657,19 @@
           "tone": "grass",
           "label": "Spring",
           "months": "Apr - Jun",
-          "intro": "Reset the yard after winter and get the first clean cuts started.",
+          "intro": "Clear off what winter left behind and get the first cuts going.",
           "services": [
             {
               "serviceSlug": "seasonal-cleanup",
-              "detail": "Spring tidy-up and first reset"
+              "detail": "A tidy-up and a fresh start"
             },
             {
               "serviceSlug": "mowing",
-              "detail": "Start weekly or biweekly mowing"
+              "detail": "Regular mowing starts"
             },
             {
               "serviceSlug": "seeding-fertilizing",
-              "detail": "Discuss thin areas and seasonal feeding"
+              "detail": "Seed and feed for thin spots"
             }
           ]
         }
@@ -689,19 +684,19 @@
           "tone": "sun",
           "label": "Summer",
           "months": "Jun - Sep",
-          "intro": "Keep the lawn maintained when growth and curb appeal matter most.",
+          "intro": "Keep up with the grass while it grows its fastest.",
           "services": [
             {
               "serviceSlug": "mowing",
-              "detail": "Weekly or biweekly cuts"
+              "detail": "Weekly or every two weeks"
             },
             {
               "serviceSlug": "trimming-edging",
-              "detail": "Sharper borders and hard-surface cleanup"
+              "detail": "Sharp edges along the pavement"
             },
             {
               "serviceSlug": "garden-maintenance",
-              "detail": "Light garden tidy-up as needed"
+              "detail": "A light tidy of the beds"
             }
           ]
         }
@@ -716,15 +711,15 @@
           "tone": "earth",
           "label": "Fall",
           "months": "Sep - Nov",
-          "intro": "Clean up leaves, finish the season well, and keep the yard from looking abandoned.",
+          "intro": "Get the leaves off and put the yard to bed tidy.",
           "services": [
             {
               "serviceSlug": "leaf-cleanup",
-              "detail": "Leaves and visible debris"
+              "detail": "Leaves off the lawn"
             },
             {
               "serviceSlug": "seasonal-cleanup",
-              "detail": "Fall reset"
+              "detail": "One last reset"
             },
             {
               "serviceSlug": "mowing",
@@ -756,17 +751,17 @@
         "order": 10,
         "data": {
           "question": "How do I get a quote?",
-          "answer": "Text or email Remy with your address and what you need. For most new yards, Remy will book a quick look before giving the final price."
+          "answer": "Fill in the form or text me your address and what you need. For most new yards I come and take a quick look first, then I text you the price."
         }
       },
       {
-        "title": "Do you show prices online?",
+        "title": "Why are there no prices on the site?",
         "slug": "prices",
         "enabled": true,
         "order": 20,
         "data": {
-          "question": "Do you show prices online?",
-          "answer": "Not yet. Lawns can be very different, so quotes are given after seeing the yard, the access, and the amount of work needed."
+          "question": "Why are there no prices on the site?",
+          "answer": "Two yards the same size can need very different work. I look at the size, the slope, the gates and how long the grass is, so the price I give you is the right one."
         }
       },
       {
@@ -776,7 +771,7 @@
         "order": 30,
         "data": {
           "question": "Where do you work?",
-          "answer": "The Lawn Guy Bradford serves Bradford West Gwillimbury."
+          "answer": "Only in Bradford West Gwillimbury. If you are just outside it, send me a text and I will tell you if I can help."
         }
       },
       {
@@ -786,7 +781,7 @@
         "order": 40,
         "data": {
           "question": "What does a standard mow include?",
-          "answer": "A standard mow includes cutting the lawn, trimming around key areas, blowing hard surfaces clean, and mulching clippings by default when conditions allow."
+          "answer": "I cut the lawn, trim around the edges and obstacles, and blow the walks and driveway clean. I mulch the clippings back into the lawn when it is dry enough."
         }
       },
       {
@@ -796,7 +791,7 @@
         "order": 50,
         "data": {
           "question": "What if it rains?",
-          "answer": "If rain delays your visit, Remy will reschedule as soon as the weather allows. Rain-delayed customers get priority access to the next available service window."
+          "answer": "If rain stops a visit, I move it to the next day that works. Rained-out customers go first."
         }
       },
       {
@@ -806,7 +801,7 @@
         "order": 60,
         "data": {
           "question": "Do I need to be home?",
-          "answer": "For the first quote visit, it helps if you are available. For future mowing visits, Remy can usually work from access instructions."
+          "answer": "It helps for the first look, so you can show me what matters to you. After that, I only need to know how to get in."
         }
       },
       {
@@ -816,17 +811,17 @@
         "order": 70,
         "data": {
           "question": "What should I do before a visit?",
-          "answer": "Please clear pet waste and mention any hidden hazards. Besides that, Remy will handle the yard-care work that is in the quote."
+          "answer": "Please pick up after your pets and tell me about anything hidden in the grass, like sprinkler heads or wires. I take care of the rest."
         }
       },
       {
-        "title": "Do you handle overgrown lawns?",
+        "title": "My lawn is really long. Can you still cut it?",
         "slug": "overgrown",
         "enabled": true,
         "order": 80,
         "data": {
-          "question": "Do you handle overgrown lawns?",
-          "answer": "Yes, but overgrown lawns are quoted separately because they can take more time and may need a different first-cut approach."
+          "question": "My lawn is really long. Can you still cut it?",
+          "answer": "Yes. The first cut of a very long lawn takes more time and is priced on its own. After that, regular mows are simpler."
         }
       },
       {
@@ -848,13 +843,13 @@
         "order": 10,
         "data": {
           "eyebrow": "",
-          "kicker": "Simple quote visit",
-          "headline": "Modern Lawn Care In Bradford",
-          "emphasis": "with a clean finish.",
-          "body": "Text Remy for mowing, trimming, cleanups, and seasonal yard care in Bradford/BWG.",
+          "kicker": "",
+          "headline": "Bradford lawns,",
+          "emphasis": "cut clean.",
+          "body": "I'm Remy. I mow, trim and tidy yards in Bradford West Gwillimbury. Tell me about yours, and I'll take a look and text you a clear price.",
           "placeholder": "What does your yard need?",
-          "buttonLabel": "Request a Quote",
-          "helperText": "Ready for a cleaner lawn? Request a quote and Remy will take a quick look first, no pressure.",
+          "buttonLabel": "Get a free quote",
+          "helperText": "",
           "title": "",
           "subtitle": ""
         }
@@ -865,20 +860,20 @@
         "enabled": true,
         "order": 20,
         "data": {
-          "eyebrow": "Ready when your lawn is",
+          "eyebrow": "",
           "kicker": "",
-          "headline": "Come home to a cleaner lawn.",
-          "emphasis": "Start with a text.",
-          "body": "Send the address, what you need, and a few details. Remy will help you book a quick look and quote the work clearly.",
+          "headline": "Tell me about your yard.",
+          "emphasis": "",
+          "body": "Send the basics and I'll get back to you to set up a quick look. The quote is free, and you don't have to sign up for anything.",
           "placeholder": "Your address or neighbourhood",
-          "buttonLabel": "Request a Quote",
-          "helperText": "Serving Bradford West Gwillimbury only.",
+          "buttonLabel": "Send my request",
+          "helperText": "I'll only use your details to answer you.",
           "title": "",
           "subtitle": ""
         }
       },
       {
-        "title": "Mobile sticky CTA",
+        "title": "Header quote button",
         "slug": "mobile-sticky",
         "enabled": true,
         "order": 30,
@@ -889,10 +884,10 @@
           "emphasis": "",
           "body": "",
           "placeholder": "",
-          "buttonLabel": "Request a Quote",
+          "buttonLabel": "Get a quote",
           "helperText": "",
-          "title": "Need a quote?",
-          "subtitle": "Contact Remy"
+          "title": "",
+          "subtitle": ""
         }
       }
     ],
@@ -909,6 +904,7 @@
             "Trimming and edging",
             "Leaf cleanup",
             "Seasonal cleanup",
+            "Seeding and fertilizing",
             "Garden maintenance"
           ]
         }
@@ -922,8 +918,8 @@
           "title": "Company",
           "links": [
             "About",
-            "Quote Visit",
-            "Service Area",
+            "Quote visit",
+            "Service area",
             "Contact"
           ]
         }
@@ -937,9 +933,9 @@
           "title": "Help",
           "links": [
             "FAQ",
-            "Rain Policy",
-            "Before Your Visit",
-            "Web Development Team",
+            "If it rains",
+            "Before a visit",
+            "Who made this website",
             "Privacy"
           ]
         }
@@ -950,36 +946,36 @@
   "pageCopy": {
     "home": {
       "hero": {
-        "headline": "Modern Lawn Care In Bradford",
-        "emphasis": "with a clean finish.",
-        "body": "Mowing, trimming, edging, and seasonal yard care by Remy. Request a quote, book a visit, and come home to a sharper lawn.",
-        "primaryCta": "Request a Quote",
-        "secondaryCta": "See Services"
+        "headline": "Bradford lawns,",
+        "emphasis": "cut clean.",
+        "body": "I'm Remy. I mow, trim and tidy yards in Bradford West Gwillimbury. Tell me about yours, and I'll take a look and text you a clear price.",
+        "primaryCta": "Get a free quote",
+        "secondaryCta": "Text Remy"
       },
       "ownerNote": {
-        "headline": "A local lawn guy, not a giant crew.",
-        "body": "I am Remy, and I keep the service simple: I look at the yard, quote the work clearly, and focus on a clean finish every visit."
+        "headline": "Hi, I'm Remy.",
+        "body": "I look after lawns in Bradford West Gwillimbury, and I had regular mowing clients here in 2026. It's just me. I look at your yard, I give you the price, and I do the work. If something isn't right, you text me and I fix it."
       }
     },
     "services": {
-      "headline": "Start with the lawn problem. Quote the right fix.",
-      "body": "Quotes are customized based on yard size, lawn condition, and the services requested."
+      "headline": "What I can do for your yard.",
+      "body": "Start with a mow, a cleanup, or the one thing that bugs you most. I price every yard after I see it."
     },
     "about": {
-      "headline": "Built for Bradford lawns.",
-      "body": "The Lawn Guy Bradford is owner-led by Remy and focused on dependable mowing, clean details, and simple communication for Bradford West Gwillimbury homes."
+      "headline": "One person. One town.",
+      "body": "The Lawn Guy Bradford is me, Remy. I keep lawns neat in Bradford West Gwillimbury, and I keep it simple to deal with me."
     },
     "contact": {
-      "headline": "Text Remy for a quote.",
-      "body": "Send your address, what you need, and any photos that help show the yard. For first-time work, a quick in-person look helps keep the quote fair."
+      "headline": "Let's take a look at your yard.",
+      "body": "Use the form, or text me your address and a few photos."
     },
     "quoteVisit": {
-      "headline": "Quotes happen after the yard is seen.",
-      "body": "Online prices can miss the details: access, slope, size, overgrowth, edges, cleanup, and what the customer actually wants. A short quote visit keeps the scope clearer."
+      "headline": "I look first. Then I give you a price.",
+      "body": "A price without seeing the yard is a guess. A short visit means the number I text you is the right one."
     }
   },
   "quoteHelper": {
-    "role": "Short quote helper that routes people to text or email rather than replacing Remy's quote process.",
+    "role": "Short quote chat. It asks a few questions and sends the request to Remy.",
     "tone": "Warm, friendly, simple, and grade-6-readable.",
     "shortFlowQuestions": [
       {
@@ -1007,11 +1003,19 @@
         "question": "Is the lawn normal, overgrown, or needing a full cleanup?"
       },
       {
-        "id": "contact_handoff",
-        "question": "Ask them to text Remy with their address and any photos."
+        "id": "name",
+        "question": "What is your name?"
+      },
+      {
+        "id": "contact",
+        "question": "What is the best phone number or email to reach you?"
+      },
+      {
+        "id": "address",
+        "question": "What is the address of the yard?"
       }
     ],
-    "handoffMessage": "Thanks. The best next step is to text Remy with your address, what you need, and a few yard photos if you have them. He will help book a quick look and give a clear quote.",
+    "handoffMessage": "Thanks. The best next step is to text me your address, what you need, and a few photos if you have them. I'll set up a quick look and give you a clear price.",
     "guardrails": [
       "Do not give instant prices.",
       "Do not claim insurance.",
@@ -1069,18 +1073,18 @@
       "seasonal cleanup Bradford"
     ],
     "titleTags": {
-      "home": "The Lawn Guy Bradford | Modern Lawn Care In Bradford",
-      "services": "Lawn Mowing & Yard Care Services In Bradford | The Lawn Guy",
-      "about": "About The Lawn Guy Bradford | Owner-Led Lawn Care",
-      "contact": "Text For A Lawn Care Quote In Bradford | The Lawn Guy",
-      "quoteVisit": "Lawn Care Quote Visits In Bradford | The Lawn Guy"
+      "home": "Lawn care in Bradford, Ontario | The Lawn Guy Bradford",
+      "services": "Lawn mowing and yard cleanup services in Bradford",
+      "about": "About Remy, your local lawn guy",
+      "contact": "Get a free lawn care quote in Bradford",
+      "quoteVisit": "How a lawn care quote works"
     },
     "metaDescriptions": {
-      "home": "Modern lawn care in Bradford/BWG by Remy. Mowing, trimming, edging, cleanups, and seasonal yard care with simple text-first quotes.",
-      "services": "See mowing, trimming, edging, cleanup, seeding, fertilizing, and light garden maintenance services for Bradford West Gwillimbury lawns.",
-      "about": "Meet Remy, the local owner behind The Lawn Guy Bradford, a mowing-first lawn care service focused on clean finishes and simple communication.",
-      "contact": "Text or email The Lawn Guy Bradford for a lawn care quote visit in Bradford West Gwillimbury.",
-      "quoteVisit": "Learn why The Lawn Guy Bradford quotes lawn care after seeing the yard, access, overgrowth, and cleanup needs."
+      "home": "Lawn mowing, trimming, edging and yard cleanups in Bradford West Gwillimbury. Remy looks at your yard, then texts you a clear price. Free quotes.",
+      "services": "Mowing, edging, leaf cleanup, spring and fall cleanups, seeding and garden bed tidying in Bradford West Gwillimbury. See what each visit includes.",
+      "about": "Meet Remy, the one person behind The Lawn Guy Bradford. Regular mowing, clean edges and simple communication in Bradford West Gwillimbury.",
+      "contact": "Tell Remy about your yard and get a free lawn care quote. Serving Bradford West Gwillimbury only.",
+      "quoteVisit": "See how a free lawn care quote works in Bradford: a short visit, then a clear price by text. What affects the price, and what does not."
     },
     "localBusinessNotes": [
       "Create and complete Google Business Profile.",

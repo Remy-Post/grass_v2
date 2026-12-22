@@ -24,10 +24,13 @@ const EnvSchema = z.object({
     .optional(),
   SMTP_USER: z.string().optional(),
   SMTP_PASS: z.string().optional(),
+  // Only needed when SMTP_USER is not an email address
+  SMTP_FROM: z.string().email().optional(),
   OWNER_EMAIL: z.string().email().default('remy.post.06@gmail.com'),
 
-  // Handoff destinations
-  OWNER_SMS_HREF: z.string().optional(),
+  // Starts the owner's Grok Bot for each quote request
+  LEAD_WEBHOOK_URL: z.string().url().startsWith('https://').optional(),
+  LEAD_WEBHOOK_SECRET: z.string().optional(),
 
   // Rate limits
   CHAT_DAILY_LIMIT: z.coerce.number().int().positive().default(50),
@@ -50,5 +53,6 @@ export type Env = z.infer<typeof EnvSchema>;
 export const features = {
   ai: Boolean(env.OPENAI_API_KEY) || Boolean(env.GEMINI_API_KEY),
   email: Boolean(env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS),
+  webhook: Boolean(env.LEAD_WEBHOOK_URL),
   admin: Boolean(env.ADMIN_TOKEN),
 } as const;

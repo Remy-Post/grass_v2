@@ -1,6 +1,7 @@
 import { Router, type Request, type Response, type NextFunction } from 'express';
-import { ChatRequest, type ChatResponse } from '@lawnguy/brand';
-import { advance, openingReply, lastUserMessage } from '../../services/quoteHelper.js';
+import { ChatRequest, LeadInput, type ChatResponse } from '@lawnguy/brand';
+import { INITIAL_FLOW_STATE, advance, openingReply, lastUserMessage } from '../../services/quoteHelper.js';
+import { saveLead } from '../../services/leads.js';
 import { chatDailyLimiter } from '../../middleware/rateLimit.js';
 import { env } from '../../config/env.js';
 
@@ -19,31 +20,15 @@ chatRouter.post(
         return;
       }
 
-      const { messages, flowState } = parsed.data;
+      const { messages, flowState = INITIAL_FLOW_STATE } = parsed.data;
       const userMessage = lastUserMessage(messages);
+      const { lead, ...answer } = userMessage.trim() ? advance(flowState, userMessage) : openingReply();
 
-      // No prior state and no user message yet → opening greeting.
-      if (!flowState && !userMessage) {
-        const r = openingReply();
-        const response: ChatResponse = {
-          reply: r.reply,
-          flowState: r.flowState,
-          done: r.done,
-        };
-        res.json(response);
-        return;
+      if (lead) {
+        const { website: _honeypot, ...details } = LeadInput.parse(lead);
+        await saveLead(details, { source: 'chat', ip: req.ip, userAgent: req.get('user-agent') });
       }
-
-      const current = flowState ?? { step: 'location' as const, answers: {} };
-      const result = advance(current, userMessage);
-
-      const response: ChatResponse = {
-        reply: result.reply,
-        flowState: result.flowState,
-        done: result.done,
-        ...(result.handoff ? { handoff: result.handoff } : {}),
-      };
-      res.json(response);
+      res.json(answer satisfies ChatResponse);
     } catch (err) {
       next(err);
     }

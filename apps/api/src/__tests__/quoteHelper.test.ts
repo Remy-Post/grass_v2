@@ -1,95 +1,84 @@
 import { describe, expect, test } from 'vitest';
-import {
-  advance,
-  openingReply,
-  isOutOfArea,
-  INITIAL_FLOW_STATE,
-} from '../services/quoteHelper.js';
+import { LeadInput, type ChatFlowState } from '@lawnguy/brand';
+import { INITIAL_FLOW_STATE, advance, isOutOfArea, openingReply } from '../services/quoteHelper.js';
 
-describe('quoteHelper state machine', () => {
-  test('opening greeting starts at "location"', () => {
-    const r = openingReply();
-    expect(r.flowState.step).toBe('location');
-    expect(r.done).toBe(false);
-    expect(r.reply.toLowerCase()).toContain('bradford');
+const ANSWERS = ['Yes, Bradford', 'Mowing', 'Every week', 'Normal', 'Jane Doe', '905 555 0100', '12 Main St'];
+
+function talk(answers: string[], start: ChatFlowState = INITIAL_FLOW_STATE) {
+  let flowState = start;
+  return answers.map((answer) => {
+    const result = advance(flowState, answer);
+    flowState = result.flowState;
+    return result;
+  });
+}
+
+describe('quote chat', () => {
+  test('opens by asking about the location', () => {
+    const { flowState, done, reply } = openingReply();
+    expect(flowState.step).toBe('location');
+    expect(done).toBe(false);
+    expect(reply).toContain('Bradford');
   });
 
-  test('advances through all five questions', () => {
-    let state = INITIAL_FLOW_STATE;
-
-    let r = advance(state, 'Yes Bradford');
-    expect(r.flowState.step).toBe('service_need');
-    state = r.flowState;
-
-    r = advance(state, 'Mowing');
-    expect(r.flowState.step).toBe('cadence');
-    state = r.flowState;
-
-    r = advance(state, 'Weekly');
-    expect(r.flowState.step).toBe('yard_state');
-    state = r.flowState;
-
-    r = advance(state, 'Normal');
-    expect(r.flowState.step).toBe('contact_handoff');
-    expect(r.done).toBe(true);
-  });
-
-  test('out-of-area answer ends conversation early', () => {
-    const r = advance(INITIAL_FLOW_STATE, 'No, I am in Toronto');
-    expect(r.flowState.step).toBe('done');
-    expect(r.done).toBe(true);
-    expect(r.reply.toLowerCase()).toContain('bradford');
-  });
-
-  test('NEVER quotes a price in any reply', () => {
-    let state = INITIAL_FLOW_STATE;
-    const replies: string[] = [];
-    for (const answer of ['Yes', 'Mowing', 'Weekly', 'Normal']) {
-      const r = advance(state, answer);
-      replies.push(r.reply);
-      state = r.flowState;
-    }
-    const all = replies.join('\n').toLowerCase();
-    expect(all).not.toMatch(/\$\d+/);
-    expect(all).not.toContain('cost is');
-    expect(all).not.toContain('starting at');
-  });
-
-  test('NEVER claims insurance, license, or pesticide treatments', () => {
-    let state = INITIAL_FLOW_STATE;
-    const replies: string[] = [];
-    for (const answer of ['Yes', 'Mowing', 'Weekly', 'Normal']) {
-      const r = advance(state, answer);
-      replies.push(r.reply);
-      state = r.flowState;
-    }
-    const all = replies.join('\n').toLowerCase();
-    expect(all).not.toMatch(/fully insured/);
-    expect(all).not.toMatch(/licensed (pesticide|applicator|exterminator)/);
-    expect(all).not.toContain('we spray weeds');
-    expect(all).not.toContain('grub control available');
-    expect(all).not.toContain('pest control treatment');
-  });
-
-  test('isOutOfArea recognizes common out-of-area cities', () => {
-    expect(isOutOfArea('No, I am in Toronto')).toBe(true);
-    expect(isOutOfArea('Newmarket')).toBe(true);
-    expect(isOutOfArea('barrie')).toBe(true);
-    expect(isOutOfArea('Yes, in Bradford')).toBe(false);
-    expect(isOutOfArea('Bradford ON')).toBe(false);
-  });
-
-  test('answers are accumulated across the flow', () => {
-    let state = INITIAL_FLOW_STATE;
-    state = advance(state, 'Yes').flowState;
-    state = advance(state, 'Mowing and edging').flowState;
-    state = advance(state, 'Biweekly').flowState;
-    state = advance(state, 'Overgrown').flowState;
-    expect(state.answers).toMatchObject({
-      location: 'Yes',
-      service_need: 'Mowing and edging',
-      cadence: 'Biweekly',
-      yard_state: 'Overgrown',
+  test('asks every question in order and ends in one valid quote request', () => {
+    const results = talk(ANSWERS);
+    expect(results.map(({ flowState }) => flowState.step)).toEqual([
+      'service_need',
+      'cadence',
+      'yard_state',
+      'name',
+      'contact',
+      'address',
+      'done',
+    ]);
+    expect(results.filter(({ lead }) => lead)).toHaveLength(1);
+    expect(LeadInput.parse(results.at(-1)!.lead)).toEqual({
+      name: 'Jane Doe',
+      contact: '905 555 0100',
+      address: '12 Main St',
+      serviceNeed: 'Mowing',
+      cadence: 'Every week',
+      yardState: 'Normal',
     });
+  });
+
+  test('does not send the request again when the visitor keeps typing', () => {
+    const { flowState } = talk(ANSWERS).at(-1)!;
+    const [again] = talk(['Thanks!'], flowState);
+    expect(again!.done).toBe(true);
+    expect(again!.lead).toBeUndefined();
+  });
+
+  test('asks again when the contact is not a phone number or an email', () => {
+    const { flowState } = talk(ANSWERS.slice(0, 5)).at(-1)!;
+    const [vague, good] = talk(['just call me', 'jane@example.com'], flowState);
+    expect(vague!.flowState.step).toBe('contact');
+    expect(good!.flowState.step).toBe('address');
+  });
+
+  test('cuts very long answers to what a request can hold', () => {
+    const long = 'x'.repeat(4000);
+    const { lead } = talk(['Yes', long, long, long, long, `${long}@example.com`, long]).at(-1)!;
+    expect(LeadInput.safeParse(lead).success).toBe(true);
+  });
+
+  test('stops early outside Bradford without making a request', () => {
+    const [result] = talk(['No, I am in Toronto']);
+    expect(result!.done).toBe(true);
+    expect(result!.lead).toBeUndefined();
+    expect(result!.reply).toContain('Bradford');
+  });
+
+  test('never talks about prices, insurance, licences, reviews or weed, grub and pest treatment', () => {
+    const replies = [openingReply(), ...talk(ANSWERS), ...talk(['Barrie']), ...talk(ANSWERS.slice(0, 5))]
+      .map(({ reply }) => reply)
+      .join('\n');
+    expect(replies).not.toMatch(/\$\s?\d|insur|licen[cs]e|review|weed|grub|pest|herbicide/i);
+  });
+
+  test('knows the common towns outside the area', () => {
+    for (const answer of ['No, I am in Toronto', 'Newmarket', 'barrie', 'nope']) expect(isOutOfArea(answer)).toBe(true);
+    for (const answer of ['Yes, in Bradford', 'Bradford ON', 'BWG']) expect(isOutOfArea(answer)).toBe(false);
   });
 });

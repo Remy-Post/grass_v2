@@ -1,29 +1,56 @@
 @import 'tailwindcss';
+@import './tour.css';
 
+/*
+ * Colours come from the job: overcast sky and concrete for the page, turf greens, asphalt for text, and
+ * the logo's yellow for the one thing to press.
+ */
 @theme {
-  /* Brand colors — values mirror website.json#siteSettings */
   --color-brand: #1f5a3a;
-  --color-brand-dark: #163f29;
-  --color-grass: #7cb342;
+  --color-brand-dark: #14321f;
+  --color-grass: #6a9f45;
+  --color-stripe: #2a6d47;
   --color-accent: #f5c518;
-  --color-bg: #f7f6f1;
+  --color-accent-dark: #e0b20c;
+  --color-bg: #eceff0;
   --color-surface: #ffffff;
-  --color-surface-alt: #efeee7;
-  --color-ink: #1a1f1a;
-  --color-ink-soft: #4a534a;
-  --color-ink-muted: #7a807a;
-  --color-line: #e2e0d6;
+  --color-surface-alt: #dfe5e4;
+  --color-ink: #1d2422;
+  --color-ink-soft: #434d49;
+  --color-ink-muted: #5d6863;
+  --color-line: #c9d1cf;
+  --color-danger: #a32a1c;
 
-  /* Fonts */
-  --font-sans:
-    var(--font-geist), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-display: var(--font-fraunces), Georgia, 'Times New Roman', ui-serif, serif;
+  /* These stay put in night mode: text on photos, on turf and on the yellow button. */
+  --color-turf: #14321f;
+  --color-paper: #ffffff;
+  --color-asphalt: #1d2422;
 
-  /* Radii */
-  --radius-sm: 0.375rem;
-  --radius-md: 0.625rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.875rem;
+}
+
+:root {
+  --header: 4rem;
+}
+
+html[data-lawnguy-theme='night'] {
+  color-scheme: dark;
+  --color-brand: #8fd19a;
+  --color-brand-dark: #b4e3bb;
+  --color-grass: #7fb558;
+  --color-bg: #101714;
+  --color-surface: #18211d;
+  --color-surface-alt: #222d28;
+  --color-ink: #edf2ef;
+  --color-ink-soft: #c0cbc6;
+  --color-ink-muted: #9aa8a1;
+  --color-line: #36433d;
+  --color-danger: #ff9d8f;
 }
 
 @layer base {
@@ -32,133 +59,67 @@
     color: var(--color-ink);
     background-color: var(--color-bg);
     -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header) + 1rem);
   }
 
   body {
     margin: 0;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   ::selection {
-    background-color: var(--color-brand);
-    color: var(--color-surface);
+    background-color: var(--color-accent);
+    color: var(--color-asphalt);
   }
 
   *:focus-visible {
-    outline: 2px solid var(--color-brand);
-    outline-offset: 2px;
+    outline: 3px solid var(--color-brand);
+    outline-offset: 3px;
     border-radius: 2px;
   }
 
-  /* Headings default to display font */
   h1,
   h2,
   h3 {
-    font-family: var(--font-display);
-    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 }
 
-/* ── Public night mode ─────────────────────────────────────────────────── */
-html[data-lawnguy-theme='night'] {
-  color-scheme: dark;
-  background-color: #07120d;
-}
-
-html[data-lawnguy-theme='night'] body {
-  background-color: #07120d;
-  color: #eef6ec;
-}
-
-html[data-lawnguy-theme='night'] [data-public-theme-scope] {
-  --lawnguy-night-bg: #07120d;
-  --lawnguy-night-surface: #111d16;
-  --lawnguy-night-surface-alt: #17261d;
-  --lawnguy-night-ink: #eef6ec;
-  --lawnguy-night-ink-soft: #c2cfbd;
-  --lawnguy-night-ink-muted: #97a491;
-  --lawnguy-night-line: #304234;
-  --lawnguy-night-brand: #7fd28a;
-  --lawnguy-night-brand-strong: #3d9c62;
-
-  background-color: var(--lawnguy-night-bg);
-  color: var(--lawnguy-night-ink);
-}
-
-html[data-lawnguy-theme='night'] [data-public-theme-scope] .bg-bg {
-  background-color: var(--lawnguy-night-bg) !important;
-}
-
-html[data-lawnguy-theme='night'] [data-public-theme-scope] .bg-surface {
-  background-color: var(--lawnguy-night-surface) !important;
-}
-
-html[data-lawnguy-theme='night'] [data-public-theme-scope] .bg-surface-alt {
-  background-color: var(--lawnguy-night-surface-alt) !important;
-}
-
-html[data-lawnguy-theme='night'] [data-public-theme-scope] .bg-surface\/90 {
-  background-color: rgb(17 29 22 / 0.9) !important;
-}
-
-html[data-lawnguy-theme='night'] [data-public-theme-scope] .bg-surface\/95 {
-  background-color: rgb(17 29 22 / 0.95) !important;
-}
-
-html[data-lawnguy-theme='night'] [data-public-theme-scope] .bg-bg\/90 {
-  background-color: rgb(7 18 13 / 0.9) !important;
-}
-
-html[data-lawnguy-theme='night'] [data-public-theme-scope] .border-line,
-html[data-lawnguy-theme='night'] [data-public-theme-scope] .divide-line > :not([hidden]) ~ :not([hidden]) {
-  border-color: var(--lawnguy-night-line) !important;
-}
-
-html[data-lawnguy-theme='night'] [data-public-theme-scope] .text-ink {
-  color: var(--lawnguy-night-ink) !important;
-}
-
-html[data-lawnguy-theme='night'] [data-public-theme-scope] .text-ink-soft {
-  color: var(--lawnguy-night-ink-soft) !important;
-}
-
-html[data-lawnguy-theme='night'] [data-public-theme-scope] .text-ink-muted {
-  color: var(--lawnguy-night-ink-muted) !important;
-}
-
-html[data-lawnguy-theme='night'] [data-public-theme-scope] .text-brand,
-html[data-lawnguy-theme='night'] [data-public-theme-scope] .text-brand-dark {
-  color: var(--lawnguy-night-brand) !important;
-}
-
-html[data-lawnguy-theme='night'] [data-public-theme-scope] .border-brand {
-  border-color: var(--lawnguy-night-brand-strong) !important;
-}
-
-html[data-lawnguy-theme='night'] [data-public-theme-scope] .placeholder\:text-ink-muted::placeholder {
-  color: var(--lawnguy-night-ink-muted) !important;
-}
-
-html[data-lawnguy-theme='night'] [data-public-theme-scope] .bg-accent.text-ink {
-  color: #1a1f1a !important;
-}
-
-@media (hover: hover) {
-  html[data-lawnguy-theme='night'] [data-public-theme-scope] .hover\:bg-surface:hover {
-    background-color: var(--lawnguy-night-surface) !important;
+@layer components {
+  /* One family does everything. Headlines use its wide, heavy cut, like lettering on a truck door. */
+  .display {
+    font-stretch: 118%;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
   }
 
-  html[data-lawnguy-theme='night'] [data-public-theme-scope] .hover\:bg-surface-alt:hover {
-    background-color: var(--lawnguy-night-surface-alt) !important;
+  .title {
+    font-stretch: 108%;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
   }
 
-  html[data-lawnguy-theme='night'] [data-public-theme-scope] .hover\:text-ink:hover {
-    color: var(--lawnguy-night-ink) !important;
+  /* A lawn seen from above: alternating passes of the mower. */
+  .mown {
+    background-color: var(--color-turf);
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgb(255 255 255 / 0.045) 0 clamp(4.5rem, 12.5vw, 11rem),
+      transparent clamp(4.5rem, 12.5vw, 11rem) clamp(9rem, 25vw, 22rem)
+    );
+    color: var(--color-paper);
   }
 
-  html[data-lawnguy-theme='night'] [data-public-theme-scope] .hover\:text-brand:hover {
-    color: var(--lawnguy-night-brand) !important;
+  .mown *:focus-visible {
+    outline-color: var(--color-accent);
   }
 }
 
@@ -188,108 +149,10 @@ html[data-lawnguy-theme='night'] [data-public-theme-scope] .bg-accent.text-ink {
     opacity 1000ms steps(2, end) var(--delay, 0ms),
     background-color 1000ms steps(2, end) var(--delay, 0ms),
     transform 200ms ease;
-  will-change: transform, opacity;
 }
 
 .footer-dot[data-active='1'] {
   background: var(--color-brand);
-}
-
-.hero-dot-grid {
-  --dot-size: clamp(0.22rem, 62%, 0.48rem);
-  --dot-gap: clamp(0.12rem, 0.62vw, 0.24rem);
-  align-items: center;
-  aspect-ratio: var(--cols) / var(--rows);
-  gap: var(--dot-gap);
-  grid-auto-rows: minmax(0, 1fr);
-  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-  grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
-  height: 100%;
-  justify-items: center;
-  max-height: 100%;
-  max-width: 100%;
-  width: 100%;
-}
-
-.hero-dot {
-  align-self: center;
-  background: color-mix(in oklab, var(--color-ink-muted) 70%, var(--color-grass));
-  box-shadow: 0 0 0.7rem color-mix(in oklab, var(--color-grass) 28%, transparent);
-  justify-self: center;
-  max-height: 0.48rem;
-  max-width: 0.48rem;
-}
-
-.hero-dot[data-active='1'] {
-  background: var(--color-brand);
-  box-shadow: 0 0 0.85rem color-mix(in oklab, var(--color-brand) 30%, transparent);
-}
-
-/* ── Perspective hover card ───────────────────────────────────────────── */
-.perspective-card {
-  position: relative;
-  transform-style: preserve-3d;
-  perspective: 800px;
-  isolation: isolate;
-}
-
-.perspective-card-glare {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border-radius: inherit;
-  background: radial-gradient(
-    circle 200px at var(--mx, 50%) var(--my, 50%),
-    color-mix(in oklab, var(--color-accent) 20%, transparent),
-    transparent 60%
-  );
-  opacity: 0;
-  transition: opacity 220ms ease;
-  mix-blend-mode: soft-light;
-  z-index: 1;
-}
-
-.perspective-card:hover .perspective-card-glare {
-  opacity: 1;
-}
-
-@media (hover: none) {
-  .perspective-card {
-    perspective: none;
-    transform-style: flat;
-  }
-  .perspective-card-glare {
-    display: none;
-  }
-}
-
-/* ── Navigation CTA marquee ───────────────────────────────────────────── */
-@keyframes nav-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.nav-marquee-track {
-  animation: nav-marquee 18s linear infinite;
-}
-
-/* ── Lenis smooth-scroll classes ──────────────────────────────────────── */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-.lenis.lenis-stopped {
-  overflow: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -306,17 +169,120 @@ html.lenis body {
     transition: none !important;
     transform: none !important;
   }
+}
 
-  .nav-marquee-track {
-    animation: none !important;
+/* ── Service lanes ─────────────────────────────────────────────────────── */
+.lanes {
+  display: flex;
+  flex-direction: column;
+}
+
+.lane {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-turf);
+  color: var(--color-paper);
+}
+
+.lane-name {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  height: 6rem;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  list-style: none;
+  transition: height 0.45s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.lane-name::-webkit-details-marker {
+  display: none;
+}
+
+.lane-name:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: -5px;
+}
+
+.lane[open] > .lane-name {
+  height: 15rem;
+}
+
+.lane-photo {
+  object-fit: cover;
+}
+
+.lane-name::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(14 36 22 / 0.88), rgb(14 36 22 / 0.35));
+}
+
+/* Every second pass of a mower looks darker. */
+.lane:nth-child(even) > .lane-name::after {
+  background: linear-gradient(to top, rgb(14 36 22 / 0.94), rgb(14 36 22 / 0.58));
+}
+
+.lane[open] > .lane-name::after {
+  background: linear-gradient(to top, rgb(14 36 22 / 0.88), rgb(14 36 22 / 0) 60%);
+}
+
+.lane-name > span {
+  position: relative;
+  z-index: 1;
+}
+
+.lane-body {
+  padding: 1rem 1.25rem 1.75rem;
+}
+
+@media (min-width: 64rem) {
+  .lanes {
+    flex-direction: row;
+    height: 40rem;
   }
 
-  .perspective-card {
-    perspective: none;
-    transform-style: flat;
+  .lane {
+    flex: 1 1 0;
+    min-width: 0;
+    transition: flex-grow 0.55s cubic-bezier(0.3, 0.7, 0.2, 1);
   }
 
-  .perspective-card-glare {
-    display: none;
+  .lane[open] {
+    flex-grow: 5.2;
+  }
+
+  .lane:not([open]):hover {
+    flex-grow: 1.3;
+  }
+
+  .lane > .lane-name {
+    height: 40rem;
+    padding: 1.25rem;
+    transition-duration: 0.55s;
+  }
+
+  .lane[open] > .lane-name {
+    height: 21rem;
+  }
+
+  /* A closed lane is too narrow for its name, so the name runs up the stripe. */
+  .lane:not([open]) > .lane-name > span {
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+  }
+
+  .lane-body {
+    width: 37rem;
+    padding: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lane,
+  .lane-name {
+    transition: none;
   }
 }

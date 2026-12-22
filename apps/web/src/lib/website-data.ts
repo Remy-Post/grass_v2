@@ -123,20 +123,6 @@ export const faqs: Faq[] = publicOnly(parseCollection('faqs'));
 export const ctaBlocks: CtaBlock[] = publicOnly(parseCollection('cta-blocks'));
 export const footerGroups: FooterGroup[] = publicOnly(parseCollection('footer-groups'));
 
-// ─── Convenience accessors ───────────────────────────────────────────────────
-
-export function getCtaBlock(slug: 'hero' | 'final' | 'mobile-sticky'): CtaBlock | undefined {
-  return ctaBlocks.find((cta) => cta.slug === slug);
-}
-
-export function getServiceBySlug(slug: string): Service | undefined {
-  return services.find((s) => s.slug === slug);
-}
-
-export function getTransformation(): Transformation | undefined {
-  return transformations[0];
-}
-
 // ─── Other website.json sections ─────────────────────────────────────────────
 
 export const pageCopy: PageCopy = raw.pageCopy;

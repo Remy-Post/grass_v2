@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 
 export const FOOTER_DOT_GRID_ROWS = 14;
 export const FOOTER_DOT_GRID_COLUMNS = {

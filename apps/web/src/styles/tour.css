@@ -1,0 +1,266 @@
+/*
+ * The yard tour has two forms. An inline script sets data-tour on <html> before the first paint:
+ *   live   the camera walks the property while the copy scrolls over it
+ *   (none) still pictures in normal page flow, also used without JavaScript
+ * The opening screen is laid out the same way in both, so nothing jumps.
+ */
+.tour {
+  --tour-min: 27rem;
+  position: relative;
+  background: var(--color-turf);
+  color: var(--color-paper);
+  isolation: isolate;
+}
+
+.tour *:focus-visible {
+  outline-color: var(--color-accent);
+}
+
+.tour-stage {
+  position: relative;
+  height: calc(100svh - var(--header));
+  min-height: var(--tour-min);
+  overflow: hidden;
+  background: #8ba3b2;
+}
+
+.tour-poster img,
+.tour-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tour-canvas {
+  display: none;
+  opacity: 0;
+  touch-action: pan-y;
+}
+
+.tour-canvas[data-ready] {
+  opacity: 1;
+}
+
+.tour-poster-finished {
+  display: block;
+}
+
+/* Turf-coloured shade so white copy stays readable over any part of any picture. */
+.tour-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, rgb(14 36 22 / 0.94) 0%, rgb(14 36 22 / 0.8) 26%, rgb(14 36 22 / 0) 62%);
+}
+
+.tour-stops {
+  position: relative;
+  margin-top: calc(-1 * max(100svh - var(--header), var(--tour-min)));
+}
+
+.tour-frame {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.5rem 1.25rem max(1.75rem, env(safe-area-inset-bottom));
+}
+
+.tour-stop[data-stop='arrive'] .tour-frame {
+  min-height: max(100svh - var(--header), var(--tour-min));
+}
+
+.tour-copy {
+  max-width: 34rem;
+}
+
+.tour-heading {
+  font-size: clamp(1.9rem, 1.2rem + 3vw, 3.4rem);
+}
+
+.tour-stop[data-stop='arrive'] .tour-heading {
+  font-size: clamp(2.7rem, 1.3rem + 6.4vw, 6.25rem);
+  line-height: 0.95;
+}
+
+.tour-stop[data-stop='arrive'] .tour-copy {
+  max-width: 52rem;
+}
+
+.tour-stop:not([data-stop='arrive']) .tour-frame {
+  padding-block: 3.5rem;
+}
+
+.tour-still {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.tour-still img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.tour-map,
+.tour-live-only {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .tour-shade {
+    background:
+      linear-gradient(to top, rgb(14 36 22 / 0.5) 0%, rgb(14 36 22 / 0) 34%),
+      radial-gradient(95% 105% at 0% 100%, rgb(14 36 22 / 0.82) 0%, rgb(14 36 22 / 0.58) 36%, rgb(14 36 22 / 0) 68%);
+  }
+
+  .tour-frame {
+    padding-inline: clamp(2rem, 5vw, 5rem);
+    padding-bottom: clamp(2.5rem, 7vh, 5rem);
+  }
+
+  .tour-still {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tour-still:has(> :only-child) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Live ──────────────────────────────────────────────────────────────── */
+html[data-tour='live'] .tour-stage {
+  position: sticky;
+  top: var(--header);
+  height: calc(100lvh - var(--header));
+}
+
+html[data-tour='live'] .tour-canvas,
+html[data-tour='live'] .tour-map,
+html[data-tour='live'] .tour-live-only {
+  display: block;
+}
+
+html[data-tour='live'] .tour-poster-finished,
+html[data-tour='live'] .tour-still,
+html[data-tour='live'] .tour-still-only {
+  display: none;
+}
+
+html[data-tour='live'] .tour-stops {
+  margin-top: calc(-1 * max(100lvh - var(--header), var(--tour-min)));
+  pointer-events: none;
+}
+
+/* A stop is as tall as the screen plus the scroll distance its job takes. */
+html[data-tour='live'] .tour-stop {
+  --screen: max(100svh - var(--header), var(--tour-min));
+  height: calc(var(--screen) + var(--hold) * 1svh);
+}
+
+/* Neighbouring stops share part of a screen, which shortens the walk between them. */
+html[data-tour='live'] .tour-stop + .tour-stop {
+  margin-top: calc(var(--screen) * -0.3);
+}
+
+html[data-tour='live'] .tour-frame {
+  position: sticky;
+  top: var(--header);
+  height: var(--screen);
+  min-height: 0;
+  padding-block: 1.5rem max(1.75rem, env(safe-area-inset-bottom));
+}
+
+html[data-tour='live'] .tour-copy {
+  opacity: var(--shown, 1);
+}
+
+html[data-tour='live'] .tour-copy :is(a, button) {
+  pointer-events: auto;
+}
+
+html[data-tour='live'] .tour-stop[data-away] .tour-copy {
+  visibility: hidden;
+}
+
+/* The last stop hands over to the page, so the stage must not outlive it. */
+html[data-tour='live'] .tour-stop[data-stop='home'] {
+  margin-bottom: calc(-1 * (100lvh - 100svh));
+}
+
+.tour-map {
+  position: absolute;
+  right: 0.75rem;
+  top: 0.75rem;
+  width: 5.25rem;
+  color: var(--color-paper);
+}
+
+.tour-map svg {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 2px 8px rgb(0 0 0 / 0.35));
+}
+
+.tour-map a {
+  cursor: pointer;
+}
+
+.tour-map-label {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  html[data-tour='live'] .tour-frame {
+    padding-bottom: clamp(2.5rem, 7vh, 5rem);
+  }
+
+  .tour-map {
+    right: clamp(1.5rem, 3vw, 3rem);
+    top: auto;
+    bottom: 5.75rem;
+    width: clamp(10rem, 15vw, 15rem);
+  }
+
+  .tour-map-label {
+    display: block;
+  }
+}
+
+/* ── Low screens: small phones, and phones held sideways ───────────────── */
+@media (max-height: 40rem) {
+  .tour {
+    --tour-min: 19rem;
+  }
+
+  /* The copy covers most of the picture here, so the shade has to as well. */
+  .tour-shade {
+    background: linear-gradient(to top, rgb(14 36 22 / 0.94) 0%, rgb(14 36 22 / 0.78) 60%, rgb(14 36 22 / 0.5) 100%);
+  }
+
+  .tour-stop[data-stop='arrive'] .tour-heading {
+    font-size: clamp(2.2rem, 1.2rem + 4vw, 3.5rem);
+  }
+
+  .tour-copy > p:not(.text-sm) {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+  }
+
+  html[data-tour='live'] .tour-map {
+    display: none;
+  }
+}
+
+@media (max-height: 40rem) and (min-aspect-ratio: 1) {
+  .tour-shade {
+    background: linear-gradient(to right, rgb(14 36 22 / 0.92) 0%, rgb(14 36 22 / 0.8) 42%, rgb(14 36 22 / 0.1) 85%);
+  }
+
+  .tour-stop[data-stop='arrive'] .tour-copy {
+    max-width: 29rem;
+  }
+}

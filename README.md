@@ -5,7 +5,7 @@ Modern lawn care site for Bradford/BWG, driven by `brand.json` + `website.json`.
 ## Stack
 
 - **Monorepo:** pnpm workspaces + Turborepo
-- **`apps/web`** — Next.js 15 (App Router) + Tailwind v4 + Framer Motion
+- **`apps/web`** — Next.js 15 (App Router) + Tailwind v4, and a raw WebGL2 yard tour on the home page
 - **`apps/api`** — Express 5 + Mongoose + MongoDB 7
 - **`packages/brand`** — shared Zod schemas, types, color tokens, Lucide icon map
 
@@ -33,21 +33,35 @@ See `~/.claude/plans/please-create-the-website-staged-rossum.md` for the full pl
 - [x] Phase 1 — Monorepo skeleton + design system
 - [x] Phase 2 — Static frontend pages (5 routes prerender, SEO, compliance + hidden-content tests)
 - [x] Phase 3 — Backend + DB + seed + public API (homepage, leads, chat)
-- [x] Phase 4 — Interactive QuoteHelperForm + floating ChatWidget
+- [x] Phase 4 — Quote form + floating ChatWidget
 - [x] Phase 5 — Admin panel (login, dashboard, content CRUD, settings, leads)
 - [x] Phase 6 — OCI deployment artifacts (bootstrap, systemd, Nginx, SSL, backups) — see [ops/README.md](./ops/README.md)
 
-**Open work / known gaps:**
+**Known gaps:** the yard pictures are generated examples and are labelled that way. Replace them with real photos
+when there are some.
 
-- Public pages still read from `website.json` static import. Admin edits are saved
-  to MongoDB but won't appear on the public site without a separate sync step.
-  Two ways forward: (a) refactor pages to fetch from `/api/public/homepage` at
-  request time, (b) keep `website.json` as source of truth and only use admin for
-  leads. Pick one before launch.
-- Owner phone number (`siteSettings.phoneDisplay`) is still a placeholder. The
-  `Text For A Quote` CTA falls back to `mailto:` until it's filled in.
-- Real Bradford yard photos and an owner photo are still placeholders — the brand
-  spec allows mockups pre-launch as long as they're labelled.
+## Content
+
+Public pages read the database through `/api/public/homepage` and fall back to `website.json` when the API is down.
+A save in the admin panel shows on the site at once. Each deploy copies `website.json` into the database but keeps
+every item that was edited in the admin panel.
+
+## Quote requests
+
+The form and the chat both end in `saveLead` (`apps/api/src/services/leads.ts`). It saves the request first. Then, in
+the background, it:
+
+1. emails the owner the details, a map link and a reply to copy (needs `SMTP_*`)
+2. emails the customer that the request arrived, if they left an email (needs `SMTP_*`)
+3. starts a Grok Bot routine with the request (needs `LEAD_WEBHOOK_URL` and `LEAD_WEBHOOK_SECRET`)
+
+A step without its settings is skipped. On the server they live in `~/sites/lawnguy/stack/.env`.
+
+## Yard tour
+
+`assets/yard/blockout.py` (Blender) builds the property and renders depth maps, `assets/yard/pack.py` packs those and the
+photos into `apps/web/public/tour`, and `apps/web/src/components/tour` moves the camera between them. Visitors who ask
+for less motion or less data get still pictures.
 
 ## Compliance lock
 

@@ -93,7 +93,9 @@ SMTP_USER=remy.post.06@gmail.com
 SMTP_PASS=<gmail app password>
 OWNER_EMAIL=remy.post.06@gmail.com
 
-OWNER_SMS_HREF=sms:+1...
+# Starts a Grok Bot routine for each quote request (optional)
+LEAD_WEBHOOK_URL=
+LEAD_WEBHOOK_SECRET=
 ```
 
 **`/srv/lawnguy/apps/web/.env.local`** — copy from `apps/web/.env.local.example` and fill in:
