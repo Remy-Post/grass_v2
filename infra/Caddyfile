@@ -1,0 +1,40 @@
+# lawnguybradford.ca on the Oracle VM. ~/Business/Sites/infra/new-site.sh installs this block in the VM's
+# Caddyfile. The containers come from infra/stack/compose.yml and are reached by name on n8n_default.
+lawnguybradford.ca {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options DENY
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# The deploy workflow checks this file to confirm the live build.
+	handle /version.txt {
+		root * /srv/sites/lawnguy/current
+		header Cache-Control "no-store"
+		file_server
+	}
+
+	# Only the public API is reachable from outside. The admin panel calls /api/admin over the Docker network.
+	@api path /api/public/* /api/health
+	handle @api {
+		request_body {
+			max_size 64KB
+		}
+		reverse_proxy lawnguy-api:3001
+	}
+
+	@media path /images/* /models/*
+	header @media Cache-Control "public, max-age=604800, stale-while-revalidate=86400"
+
+	handle {
+		reverse_proxy lawnguy-web:3000
+	}
+}
+
+www.lawnguybradford.ca {
+	redir https://lawnguybradford.ca{uri} permanent
+}

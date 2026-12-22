@@ -11,6 +11,9 @@ export function createApp() {
   const app = express();
 
   app.disable('x-powered-by');
+  // One proxy (Caddy) sits in front in production. Without this every visitor shares
+  // the proxy's address, and so shares a single rate limit.
+  if (env.NODE_ENV === 'production') app.set('trust proxy', 1);
   app.use(pinoHttp({ logger }));
   app.use(cors({ origin: env.CORS_ORIGIN, credentials: true }));
   app.use(express.json({ limit: '1mb' }));

@@ -69,6 +69,7 @@ contentAdminRouter.put(
           enabled: v.enabled,
           order: v.order,
           data: v.data,
+          adminEditedAt: new Date(),
         },
         { new: true, upsert: true, setDefaultsOnInsert: true },
       ).lean();
