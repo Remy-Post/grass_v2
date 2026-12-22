@@ -1,0 +1,66 @@
+# Every merged PR publishes lawnguybradford.ca to the Oracle VM. The deploy key can only run
+# "publish-site lawnguy" there (set up by ~/Business/Sites/infra/new-site.sh). The images build on the VM.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  SITE_URL: https://lawnguybradford.ca/
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: production
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Test before publishing
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+          pnpm typecheck
+          pnpm test
+
+      - name: Assemble the upload
+        run: |
+          mkdir -p upload/site upload/stack/app
+          printf '%s\n' "$GITHUB_SHA" > upload/site/version.txt
+          printf '<!doctype html><title>The Lawn Guy Bradford</title>\n' > upload/site/index.html
+          cp infra/stack/compose.yml upload/stack/
+          git archive HEAD | tar -x -C upload/stack/app
+
+      - name: Publish to Oracle VM
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          if [ -z "$DEPLOY_KEY" ] || [ -z "$DEPLOY_HOST" ]; then
+            echo "::error::Deploy secrets are missing. Run ~/Business/Sites/infra/new-site.sh for this repo first."; exit 1
+          fi
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          tar -czf - -C upload . | ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o BatchMode=yes "$DEPLOY_HOST"
+
+      - name: Check the live site
+        run: |
+          for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            if [ "$(curl -fsS --max-time 15 "${SITE_URL}version.txt" 2>/dev/null)" = "$GITHUB_SHA" ] \
+               && curl -fsS --max-time 15 -o /dev/null "$SITE_URL"; then
+              echo "OK $SITE_URL serves $GITHUB_SHA"; exit 0
+            fi
+            sleep 5
+          done
+          echo "::warning::$SITE_URL isn't serving this build yet (DNS or TLS not ready?)"

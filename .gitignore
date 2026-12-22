@@ -59,3 +59,6 @@ Thumbs.db
 .codex-reference-shots/
 .codex-smoke-shots/
 .codex-video-frames/
+
+# The deploy template holds no values
+!infra/stack/.env.example

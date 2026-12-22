@@ -34,7 +34,10 @@ const EnvSchema = z.object({
   LEAD_HOURLY_LIMIT: z.coerce.number().int().positive().default(20),
 });
 
-const parsed = EnvSchema.safeParse(process.env);
+// Docker Compose passes unset values as empty strings; treat those as missing.
+const parsed = EnvSchema.safeParse(
+  Object.fromEntries(Object.entries(process.env).filter(([, value]) => value !== '')),
+);
 
 if (!parsed.success) {
   console.error('Invalid environment variables:', parsed.error.flatten().fieldErrors);

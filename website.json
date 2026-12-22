@@ -142,7 +142,7 @@
     "heroBody": "Mowing, trimming, edging, and seasonal yard care by Remy. Request a quote, book a visit, and come home to a sharper lawn.",
     "heroPhotoLabel": "interactive lawn hero - overgrown to clean cut Bradford yard",
     "socialScore": "3 years",
-    "socialCount": "Local lawn care experience; reviews starting this season",
+    "socialCount": "Local lawn care experience, with regular mowing clients in Bradford",
     "googleBusinessProfileUrl": "https://www.google.com/search?q=The%20Lawn%20Guy%20Bradford%20ON",
     "trustBadges": [
       {
@@ -244,9 +244,9 @@
             "Quick finish check before leaving when possible"
           ],
           "freq": "Weekly, biweekly, or as-needed",
-          "beforeImageSrc": "/images/service-uncut.png",
-          "afterImageSrc": "/images/service-cut.png",
-          "itemImageSrc": "/images/service-cut.png",
+          "beforeImageSrc": "/images/service-uncut.webp",
+          "afterImageSrc": "/images/service-cut.webp",
+          "itemImageSrc": "/images/service-cut.webp",
           "reviewKeywords": [
             "mow",
             "mowing",
@@ -277,9 +277,9 @@
             "Pair with mowing for a finished look"
           ],
           "freq": "With mowing or as quoted",
-          "beforeImageSrc": "/images/service-untrim.png",
-          "afterImageSrc": "/images/service-trim.png",
-          "itemImageSrc": "/images/service-trim.png",
+          "beforeImageSrc": "/images/service-untrim.webp",
+          "afterImageSrc": "/images/service-trim.webp",
+          "itemImageSrc": "/images/service-trim.webp",
           "reviewKeywords": [
             "edge",
             "edging",
@@ -309,9 +309,9 @@
             "Quote disposal or bagging needs after seeing the property"
           ],
           "freq": "Fall and as-needed",
-          "beforeImageSrc": "/images/service-unleafs.png",
-          "afterImageSrc": "/images/service-leafs.png",
-          "itemImageSrc": "/images/service-leafs.png",
+          "beforeImageSrc": "/images/service-unleafs.webp",
+          "afterImageSrc": "/images/service-leafs.webp",
+          "itemImageSrc": "/images/service-leafs.webp",
           "reviewKeywords": [
             "leaf",
             "leaves",
@@ -341,9 +341,9 @@
             "Suggestions for mowing or add-ons after the visit"
           ],
           "freq": "Spring and fall",
-          "beforeImageSrc": "/images/service-unseasonalCleanup.png",
-          "afterImageSrc": "/images/service-seasonalCleanup.png",
-          "itemImageSrc": "/images/service-seasonalCleanup.png",
+          "beforeImageSrc": "/images/service-unseasonalCleanup.webp",
+          "afterImageSrc": "/images/service-seasonalCleanup.webp",
+          "itemImageSrc": "/images/service-seasonalCleanup.webp",
           "reviewKeywords": [
             "seasonal cleanup",
             "spring cleanup",
@@ -372,9 +372,9 @@
             "Set simple expectations for watering and follow-up"
           ],
           "freq": "Seasonal and as-needed",
-          "beforeImageSrc": "/images/service-unairated.png",
-          "afterImageSrc": "/images/service-airated.png",
-          "itemImageSrc": "/images/service-airated.png",
+          "beforeImageSrc": "/images/service-unairated.webp",
+          "afterImageSrc": "/images/service-airated.webp",
+          "itemImageSrc": "/images/service-airated.webp",
           "reviewKeywords": [
             "seed",
             "seeding",
@@ -404,9 +404,9 @@
             "Suggest only what the yard actually needs"
           ],
           "freq": "As-needed add-on",
-          "beforeImageSrc": "/images/service-ungarden.png",
-          "afterImageSrc": "/images/service-garden.png",
-          "itemImageSrc": "/images/service-garden.png",
+          "beforeImageSrc": "/images/service-ungarden.webp",
+          "afterImageSrc": "/images/service-garden.webp",
+          "itemImageSrc": "/images/service-garden.webp",
           "reviewKeywords": [
             "garden",
             "garden maintenance",
@@ -636,14 +636,14 @@
           "eyebrow": "The clean finish",
           "title": "Same yard.",
           "emphasis": "Sharper result.",
-          "subtitle": "Drag, hover, or scroll through a real overgrown-to-clean lawn transformation from Bradford/BWG.",
+          "subtitle": "Drag to see what a first cut does for an overgrown yard. Example images, until this season's yards are photographed.",
           "badges": [
             "Cut + trim + blow",
             "Bradford/BWG",
-            "Real yard photos"
+            "Example images"
           ],
-          "beforeImageSrc": "/images/service-uncut.png",
-          "afterImageSrc": "/images/service-cut.png",
+          "beforeImageSrc": "/images/service-uncut.webp",
+          "afterImageSrc": "/images/service-cut.webp",
           "beforeLabel": "before - overgrown lawn",
           "afterLabel": "after - clean cut lawn",
           "beforeTone": "before",

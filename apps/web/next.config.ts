@@ -1,3 +1,4 @@
+import path from 'node:path';
 import type { NextConfig } from 'next';
 import { PHASE_DEVELOPMENT_SERVER } from 'next/constants';
 
@@ -7,6 +8,9 @@ function createNextConfig(phase: string): NextConfig {
   return {
     distDir: isDevelopmentServer ? '.next-dev' : '.next',
     reactStrictMode: true,
+    // Self-contained server for the Docker image; tracing starts at the monorepo root.
+    output: 'standalone',
+    outputFileTracingRoot: path.resolve(process.cwd(), '../..'),
     transpilePackages: ['@lawnguy/brand'],
     typedRoutes: true,
     images: {

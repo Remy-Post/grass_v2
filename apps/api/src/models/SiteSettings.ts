@@ -9,6 +9,8 @@ const SiteSettingsSchemaDef = new Schema(
   {
     key: { type: String, required: true, unique: true, default: 'default' },
     data: { type: Schema.Types.Mixed, required: true },
+    // Set when saved from the admin panel, so a deploy never overwrites that edit.
+    adminEditedAt: { type: Date },
   },
   { timestamps: true, minimize: false },
 );

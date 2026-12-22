@@ -26,7 +26,7 @@ settingsAdminRouter.put(
         res.status(400).json({ error: 'ValidationError', issues: parsed.error.flatten() });
         return;
       }
-      const doc = await upsertSiteSettings(parsed.data);
+      const doc = await upsertSiteSettings(parsed.data, { adminEditedAt: new Date() });
       res.json({ data: doc?.data });
     } catch (err) {
       next(err);

@@ -8,6 +8,8 @@ const ContentItemSchemaDef = new Schema(
     enabled: { type: Boolean, required: true, default: true, index: true },
     order: { type: Number, required: true, default: 0 },
     data: { type: Schema.Types.Mixed, required: true },
+    // Set when saved from the admin panel, so a deploy never overwrites that edit.
+    adminEditedAt: { type: Date },
   },
   { timestamps: true, minimize: false },
 );

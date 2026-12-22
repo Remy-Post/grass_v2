@@ -47,10 +47,13 @@ export async function upsertContentItem(args: {
   ).lean();
 }
 
-export async function upsertSiteSettings(data: unknown) {
+export async function upsertSiteSettings(
+  data: unknown,
+  { adminEditedAt }: { adminEditedAt?: Date } = {},
+) {
   return SiteSettingsModel.findOneAndUpdate(
     { key: 'default' },
-    { key: 'default', data },
+    { key: 'default', data, ...(adminEditedAt ? { adminEditedAt } : {}) },
     { upsert: true, new: true, setDefaultsOnInsert: true },
   ).lean();
 }
