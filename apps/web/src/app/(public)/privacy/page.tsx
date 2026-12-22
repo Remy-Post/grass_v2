@@ -1,66 +1,55 @@
 import type { Metadata } from 'next';
 import { Container } from '@/components/shared/Container';
 import { Section } from '@/components/shared/Section';
-import { siteSettings } from '@/lib/website-data';
+import { getSiteContent } from '@/lib/site-content';
 
 export const metadata: Metadata = {
   title: 'Privacy',
-  description: 'How The Lawn Guy Bradford handles quote requests and contact details.',
-  alternates: {
-    canonical: '/privacy',
-  },
+  description: 'What The Lawn Guy Bradford does with the details you send.',
+  alternates: { canonical: '/privacy' },
 };
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const { settings } = await getSiteContent();
+  const parts = [
+    {
+      title: 'What I collect',
+      body: 'The quote form and the chat ask for your name, a phone number or email, your address, and what your yard needs. The site also records your internet address and browser type with each request, to stop spam.',
+    },
+    {
+      title: 'What I use it for',
+      body: 'To answer you, plan visits, give you a price and do the work. I do not sell your details or use them for ads.',
+    },
+    {
+      title: 'Who else handles it',
+      body: 'Your request is stored on a server I run. It is sent to me by email. If you gave an email address, the site sends you a note that your request arrived. An AI tool may read your request to help me write a reply, and I check that reply before it goes to you.',
+    },
+    {
+      title: 'Seeing or deleting it',
+      body: 'Email me and I will tell you what I have about you, fix it, or delete it.',
+    },
+  ];
   return (
-    <Section pad="lg">
+    <Section>
       <Container className="max-w-3xl">
-        <header className="space-y-3">
-          <p className="text-sm font-medium uppercase tracking-wider text-ink-muted">
-            Last updated May 5, 2026
+        <h1 className="display text-4xl sm:text-5xl">Privacy</h1>
+        <p className="mt-4 text-lg text-ink-soft">
+          I only ask for what I need to look after your yard. This page was last updated on December 22, 2026.
+        </p>
+        <div className="mt-10 space-y-8">
+          {parts.map(({ title, body }) => (
+            <section key={title}>
+              <h2 className="title text-2xl">{title}</h2>
+              <p className="mt-2 text-ink-soft">{body}</p>
+            </section>
+          ))}
+          <p>
+            My email is{' '}
+            <a href={settings.emailHref} className="font-semibold text-brand underline underline-offset-4">
+              {settings.emailDisplay}
+            </a>
+            .
           </p>
-          <h1 className="font-display text-4xl font-semibold sm:text-5xl">Privacy</h1>
-          <p className="text-ink-soft">
-            The Lawn Guy Bradford only collects the information needed to answer quote requests,
-            plan visits, and keep in touch about lawn care work.
-          </p>
-        </header>
-
-        <div className="mt-10 space-y-8 text-ink-soft">
-          <section className="space-y-2">
-            <h2 className="font-display text-2xl font-semibold text-ink">Information Collected</h2>
-            <p>
-              Quote and contact forms may ask for your name, contact details, address or service
-              area, yard notes, photos you choose to share, and the services you are interested in.
-            </p>
-          </section>
-
-          <section className="space-y-2">
-            <h2 className="font-display text-2xl font-semibold text-ink">How It Is Used</h2>
-            <p>
-              This information is used to respond to requests, prepare estimates, schedule visits,
-              complete requested work, and follow up about service details.
-            </p>
-          </section>
-
-          <section className="space-y-2">
-            <h2 className="font-display text-2xl font-semibold text-ink">Sharing</h2>
-            <p>
-              Personal details are not sold. Information is only shared when needed to operate the
-              site, respond to your request, comply with law, or complete work you asked for.
-            </p>
-          </section>
-
-          <section className="space-y-2">
-            <h2 className="font-display text-2xl font-semibold text-ink">Contact</h2>
-            <p>
-              To ask about your information, email{' '}
-              <a href={siteSettings.emailHref} className="font-medium text-brand hover:underline">
-                {siteSettings.emailDisplay}
-              </a>
-              .
-            </p>
-          </section>
         </div>
       </Container>
     </Section>

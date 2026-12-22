@@ -1,42 +1,28 @@
-import type { ElementType, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
-type Tone = 'default' | 'surface' | 'surface-alt' | 'brand';
-type Pad = 'sm' | 'md' | 'lg';
+type Tone = 'default' | 'surface' | 'surface-alt' | 'mown';
 
 type Props = {
   children: ReactNode;
   className?: string;
   id?: string;
-  as?: ElementType;
-  pad?: Pad;
   tone?: Tone;
-};
-
-const PADDING: Record<Pad, string> = {
-  sm: 'py-10 sm:py-14',
-  md: 'py-14 sm:py-20',
-  lg: 'py-20 sm:py-28',
+  /** Id of the heading that names this section */
+  labelledBy?: string;
 };
 
 const TONE: Record<Tone, string> = {
   default: '',
   surface: 'bg-surface',
   'surface-alt': 'bg-surface-alt',
-  brand: 'bg-brand text-surface',
+  mown: 'mown',
 };
 
-export function Section({
-  children,
-  className,
-  id,
-  as: Tag = 'section',
-  pad = 'md',
-  tone = 'default',
-}: Props) {
+export function Section({ children, className, id, tone = 'default', labelledBy }: Props) {
   return (
-    <Tag id={id} className={cn(PADDING[pad], TONE[tone], className)}>
+    <section id={id} aria-labelledby={labelledBy} className={cn('py-16 sm:py-24', TONE[tone], className)}>
       {children}
-    </Tag>
+    </section>
   );
 }

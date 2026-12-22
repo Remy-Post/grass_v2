@@ -12,7 +12,9 @@ export const QUOTE_HELPER_STEPS = [
   'service_need',
   'cadence',
   'yard_state',
-  'contact_handoff',
+  'name',
+  'contact',
+  'address',
   'done',
 ] as const;
 
@@ -32,12 +34,6 @@ export const ChatResponse = z.object({
   reply: z.string(),
   flowState: ChatFlowState,
   done: z.boolean(),
-  handoff: z
-    .object({
-      smsHref: z.string().optional(),
-      mailtoHref: z.string().optional(),
-    })
-    .optional(),
 });
 
 export type ChatMessageRole = z.infer<typeof ChatMessageRole>;

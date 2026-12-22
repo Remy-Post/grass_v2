@@ -1,12 +1,9 @@
 import type { ChatFlowState, ChatMessage, QuoteHelperStep } from '@lawnguy/brand';
-import { env } from '../config/env.js';
+import type { LeadDetails } from './leads.js';
 
 /**
- * 5-question scripted state machine for the contact-page quote helper.
- * Pure functions, no DB, no LLM — easy to unit-test and impossible to drift
- * away from the brand-approved guardrails.
- *
- * The order matches website.json#quoteHelper.shortFlowQuestions.
+ * The scripted quote chat. It asks one question at a time and ends in a saved quote request.
+ * Pure functions with no database and no AI, so it can only ever say what is written here.
  */
 
 const STEP_ORDER: QuoteHelperStep[] = [
@@ -14,20 +11,25 @@ const STEP_ORDER: QuoteHelperStep[] = [
   'service_need',
   'cadence',
   'yard_state',
-  'contact_handoff',
+  'name',
+  'contact',
+  'address',
   'done',
 ];
 
 const STEP_QUESTIONS: Record<QuoteHelperStep, string> = {
-  location: 'Hi! Is the property in Bradford or BWG?',
+  location: 'Hi! I can get your quote started. Is the yard in Bradford West Gwillimbury?',
   service_need:
-    'What do you need help with? (mowing, trimming/edging, cleanup, seeding/fertilizing, garden maintenance, or not sure)',
-  cadence: 'Is this weekly, biweekly, or one-time?',
-  yard_state: 'Is the lawn pretty normal, overgrown, or needing a full cleanup?',
-  contact_handoff:
-    'Thanks. The best next step is to text Remy with your address, what you need, and a few yard photos if you have them. He will help you book a quick look and give a clear quote.',
-  done: 'You are all set — just text Remy when you are ready.',
+    'What do you need help with? Mowing, trimming, a cleanup, seeding, garden beds, or not sure yet?',
+  cadence: 'How often? Every week, every two weeks, or just once?',
+  yard_state: 'How does the lawn look now? Pretty normal, overgrown, or in need of a full cleanup?',
+  name: 'Thanks. I can send this to Remy for you. What is your name?',
+  contact: 'What is the best phone number or email to reach you?',
+  address: 'Last one. What is the address of the yard?',
+  done: 'Remy has your request. If you want to add something or send photos, text him.',
 };
+
+const NOT_CONTACT = 'I need a phone number or an email so Remy can reach you. Which one works best?';
 
 export const INITIAL_FLOW_STATE: ChatFlowState = {
   step: 'location',
@@ -37,70 +39,59 @@ export const INITIAL_FLOW_STATE: ChatFlowState = {
 export function isOutOfArea(answer: string): boolean {
   const a = answer.trim().toLowerCase();
   if (a === 'no' || a === 'nope' || a.startsWith('no,') || a.includes('not in')) return true;
-  if (
-    a.includes('toronto') ||
-    a.includes('newmarket') ||
-    a.includes('barrie') ||
-    a.includes('aurora')
-  ) {
-    return true;
-  }
-  return false;
+  return ['toronto', 'newmarket', 'barrie', 'aurora'].some((town) => a.includes(town));
+}
+
+function looksLikeContact(answer: string): boolean {
+  return /\S@\S+\.\S/.test(answer) || answer.replace(/\D/g, '').length >= 7;
 }
 
 export type AdvanceResult = {
   reply: string;
   flowState: ChatFlowState;
   done: boolean;
-  handoff?: { smsHref?: string; mailtoHref?: string };
+  /** Set once, when the last question is answered. The caller saves it. */
+  lead?: LeadDetails;
 };
 
-export function advance(
-  current: ChatFlowState,
-  userMessage: string,
-): AdvanceResult {
-  const trimmed = userMessage.trim();
-  const newAnswers: Record<string, string> = { ...current.answers, [current.step]: trimmed };
-
-  // Bradford-only guardrail: bail early on the location step.
-  if (current.step === 'location' && trimmed.length > 0 && isOutOfArea(trimmed)) {
-    return {
-      reply:
-        'Right now The Lawn Guy Bradford only serves Bradford/BWG. Thanks for reaching out — feel free to email Remy if your property is just outside the area.',
-      flowState: {
-        step: 'done',
-        answers: newAnswers,
-      },
-      done: true,
-      handoff: { mailtoHref: `mailto:${env.OWNER_EMAIL}` },
-    };
-  }
+export function advance(current: ChatFlowState, userMessage: string): AdvanceResult {
+  const answer = userMessage.trim();
 
   if (current.step === 'done') {
+    return { reply: STEP_QUESTIONS.done, flowState: current, done: true };
+  }
+  if (current.step === 'contact' && !looksLikeContact(answer)) {
+    return { reply: NOT_CONTACT, flowState: current, done: false };
+  }
+
+  const answers: Record<string, string> = { ...current.answers, [current.step]: answer };
+
+  if (current.step === 'location' && isOutOfArea(answer)) {
     return {
-      reply: STEP_QUESTIONS.done,
-      flowState: { step: 'done', answers: newAnswers },
+      reply:
+        'I only work in Bradford West Gwillimbury right now. If you live just outside it, send Remy a message anyway. He will tell you honestly if he can help.',
+      flowState: { step: 'done', answers },
       done: true,
     };
   }
 
-  const idx = STEP_ORDER.indexOf(current.step);
-  const next = STEP_ORDER[idx + 1] ?? 'done';
-  const reply = STEP_QUESTIONS[next];
-
-  const isHandoff = next === 'contact_handoff' || next === 'done';
-  const handoff = isHandoff
-    ? {
-        ...(env.OWNER_SMS_HREF ? { smsHref: env.OWNER_SMS_HREF } : {}),
-        mailtoHref: `mailto:${env.OWNER_EMAIL}`,
-      }
-    : undefined;
+  const next = STEP_ORDER[STEP_ORDER.indexOf(current.step) + 1] ?? 'done';
+  if (next !== 'done') {
+    return { reply: STEP_QUESTIONS[next], flowState: { step: next, answers }, done: false };
+  }
 
   return {
-    reply,
-    flowState: { step: next, answers: newAnswers },
-    done: next === 'done' || next === 'contact_handoff',
-    handoff,
+    reply: `Got it. Remy will read this and get back to you to set up a quick look at the yard. If you have photos, text them to him.`,
+    flowState: { step: 'done', answers },
+    done: true,
+    lead: {
+      name: (answers.name ?? '').slice(0, 120),
+      contact: (answers.contact ?? '').slice(0, 200),
+      address: answer.slice(0, 300),
+      serviceNeed: answers.service_need?.slice(0, 120),
+      cadence: answers.cadence?.slice(0, 40),
+      yardState: answers.yard_state?.slice(0, 40),
+    },
   };
 }
 
@@ -113,9 +104,5 @@ export function openingReply(): AdvanceResult {
 }
 
 export function lastUserMessage(messages: ChatMessage[]): string {
-  for (let i = messages.length - 1; i >= 0; i--) {
-    const m = messages[i];
-    if (m && m.role === 'user') return m.content;
-  }
-  return '';
+  return messages.filter(({ role }) => role === 'user').at(-1)?.content ?? '';
 }

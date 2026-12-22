@@ -21,11 +21,11 @@ export function telHref(phone: string): string {
 
 export function mailtoHref(email: string, subject?: string, body?: string): string {
   if (!email) return '';
-  const params = new URLSearchParams();
-  if (subject) params.set('subject', subject);
-  if (body) params.set('body', body);
-  const qs = params.toString();
-  return `mailto:${email}${qs ? `?${qs}` : ''}`;
+  // Mail apps show a "+" as a plus sign, so spaces have to be %20. URLSearchParams would write "+".
+  const query = [subject && `subject=${encodeURIComponent(subject)}`, body && `body=${encodeURIComponent(body)}`]
+    .filter(Boolean)
+    .join('&');
+  return `mailto:${email}${query ? `?${query}` : ''}`;
 }
 
 export function isEnabled<T extends { enabled: boolean }>(item: T): boolean {

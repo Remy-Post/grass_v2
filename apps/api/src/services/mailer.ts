@@ -16,13 +16,14 @@ function getTransporter(): Transporter | null {
   return transporter;
 }
 
-type SendArgs = {
+type Email = {
+  to: string;
   subject: string;
   text: string;
-  html?: string;
+  replyTo?: string;
 };
 
-export async function sendOwnerEmail({ subject, text, html }: SendArgs): Promise<boolean> {
+export async function sendEmail({ to, subject, text, replyTo }: Email): Promise<boolean> {
   const t = getTransporter();
   if (!t) {
     logger.warn({ subject }, 'mailer: SMTP not configured, skipping email');
@@ -30,11 +31,11 @@ export async function sendOwnerEmail({ subject, text, html }: SendArgs): Promise
   }
   try {
     await t.sendMail({
-      from: env.SMTP_USER,
-      to: env.OWNER_EMAIL,
+      from: { name: 'The Lawn Guy Bradford', address: env.SMTP_FROM ?? env.SMTP_USER ?? '' },
+      to,
       subject,
       text,
-      ...(html ? { html } : {}),
+      ...(replyTo ? { replyTo } : {}),
     });
     return true;
   } catch (err) {

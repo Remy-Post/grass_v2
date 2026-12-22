@@ -1,67 +1,72 @@
 import Link from 'next/link';
 import type { Route } from 'next';
 import Image from 'next/image';
+import type { FooterGroup, SiteSettings } from '@lawnguy/brand';
+import { hasPublicPhoneNumber } from '@/lib/contact-href';
 import { Container } from './Container';
-import { footerGroups, siteSettings } from '@/lib/website-data';
 
-const FOOTER_LINK_HREF: Record<string, Route> = {
+/** Footer links are edited by label in the admin panel. This says where each label goes. */
+const LINK_HREF: Record<string, string> = {
   'Lawn mowing': '/services#mowing',
   'Trimming and edging': '/services#trimming-edging',
   'Leaf cleanup': '/services#leaf-cleanup',
   'Seasonal cleanup': '/services#seasonal-cleanup',
+  'Seeding and fertilizing': '/services#seeding-fertilizing',
   'Garden maintenance': '/services#garden-maintenance',
   About: '/about',
-  'Quote Visit': '/quote-visit',
-  'Service Area': '/about#service-area',
+  'Quote visit': '/quote-visit',
+  'Service area': '/about#service-area',
   Contact: '/contact',
   FAQ: '/contact#faq',
-  'Rain Policy': '/contact#faq',
-  'Before Your Visit': '/contact#faq',
-  Partner: '/partner',
-  'Web Development Team': '/partner',
+  'If it rains': '/contact#faq-rain',
+  'Before a visit': '/contact#faq-before-visit',
+  'Who made this website': '/partner',
   Privacy: '/privacy',
 };
 
-export function Footer() {
+export function Footer({ settings, groups }: { settings: SiteSettings; groups: FooterGroup[] }) {
+  const link = 'inline-block py-1 text-ink-soft transition-colors hover:text-brand';
   return (
-    <footer className="border-t border-line bg-surface-alt" role="contentinfo">
-      <Container className="grid gap-10 py-14 sm:grid-cols-2 md:grid-cols-4">
-        <div className="space-y-3">
-          <Link href="/" aria-label={`${siteSettings.businessName} home`} className="block w-fit">
-            <Image
-              src="/images/lawnguy-logo-full-transparent.webp"
-              alt={siteSettings.businessName}
-              width={1128}
-              height={635}
-              sizes="(min-width: 768px) 224px, 192px"
-              className="h-auto w-48 rounded-sm md:w-56"
-            />
-          </Link>
-          <p className="text-sm text-ink-soft">{siteSettings.serviceArea}</p>
-          <p className="text-sm text-ink-muted">{siteSettings.socialCount}</p>
+    <footer className="border-t border-line bg-surface">
+      <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
+        <div className="space-y-4">
+          <Image
+            src="/images/lawnguy-logo-full-transparent.webp"
+            alt={settings.businessName}
+            width={1128}
+            height={635}
+            sizes="208px"
+            className="h-auto w-52"
+          />
+          <address className="not-italic">
+            {hasPublicPhoneNumber(settings) ? (
+              <a href={settings.phoneHref} className={link}>
+                {settings.phoneDisplay}
+              </a>
+            ) : null}
+            <br />
+            <a href={settings.emailHref} className={link}>
+              {settings.emailDisplay}
+            </a>
+          </address>
+          <p className="text-ink-soft">Serving {settings.serviceArea}, Ontario.</p>
         </div>
-        {footerGroups.map((group) => (
-          <div key={group.slug} className="space-y-3">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-ink-muted">
-              {group.data.title}
-            </h2>
-            <ul className="space-y-2 text-sm">
-              {group.data.links.map((label) => {
-                const href = FOOTER_LINK_HREF[label];
-                return (
+        {groups.map(({ slug, data }) => (
+          <nav key={slug} aria-label={data.title}>
+            <h2 className="title text-lg">{data.title}</h2>
+            <ul className="mt-2">
+              {data.links.map((label) => {
+                const href = LINK_HREF[label];
+                return href ? (
                   <li key={label}>
-                    {href ? (
-                      <Link href={href} className="text-ink-soft transition-colors hover:text-brand">
-                        {label}
-                      </Link>
-                    ) : (
-                      <span className="text-ink-soft">{label}</span>
-                    )}
+                    <Link href={href as Route} className={link}>
+                      {label}
+                    </Link>
                   </li>
-                );
+                ) : null;
               })}
             </ul>
-          </div>
+          </nav>
         ))}
       </Container>
     </footer>

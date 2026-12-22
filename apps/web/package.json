@@ -16,8 +16,6 @@
   },
   "dependencies": {
     "@lawnguy/brand": "workspace:*",
-    "framer-motion": "^11.13.0",
-    "lenis": "^1.1.20",
     "lucide-react": "^0.469.0",
     "next": "^15.1.0",
     "react": "^19.0.0",
