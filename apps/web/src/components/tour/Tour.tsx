@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { LinkButton } from '@/components/shared/Button';
 import { getTextHref } from '@/lib/contact-href';
-import { fill } from '@/lib/i18n';
+import { fill, localHref } from '@/lib/i18n';
 import type { Site } from '@/lib/site-content';
 import { TOUR_MODE_SCRIPT } from './mode';
 import type { Stop } from './path';
@@ -89,7 +89,7 @@ export function Tour({
   const [beforeSkip, afterSkip] = say.scrollHint.split('{skip}');
   const actions = (
     <div className="mt-6 flex flex-wrap items-center gap-3">
-      <LinkButton href="#quote" variant="accent" size="lg">
+      <LinkButton href={localHref(lang, '/contact')} variant="accent" size="lg">
         {quoteLabel}
       </LinkButton>
       <LinkButton href={textHref} variant="on-photo" size="lg">
@@ -148,7 +148,7 @@ export function Tour({
               <p className="mt-4 text-lg text-paper/90">{body}</p>
               <p className="mt-4">
                 <a
-                  href={`#${service}`}
+                  href={localHref(lang, `/services/${service}`)}
                   className="font-semibold text-accent underline underline-offset-4"
                 >
                   {fill(say.includes, {

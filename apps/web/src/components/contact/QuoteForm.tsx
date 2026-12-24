@@ -1,24 +1,26 @@
 'use client';
 
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { normalizeLeadAddress } from '@lawnguy/brand/helpers';
-import { Button, LinkButton } from '@/components/shared/Button';
+import { Button } from '@/components/shared/Button';
 import type { Language } from '@lawnguy/brand';
 import { postLead } from '@/lib/api';
 import { withMessage } from '@/lib/contact-href';
-import { fill } from '@/lib/i18n';
+import { fill, localHref } from '@/lib/i18n';
 import type { Choice } from '@/lib/site-content';
+import { rememberName } from '@/lib/thanks';
 import type { Messages } from '@/messages';
 import { AddressAutocompleteInput } from './AddressAutocompleteInput';
 
 type Status =
   | { kind: 'idle' }
   | { kind: 'sending' }
-  | { kind: 'sent'; name: string }
   | { kind: 'failed'; message: string; fields?: Record<string, string[]> };
 
 type Props = {
   services: Choice[];
+  /** The service to pick for a visitor who comes from that service's page, by its address */
+  choiceFor: Record<string, string>;
   lawnSizes: Choice[];
   buttonLabel: string;
   helperText: string;
@@ -38,11 +40,9 @@ const CADENCES = ['Every week', 'Every two weeks', 'Just once', UNSURE];
 const INPUT =
   'w-full rounded-md border border-line bg-bg px-3 py-2.5 text-base text-ink aria-invalid:border-danger focus:border-brand focus:outline-3 focus:outline-brand/40';
 
-/** The form is long, so the thank-you can appear above the screen. Moving focus brings it into view and reads it out. */
-const focusOnArrival = (panel: HTMLElement | null) => panel?.focus();
-
 export function QuoteForm({
   services,
+  choiceFor,
   lawnSizes,
   buttonLabel,
   helperText,
@@ -54,6 +54,20 @@ export function QuoteForm({
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const [address, setAddress] = useState('');
   const [fallbackHref, setFallbackHref] = useState(textHref);
+  const serviceRef = useRef<HTMLSelectElement>(null);
+
+  useEffect(() => {
+    const asked = choiceFor[new URLSearchParams(window.location.search).get('service') ?? ''];
+    if (asked) serviceRef.current!.value = asked;
+  }, [choiceFor]);
+
+  useEffect(() => {
+    // Going back from the thank-you page finds this page as it was left: busy sending.
+    const onReturn = ({ persisted }: PageTransitionEvent) =>
+      persisted && setStatus({ kind: 'idle' });
+    window.addEventListener('pageshow', onReturn);
+    return () => window.removeEventListener('pageshow', onReturn);
+  }, []);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -79,7 +93,8 @@ export function QuoteForm({
     setStatus({ kind: 'sending' });
     const result = await postLead(input);
     if (result.ok) {
-      setStatus({ kind: 'sent', name: input.name.split(' ')[0]! });
+      rememberName(input.name.split(' ')[0]!);
+      window.location.assign(localHref(lang, '/thank-you'));
       return;
     }
     const { name, address: place } = input;
@@ -92,25 +107,6 @@ export function QuoteForm({
       fields: result.error.issues?.fieldErrors,
       message: result.status === 400 ? t.missing : result.status === 429 ? t.tooMany : t.failed,
     });
-  }
-
-  if (status.kind === 'sent') {
-    return (
-      <div
-        ref={focusOnArrival}
-        tabIndex={-1}
-        className="appear rounded-xl bg-surface p-6 text-ink outline-none sm:p-10"
-      >
-        <h3 className="display text-3xl">{fill(t.thanks, { name: status.name })}</h3>
-        <p className="mt-4 text-lg text-ink-soft">{t.thanksBody}</p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <LinkButton href={textHref}>{t.textPhotos}</LinkButton>
-          <Button variant="secondary" onClick={() => setStatus({ kind: 'idle' })}>
-            {t.again}
-          </Button>
-        </div>
-      </div>
-    );
   }
 
   // The API answers in English, so the form says it in the visitor's language.
@@ -163,6 +159,7 @@ export function QuoteForm({
       </Field>
       <Field label={t.service} name="serviceNeed">
         <select
+          ref={serviceRef}
           id="serviceNeed"
           name="serviceNeed"
           className={INPUT}

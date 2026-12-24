@@ -79,9 +79,9 @@ export const fr: Messages = {
 
   lanes: {
     title: 'De quoi votre terrain a-t-il besoin?',
-    body: 'Choisissez un service pour voir ce qui est compris. Vous pouvez en demander plusieurs.',
+    body: 'Choisissez un service pour en voir plus. Vous pouvez en demander plusieurs.',
     ask: 'Demander une soumission',
-    compare: 'Voir l’avant et l’après',
+    more: 'Voir ce qui est compris',
   },
 
   beforeAfter: {
@@ -92,7 +92,42 @@ export const fr: Messages = {
     serviceAlt: '{service} : le même terrain avant et après',
   },
 
-  steps: { title: 'Du premier message au terrain fini', short: 'Comment ça se passe' },
+  steps: 'Du premier message au terrain fini',
+
+  band: {
+    title: 'Vous voulez un prix pour votre terrain?',
+    body: 'Dites-moi ce qu’il lui faut. Je passe le voir, puis je vous envoie un prix clair par texto.',
+  },
+
+  signposts: {
+    title: 'Et maintenant?',
+    list: [
+      {
+        href: '/before-and-after',
+        photo: '/tour/edge-after-1600.webp',
+        title: 'Voir la différence',
+        body: 'Des images d’exemple de chaque travail, avant et après.',
+      },
+      {
+        href: '/quote-visit',
+        photo: '/tour/mow-before-1600.webp',
+        title: 'Comment je calcule un prix',
+        body: 'Je regarde d’abord le terrain. Ensuite, vous recevez le prix par texto.',
+      },
+      {
+        href: '/about',
+        photo: '/tour/home-after-1600.webp',
+        title: 'Qui fait le travail',
+        body: 'Moi, Remy. C’est la même personne chaque fois.',
+      },
+      {
+        href: '/faq',
+        photo: '/tour/leaves-before-1600.webp',
+        title: 'Pluie, animaux et gazon très long',
+        body: 'Les réponses aux questions qu’on me pose.',
+      },
+    ],
+  },
 
   spring: {
     alt: 'Une pelouse avant au début du printemps, encore brune après l’hiver',
@@ -101,7 +136,16 @@ export const fr: Messages = {
     button: 'M’inscrire pour le printemps',
   },
 
-  faq: { title: 'Les questions qu’on me pose' },
+  faq: {
+    title: 'Questions et réponses',
+    description:
+      'Les prix, la pluie, les animaux, le gazon long et mon secteur. Des réponses courtes de Remy, de The Lawn Guy Bradford.',
+    heading: 'Les questions qu’on me pose',
+    intro: 'Des réponses courtes, sans ordre précis. Si la vôtre n’y est pas, posez-la-moi.',
+    index: 'Toutes les questions',
+    other: 'Il manque votre question?',
+    otherBody: 'Envoyez-la-moi et j’y répondrai.',
+  },
 
   quoteSection: {
     title: 'Parlez-moi de votre terrain.',
@@ -141,11 +185,19 @@ export const fr: Messages = {
       'Votre demande n’a pas été envoyée. Réessayez, ou envoyez-la-moi par texto. Je l’ai déjà remplie pour vous.',
     textInstead: 'L’envoyer à Remy par texto',
     textMessage: 'Bonjour Remy, ici {name}. J’aimerais une soumission pour {address}. {details}',
-    thanks: 'Merci, {name}. C’est reçu.',
-    thanksBody:
-      'Je vais lire votre demande et vous répondre pour planifier une courte visite du terrain. Si vous avez des photos, envoyez-les-moi par texto et je pourrai me préparer.',
-    textPhotos: 'Envoyer des photos par texto',
-    again: 'Envoyer une autre demande',
+  },
+
+  thanks: {
+    title: 'Demande envoyée',
+    description: 'Votre demande est en route vers Remy.',
+    heading: 'Merci. C’est reçu.',
+    named: 'Merci, {name}. C’est reçu.',
+    body: 'Si vous avez des photos du terrain, envoyez-les-moi par texto et je pourrai me préparer.',
+    photos: 'Envoyer des photos par texto',
+    next: 'La suite',
+    first: 'Je lis votre demande',
+    firstBody: 'Ensuite, je vous réponds pour planifier une courte visite du terrain.',
+    photoAlt: 'Une pelouse arrière en bandes, dans la lumière du soir',
   },
 
   chat: {
@@ -178,6 +230,65 @@ export const fr: Messages = {
     addOns: 'Vous pouvez ajouter ceci à une visite : {list}.',
   },
 
+  service: {
+    title: '{service} à Bradford',
+    all: 'Tous les services',
+    get: 'Ce qui est compris',
+    often: 'Fréquence',
+    price: 'Le prix',
+    when: 'Le meilleur moment',
+    know: 'Bon à savoir',
+    tips: {
+      mowing:
+        'Je ne tonds pas une pelouse détrempée, parce que ça déchire le gazon et laisse des ornières. Pour une pelouse très longue, la première coupe a son propre prix. Ensuite, les tontes régulières sont plus simples.',
+      'trimming-edging':
+        'La taille autour des arbres, des poteaux et des clôtures fait déjà partie de chaque tonte régulière. Demandez les bordures seules si la tonte est déjà réglée.',
+      'leaf-cleanup':
+        'Une couche épaisse de feuilles étouffe une pelouse. Dites-moi si vous les voulez en sacs ou emportées, parce que ça change le prix.',
+      'seasonal-cleanup':
+        'Ça va bien avec la première ou la dernière tonte de l’année. Je peux donc faire les deux dans la même visite.',
+      'seeding-fertilizing':
+        'Le nouveau gazon demande de l’eau et du temps. Je regarde d’abord les endroits clairsemés avec vous, et je vous dis si ça vaut la peine de semer.',
+      'garden-maintenance':
+        'C’est du travail léger, fait à la main. Pour de nouvelles plates-bandes, de la pierre ou de grandes plantations, un paysagiste est la bonne personne.',
+    },
+    pictures: 'Ce sont des images d’exemple, pas le terrain d’un client.',
+    others: 'Mes autres services',
+  },
+
+  results: {
+    title: 'Avant et après',
+    description:
+      'Glissez la poignée pour comparer des terrains d’exemple avant et après la tonte, les bordures, les feuilles, l’ensemencement et les plates-bandes.',
+    more: 'En savoir plus sur ce service',
+  },
+
+  area: {
+    title: 'Où je travaille',
+    description:
+      'The Lawn Guy Bradford travaille à Bradford West Gwillimbury seulement. Voyez pourquoi, et quoi faire si vous habitez juste à côté.',
+    heading: 'Je travaille seulement à {area}.',
+    body: 'Je reste donc près de votre terrain, et assez près pour revenir.',
+    photoAlt: 'Une maison de brique avec une pelouse fraîchement tondue',
+    why: 'Ce que ça change pour vous',
+    points: [
+      {
+        title: 'Plus de temps sur votre pelouse',
+        body: 'Moins de route entre les terrains, c’est plus de temps pour le travail lui-même.',
+      },
+      {
+        title: 'Facile de revenir',
+        body: 'Si la météo change les plans, ou si j’ai oublié un coin, je ne suis jamais loin.',
+      },
+      {
+        title: 'Une visite selon votre horaire',
+        body: 'Je vois la plupart des nouveaux terrains le soir ou la fin de semaine, quand vous êtes là pour me les montrer.',
+      },
+    ],
+    outside: 'Vous habitez juste à côté du secteur?',
+    outsideBody: 'Envoyez-moi un texto quand même. Je vous dirai honnêtement si je peux aider.',
+  },
+
   about: {
     photoAlt: 'Une maison de brique avec une pelouse fraîchement tondue',
     standards: 'Ce sur quoi vous pouvez compter',
@@ -199,20 +310,18 @@ export const fr: Messages = {
         body: 'Dites-le-moi, et je reviens dans les 48 heures quand la météo le permet.',
       },
     ],
-    area: 'Pourquoi seulement {area}?',
-    areaBody: [
-      'Moins de route, c’est plus de temps sur votre pelouse. Et c’est plus facile pour moi de revenir quand la météo change les plans.',
-      'Si vous habitez juste à côté du secteur, envoyez-moi un texto quand même. Je vous dirai honnêtement si je peux aider.',
-    ],
     pictures: 'À propos des images de ce site',
     picturesBody:
       'Ce sont des exemples créés pour montrer chaque travail. Ce ne sont pas des photos du terrain d’un client. J’en ajouterai de vraies cette saison, et seulement quand le propriétaire dit oui.',
   },
 
   contact: {
-    photoAlt: 'Une bordure de pelouse nette le long d’une entrée',
-    form: 'Remplir le formulaire',
-    text: 'Texto au {phone}',
+    first: 'Vous voulez en savoir plus d’abord?',
+    links: [
+      { href: '/quote-visit', title: 'Comment se passe la visite' },
+      { href: '/faq', title: 'Les questions qu’on me pose' },
+      { href: '/service-area', title: 'Où je travaille' },
+    ],
   },
 
   quoteVisit: {
@@ -295,10 +404,63 @@ export const fr: Messages = {
     ],
   },
 
+  terms: {
+    title: 'Conditions',
+    description:
+      'Comment fonctionnent les soumissions, les visites et la météo chez The Lawn Guy Bradford, en mots simples.',
+    intro:
+      'Ma façon de travailler, en mots simples, pour éviter les surprises. Dernière mise à jour de cette page : 24 décembre 2026.',
+    parts: [
+      {
+        title: 'Soumissions',
+        body: 'Une soumission est gratuite, et vous n’avez pas à dire oui. Pour la plupart des nouveaux terrains, je passe d’abord les voir. Ensuite, je vous envoie par texto ce qui est compris et ce que ça coûte. On l’a donc tous les deux par écrit.',
+      },
+      {
+        title: 'Avant ma visite',
+        body: 'Ramassez derrière vos animaux, et parlez-moi de ce qui se cache dans le gazon, comme des arroseurs ou des fils. J’ai aussi besoin de savoir comment entrer. Après la première visite, vous n’avez pas à être là.',
+      },
+      {
+        title: 'Météo',
+        body: 'Je ne tonds pas une pelouse détrempée. Si la météo empêche une visite, je la déplace au prochain jour qui convient. Les clients reportés à cause de la pluie passent en premier.',
+      },
+      {
+        title: 'Si j’oublie quelque chose',
+        body: 'Dites-le-moi, et je reviens dans les 48 heures quand la météo le permet.',
+      },
+      {
+        title: 'Ce que je ne fais pas',
+        body: 'Je travaille à Bradford West Gwillimbury seulement. Dans les plates-bandes, je fais du travail léger à la main, et je laisse les gros aménagements aux paysagistes. Les semences et l’engrais prennent du temps, alors je ne promets pas de résultat du jour au lendemain.',
+      },
+      {
+        title: 'Les images de ce site',
+        body: 'Ce sont des exemples créés pour montrer chaque travail. Ce ne sont pas des photos du terrain d’un client.',
+      },
+    ],
+    email: 'Quelque chose n’est pas clair? Écrivez-moi à {email} avant de dire oui.',
+  },
+
   missing: {
-    title: 'Cette page n’existe pas.',
-    body: 'Le lien est peut-être ancien, ou l’adresse contient une faute.',
+    title: 'Page introuvable',
+    heading: 'J’ai dû tondre cette page.',
+    body: 'Le lien est peut-être ancien, ou l’adresse contient une faute. Ces pages sont encore debout :',
     home: 'Aller à l’accueil',
+    scene: '404',
+  },
+
+  trouble: {
+    title: 'Un problème est survenu',
+    heading: 'La tondeuse a calé.',
+    body: 'Un problème est survenu de mon côté. Réessayez dans un instant. Si ça continue, envoyez-moi plutôt un texto.',
+    again: 'Réessayer',
+    scene: 'Oups',
+  },
+
+  offline: {
+    title: 'Vous êtes hors ligne',
+    heading: 'Vous êtes hors ligne.',
+    body: 'Cette page revient toute seule quand Internet revient. Si votre téléphone a du signal, vous pouvez toujours m’écrire un texto ou m’appeler.',
+    call: 'Appeler le {phone}',
+    scene: 'Hors ligne',
   },
 
   shareAlt: 'Une pelouse avant fraîchement tondue en bandes droites',

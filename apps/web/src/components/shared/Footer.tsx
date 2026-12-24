@@ -7,35 +7,39 @@ import { Container } from './Container';
 
 /** Footer links are edited by label in the admin panel, in both languages. This says where each label goes. */
 const LINK_HREF: Record<string, string> = {
-  'Lawn mowing': '/services#mowing',
-  'Trimming and edging': '/services#trimming-edging',
-  'Leaf cleanup': '/services#leaf-cleanup',
-  'Seasonal cleanup': '/services#seasonal-cleanup',
-  'Seeding and fertilizing': '/services#seeding-fertilizing',
-  'Garden maintenance': '/services#garden-maintenance',
+  'Lawn mowing': '/services/mowing',
+  'Trimming and edging': '/services/trimming-edging',
+  'Leaf cleanup': '/services/leaf-cleanup',
+  'Seasonal cleanup': '/services/seasonal-cleanup',
+  'Seeding and fertilizing': '/services/seeding-fertilizing',
+  'Garden maintenance': '/services/garden-maintenance',
   About: '/about',
   'Quote visit': '/quote-visit',
-  'Service area': '/about#service-area',
+  'Service area': '/service-area',
+  'Before and after': '/before-and-after',
   Contact: '/contact',
-  FAQ: '/contact#faq',
-  'If it rains': '/contact#faq-rain',
-  'Before a visit': '/contact#faq-before-visit',
+  FAQ: '/faq',
+  'If it rains': '/faq#faq-rain',
+  'Before a visit': '/faq#faq-before-visit',
   'Who made this website': '/partner',
+  Terms: '/terms',
   Privacy: '/privacy',
 
-  'Tonte de pelouse': '/services#mowing',
-  'Taille et bordures': '/services#trimming-edging',
-  'Ramassage des feuilles': '/services#leaf-cleanup',
-  'Nettoyage saisonnier': '/services#seasonal-cleanup',
-  'Ensemencement et engrais': '/services#seeding-fertilizing',
-  'Entretien des plates-bandes': '/services#garden-maintenance',
+  'Tonte de pelouse': '/services/mowing',
+  'Taille et bordures': '/services/trimming-edging',
+  'Ramassage des feuilles': '/services/leaf-cleanup',
+  'Nettoyage saisonnier': '/services/seasonal-cleanup',
+  'Ensemencement et engrais': '/services/seeding-fertilizing',
+  'Entretien des plates-bandes': '/services/garden-maintenance',
   'À propos': '/about',
   'La visite': '/quote-visit',
-  'Secteur desservi': '/about#service-area',
-  'Questions fréquentes': '/contact#faq',
-  'S’il pleut': '/contact#faq-rain',
-  'Avant une visite': '/contact#faq-before-visit',
+  'Secteur desservi': '/service-area',
+  'Avant et après': '/before-and-after',
+  'Questions fréquentes': '/faq',
+  'S’il pleut': '/faq#faq-rain',
+  'Avant une visite': '/faq#faq-before-visit',
   'Qui a fait ce site': '/partner',
+  Conditions: '/terms',
   Confidentialité: '/privacy',
 };
 
@@ -48,11 +52,10 @@ export function Footer({ settings, groups, lang, t }: Props) {
       <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div className="space-y-4">
           <Image
-            src="/images/lawnguy-logo-full-transparent.webp"
+            src="/images/lawnguy-logo-full-transparent-624.webp"
             alt={settings.businessName}
-            width={1128}
-            height={635}
-            sizes="208px"
+            width={624}
+            height={351}
             className="h-auto w-52"
           />
           <address className="not-italic">

@@ -35,7 +35,8 @@
   view-transition-name: site-nav;
 }
 
-.nav-here {
+/* In the small pill the mark is folded away, and a transition would show it anyway. */
+html[data-nav='open'] .nav-here {
   view-transition-name: nav-here;
 }
 

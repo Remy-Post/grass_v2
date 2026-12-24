@@ -2,8 +2,9 @@ import { Container } from '@/components/shared/Container';
 import { Section } from '@/components/shared/Section';
 import { Shell } from '@/components/shared/Shell';
 import { publicPage, type LangProps } from '@/lib/public-page';
+import { messages } from '@/messages';
 
-const { generateMetadata, siteFor } = publicPage('/partner', 'partner');
+const { generateMetadata, siteFor } = publicPage('/partner', (lang) => messages[lang].partner);
 export { generateMetadata };
 
 export default async function CreditsPage(props: LangProps) {

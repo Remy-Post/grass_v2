@@ -2,20 +2,29 @@
 
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { createMeadow } from '@/components/mown/meadow';
+import { cn } from '@/lib/cn';
 import { onThemeChange } from '@/lib/use-theme';
+
+type Props = {
+  words: string;
+  /** Fills the lower part of the screen, on pages that are nothing but a message */
+  scene?: boolean;
+  /** Lets the mower stall on the way, as a share of the whole way */
+  stopAt?: number;
+};
 
 /**
  * The end of every page. Long grass hides the lettering until a mower drives past and cuts it down.
  * Moving the pointer through the grass bends it.
  */
-export function MownSignOff({ words }: { words: string }) {
+export function MownSignOff({ words, scene = false, stopAt }: Props) {
   const boxRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const box = boxRef.current!;
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const meadow = createMeadow(canvasRef.current!, { calm });
+    const meadow = createMeadow(canvasRef.current!, { calm, stopAt });
 
     const sizes = new ResizeObserver(() => meadow.resize());
     sizes.observe(box);
@@ -43,12 +52,12 @@ export function MownSignOff({ words }: { words: string }) {
       stopListening();
       meadow.destroy();
     };
-  }, []);
+  }, [stopAt]);
 
   return (
     <div
       ref={boxRef}
-      className="sign-off display"
+      className={cn('sign-off display', scene && 'is-scene')}
       style={{ '--letters': words.length } as CSSProperties}
       aria-hidden
     >

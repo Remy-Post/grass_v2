@@ -10,12 +10,19 @@ import {
 } from './grass';
 
 type Clipping = { x: number; y: number; vx: number; vy: number; turn: number; life: number };
-type Phase = 'tall' | 'mowing' | 'mown';
+type Phase = 'tall' | 'mowing' | 'stalled' | 'mown';
+
+type Options = {
+  /** For people who asked for less motion: the lawn as it looks at the end */
+  calm: boolean;
+  /** The share of the way after which the mower gives up. It finishes the lawn when this is left out. */
+  stopAt?: number;
+};
 
 const MAX_CLIPPINGS = 90;
 
 /** Draws the lawn and drives the mower over it. It only works while something moves and somebody can see it. */
-export function createMeadow(canvas: HTMLCanvasElement, { calm }: { calm: boolean }) {
+export function createMeadow(canvas: HTMLCanvasElement, { calm, stopAt = 1 }: Options) {
   const pen = canvas.getContext('2d')!;
   let width = 0;
   let height = 0;
@@ -48,6 +55,7 @@ export function createMeadow(canvas: HTMLCanvasElement, { calm }: { calm: boolea
   const groundAt = (row: number) =>
     height - (height - size * 1.5) * (1 - row / (ROWS - 1)) - size * (0.2 - row * 0.075);
   const mowerX = () => driven * (width + mowerLength() * 2.4) - mowerLength() * 0.4;
+  const finalPhase: Phase = stopAt < 1 ? 'stalled' : 'mown';
 
   function readColours() {
     const style = getComputedStyle(canvas);
@@ -75,8 +83,12 @@ export function createMeadow(canvas: HTMLCanvasElement, { calm }: { calm: boolea
       blades.filter(({ row, tone }) => row * TONES + tone === i),
     );
     clippings = [];
-    if (calm || phase === 'mown') mowAll(blades);
-    if (calm) phase = 'mown';
+    if (calm) {
+      phase = finalPhase;
+      driven = stopAt;
+    }
+    if (phase === 'mown') mowAll(blades);
+    if (phase === 'stalled') mowAll(blades.filter(({ x }) => x <= mowerX()));
   }
 
   function drawBlades(batch: Blade[], ground: number, cut: boolean) {
@@ -167,7 +179,7 @@ export function createMeadow(canvas: HTMLCanvasElement, { calm }: { calm: boolea
 
   function draw() {
     pen.clearRect(0, 0, width, height);
-    const mown = phase === 'mown' ? width : phase === 'mowing' ? mowerX() : -size;
+    const mown = phase === 'mown' ? width : phase === 'tall' ? -size : mowerX();
     // The dark inside of the long grass, so no lettering shows between the blades. It slants like the
     // blades that the mower pushes over, and its top is ragged so it reads as more grass.
     const ground = groundAt(0);
@@ -189,7 +201,7 @@ export function createMeadow(canvas: HTMLCanvasElement, { calm }: { calm: boolea
     pen.fillStyle = colours.roots;
     pen.fillRect(mown, groundAt(0) - 1, width + size, height);
     drawRow(1);
-    if (phase === 'mowing') drawMower();
+    if (phase === 'mowing' || phase === 'stalled') drawMower();
     pen.fillStyle = colours.blades[TONES * 2 + 1]!;
     for (const { x, y, turn, life } of clippings) {
       pen.save();
@@ -209,11 +221,11 @@ export function createMeadow(canvas: HTMLCanvasElement, { calm }: { calm: boolea
     time += dt;
     if (phase === 'mowing') {
       driven += dt / crossingSeconds(width);
-      if (driven >= 1) phase = 'mown';
+      if (driven >= stopAt) phase = finalPhase;
     }
 
     const mower = phase === 'mowing' ? mowerX() : null;
-    let moving = phase !== 'mown' || clippings.length > 0;
+    let moving = phase === 'tall' || phase === 'mowing' || clippings.length > 0;
     for (const blade of blades) {
       const cut = grow(blade, dt, size, { mower, time, gust });
       if (cut && clippings.length < MAX_CLIPPINGS && Math.random() < 0.4) {
@@ -279,7 +291,7 @@ export function createMeadow(canvas: HTMLCanvasElement, { calm }: { calm: boolea
       if (calm) return;
       if (!onScreen) {
         // Out of sight the grass grows back, ready for the next time.
-        if (phase === 'mown') {
+        if (phase === finalPhase) {
           phase = 'tall';
           driven = 0;
           replant();

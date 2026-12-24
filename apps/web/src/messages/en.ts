@@ -79,9 +79,9 @@ export const en = {
 
   lanes: {
     title: 'What does your yard need?',
-    body: 'Pick one to see what is included. You can ask for any mix of these.',
+    body: 'Pick one to see more. You can ask for any mix of these.',
     ask: 'Ask for a quote',
-    compare: 'See a before and after',
+    more: 'See what you get',
   },
 
   beforeAfter: {
@@ -92,7 +92,43 @@ export const en = {
     serviceAlt: '{service}: the same yard before and after',
   },
 
-  steps: { title: 'From first message to finished yard', short: 'How it goes' },
+  steps: 'From first message to finished yard',
+
+  /** At the end of every page that does not have the form itself */
+  band: {
+    title: 'Want a price for your yard?',
+    body: 'Tell me what it needs. I come and take a look, then text you a clear price.',
+  },
+
+  signposts: {
+    title: 'Where to next?',
+    list: [
+      {
+        href: '/before-and-after',
+        photo: '/tour/edge-after-1600.webp',
+        title: 'See the difference',
+        body: 'Example pictures of every job, before and after.',
+      },
+      {
+        href: '/quote-visit',
+        photo: '/tour/mow-before-1600.webp',
+        title: 'How I work out a price',
+        body: 'I look at the yard first. Then you get the price by text.',
+      },
+      {
+        href: '/about',
+        photo: '/tour/home-after-1600.webp',
+        title: 'Who does the work',
+        body: "Me, Remy. It's the same person every time.",
+      },
+      {
+        href: '/faq',
+        photo: '/tour/leaves-before-1600.webp',
+        title: 'Rain, pets and very long grass',
+        body: 'Answers to the questions people ask me.',
+      },
+    ],
+  },
 
   spring: {
     alt: 'A front lawn in early spring, still brown from winter',
@@ -101,7 +137,16 @@ export const en = {
     button: 'Join the spring list',
   },
 
-  faq: { title: 'Questions people ask me' },
+  faq: {
+    title: 'Questions and answers',
+    description:
+      'Prices, rain, pets, long grass and where I work. Short answers from Remy at The Lawn Guy Bradford.',
+    heading: 'Questions people ask me',
+    intro: 'Short answers, in no special order. If yours is not here, just ask.',
+    index: 'All questions',
+    other: 'Is your question missing?',
+    otherBody: 'Send it to me and I will answer it.',
+  },
 
   quoteSection: {
     title: 'Tell me about your yard.',
@@ -141,11 +186,19 @@ export const en = {
       'Your request did not go through. Try again, or send it to me as a text. I filled it in for you.',
     textInstead: 'Text it to Remy',
     textMessage: "Hi Remy, it's {name}. I would like a quote for {address}. {details}",
-    thanks: "Thanks, {name}. I've got it.",
-    thanksBody:
-      "I'll read it and get back to you to set up a quick look at the yard. If you have photos, text them to me and I can plan ahead.",
-    textPhotos: 'Text me photos',
-    again: 'Send another request',
+  },
+
+  thanks: {
+    title: 'Request sent',
+    description: 'Your request is on its way to Remy.',
+    heading: "Thanks. I've got it.",
+    named: "Thanks, {name}. I've got it.",
+    body: 'If you have photos of the yard, text them to me and I can plan ahead.',
+    photos: 'Text me photos',
+    next: 'What happens now',
+    first: 'I read your request',
+    firstBody: 'Then I get back to you to set up a quick look at the yard.',
+    photoAlt: 'A striped back lawn in warm evening light',
   },
 
   chat: {
@@ -177,6 +230,66 @@ export const en = {
     addOns: 'You can add these to any visit: {list}.',
   },
 
+  /** The page of one service. The rest of its words come from the admin panel. */
+  service: {
+    title: '{service} in Bradford',
+    all: 'All services',
+    get: 'What you get',
+    often: 'How often',
+    price: 'What it costs',
+    when: 'Best time',
+    know: 'Good to know',
+    tips: {
+      mowing:
+        'I will not mow a soaked lawn, because it tears the grass and leaves ruts. A very long lawn is priced on its own for the first cut. After that, regular mows are simpler.',
+      'trimming-edging':
+        'Trimming around trees, posts and fences is already part of every standard mow. Ask for edges on their own if the mowing is taken care of.',
+      'leaf-cleanup':
+        'A thick layer of leaves smothers a lawn. Tell me if you want them bagged or taken away, because that changes the price.',
+      'seasonal-cleanup':
+        'It goes well with the first or the last mow of the year, so I can do both in one visit.',
+      'seeding-fertilizing':
+        'New grass needs water and time. I look at the thin spots with you first, and tell you if seeding is worth it.',
+      'garden-maintenance':
+        'This is light work, done by hand. For new beds, stonework or big plantings, a landscaper is the right person.',
+    } as Record<string, string>,
+    pictures: "These are example pictures, not a customer's yard.",
+    others: 'Other jobs I do',
+  },
+
+  results: {
+    title: 'Before and after',
+    description:
+      'Drag the handle to compare example yards before and after mowing, edging, leaf cleanup, seeding and garden work in Bradford.',
+    more: 'More about this job',
+  },
+
+  area: {
+    title: 'Where I work',
+    description:
+      'The Lawn Guy Bradford works in Bradford West Gwillimbury only. See why, and what to do if you live just outside it.',
+    heading: 'I only work in {area}.',
+    body: 'That keeps me close to your yard, and close enough to come back.',
+    photoAlt: 'A brick home with a freshly mowed front lawn',
+    why: 'What that means for you',
+    points: [
+      {
+        title: 'More time on your lawn',
+        body: 'Less driving between yards leaves more time for the work itself.',
+      },
+      {
+        title: 'Easy to come back',
+        body: 'If the weather changes the plan, or I missed a spot, I am never far away.',
+      },
+      {
+        title: 'A look on your schedule',
+        body: 'I see most new yards on an evening or a weekend, when you are home to show me around.',
+      },
+    ],
+    outside: 'Do you live just outside the area?',
+    outsideBody: 'Send me a text anyway. I will tell you honestly if I can help.',
+  },
+
   about: {
     photoAlt: 'A brick home with a freshly mowed front lawn',
     standards: 'What you can count on',
@@ -198,20 +311,18 @@ export const en = {
         body: 'Tell me, and I come back within 48 hours when the weather allows.',
       },
     ],
-    area: 'Why only {area}?',
-    areaBody: [
-      'Less driving means more time on your lawn, and it is easier for me to come back when the weather changes the plan.',
-      'If you live just outside the area, send me a text anyway. I will tell you honestly if I can help.',
-    ],
     pictures: 'About the pictures on this site',
     picturesBody:
       "They are examples made to show what each job looks like. They are not photos of a customer's yard. I will add real ones this season, and only when the owner says yes.",
   },
 
   contact: {
-    photoAlt: 'A sharp lawn edge along a driveway',
-    form: 'Fill in the form',
-    text: 'Text {phone}',
+    first: 'Want to know more first?',
+    links: [
+      { href: '/quote-visit', title: 'How a quote visit works' },
+      { href: '/faq', title: 'Questions people ask me' },
+      { href: '/service-area', title: 'Where I work' },
+    ],
   },
 
   quoteVisit: {
@@ -294,10 +405,62 @@ export const en = {
     ],
   },
 
+  terms: {
+    title: 'Terms',
+    description: 'How quotes, visits and weather work at The Lawn Guy Bradford, in plain words.',
+    intro:
+      'How I work, in plain words, so there are no surprises. This page was last updated on December 24, 2026.',
+    parts: [
+      {
+        title: 'Quotes',
+        body: 'A quote is free, and you do not have to say yes. For most new yards I come and take a look first. Then I text you what is included and what it costs, so we both have it in writing.',
+      },
+      {
+        title: 'Before I come',
+        body: 'Please pick up after your pets, and tell me about anything hidden in the grass, like sprinkler heads or wires. I also need to know how to get in. After the first look, you do not have to be home.',
+      },
+      {
+        title: 'Weather',
+        body: 'I do not mow a soaked lawn. If the weather stops a visit, I move it to the next day that works. Rained-out customers go first.',
+      },
+      {
+        title: 'If I miss something',
+        body: 'Tell me, and I come back within 48 hours when the weather allows.',
+      },
+      {
+        title: 'What I do not do',
+        body: 'I work in Bradford West Gwillimbury only. Garden work is light work by hand, and I leave the big landscaping to landscapers. Seed and fertilizer take time, so I do not promise overnight results.',
+      },
+      {
+        title: 'The pictures on this site',
+        body: "They are examples made to show what each job looks like. They are not photos of a customer's yard.",
+      },
+    ],
+    email: 'Is something not clear? Ask me at {email} before you say yes.',
+  },
+
   missing: {
-    title: 'This page is not here.',
-    body: 'The link may be old, or the address has a typo.',
+    title: 'Page not found',
+    heading: 'I must have mowed over this page.',
+    body: 'The link may be old, or the address has a typo. These pages are still standing:',
     home: 'Go to the home page',
+    scene: '404',
+  },
+
+  trouble: {
+    title: 'Something went wrong',
+    heading: 'The mower stalled.',
+    body: 'Something went wrong on my side. Try again in a moment. If it keeps happening, send me a text instead.',
+    again: 'Try again',
+    scene: 'Oops',
+  },
+
+  offline: {
+    title: 'You are offline',
+    heading: 'You are offline.',
+    body: 'This page comes back by itself when your internet does. If your phone has a signal, you can still text or call me.',
+    call: 'Call {phone}',
+    scene: 'Offline',
   },
 
   shareAlt: 'A freshly mowed front lawn with straight stripes',

@@ -10,7 +10,6 @@ export type PageCopy = {
   home: { ownerNote: Copy };
   services: Copy;
   about: Copy;
-  contact: Copy;
   quoteVisit: Copy;
 };
 

@@ -13,9 +13,10 @@ function createNextConfig(phase: string): NextConfig {
     outputFileTracingRoot: path.resolve(process.cwd(), '../..'),
     transpilePackages: ['@lawnguy/brand'],
     typedRoutes: true,
-    images: {
-      formats: ['image/avif', 'image/webp'],
-    },
+    // Every photo is saved in all its sizes ahead of time (components/shared/Photo.tsx). Next's own resizing
+    // is off: a visitor who left while it made a photo could block that photo for everybody after them, and
+    // making a few at once used up the container's memory.
+    images: { unoptimized: true },
     poweredByHeader: false,
     // Next lets browsers show a saved page for up to a year while they fetch the new one. A returning visitor
     // would then miss the last edit, so browsers ask first. An unchanged page costs them one tiny answer.
