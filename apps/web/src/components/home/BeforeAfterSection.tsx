@@ -1,9 +1,10 @@
 import type { Transformation } from '@lawnguy/brand';
+import type { Messages } from '@/messages';
 import { BeforeAfter } from '@/components/shared/BeforeAfter';
 import { Container } from '@/components/shared/Container';
 import { Section } from '@/components/shared/Section';
 
-export function BeforeAfterSection({ data }: Pick<Transformation, 'data'>) {
+export function BeforeAfterSection({ data, t }: Pick<Transformation, 'data'> & { t: Messages }) {
   if (!data.beforeImageSrc || !data.afterImageSrc) return null;
   return (
     <Section tone="surface" labelledBy="before-after-title">
@@ -15,11 +16,12 @@ export function BeforeAfterSection({ data }: Pick<Transformation, 'data'>) {
           <p className="max-w-prose text-lg text-ink-soft">{data.subtitle}</p>
         </div>
         <BeforeAfter
-          alt="An overgrown front lawn on one side, and the same lawn freshly mowed on the other"
+          alt={t.beforeAfter.lawnAlt}
           beforeSrc={data.beforeImageSrc}
           afterSrc={data.afterImageSrc}
-          beforeLabel={data.beforeLabel}
-          afterLabel={data.afterLabel}
+          beforeLabel={data.beforeLabel || t.beforeAfter.before}
+          afterLabel={data.afterLabel || t.beforeAfter.after}
+          sliderLabel={t.beforeAfter.compare}
           sizes="(min-width: 1280px) 76rem, 100vw"
           followScroll
           className="mt-8 aspect-[4/3] sm:aspect-[16/9]"

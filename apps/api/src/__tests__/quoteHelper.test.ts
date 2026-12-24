@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'vitest';
-import { LeadInput, type ChatFlowState } from '@lawnguy/brand';
+import { LANGUAGES, LeadInput, type ChatFlowState, type Language } from '@lawnguy/brand';
 import { INITIAL_FLOW_STATE, advance, isOutOfArea, openingReply } from '../services/quoteHelper.js';
 
 const ANSWERS = ['Yes, Bradford', 'Mowing', 'Every week', 'Normal', 'Jane Doe', '905 555 0100', '12 Main St'];
 
-function talk(answers: string[], start: ChatFlowState = INITIAL_FLOW_STATE) {
+function talk(answers: string[], start: ChatFlowState = INITIAL_FLOW_STATE, language: Language = 'en') {
   let flowState = start;
   return answers.map((answer) => {
-    const result = advance(flowState, answer);
+    const result = advance(flowState, answer, language);
     flowState = result.flowState;
     return result;
   });
@@ -40,7 +40,17 @@ describe('quote chat', () => {
       serviceNeed: 'Mowing',
       cadence: 'Every week',
       yardState: 'Normal',
+      language: 'en',
     });
+  });
+
+  test('asks a French visitor the same questions in French', () => {
+    const english = talk(ANSWERS);
+    const french = talk(['Oui, à Bradford', ...ANSWERS.slice(1)], INITIAL_FLOW_STATE, 'fr');
+    expect(openingReply('fr').reply).toContain('Bonjour');
+    expect(french.map(({ flowState }) => flowState.step)).toEqual(english.map(({ flowState }) => flowState.step));
+    french.forEach(({ reply }, i) => expect(reply).not.toBe(english[i]!.reply));
+    expect(LeadInput.parse(french.at(-1)!.lead).language).toBe('fr');
   });
 
   test('does not send the request again when the visitor keeps typing', () => {
@@ -71,14 +81,20 @@ describe('quote chat', () => {
   });
 
   test('never talks about prices, insurance, licences, reviews or weed, grub and pest treatment', () => {
-    const replies = [openingReply(), ...talk(ANSWERS), ...talk(['Barrie']), ...talk(ANSWERS.slice(0, 5))]
+    const contact = talk(ANSWERS.slice(0, 5)).at(-1)!.flowState;
+    const replies = LANGUAGES.flatMap((language) => [
+      openingReply(language),
+      ...talk(ANSWERS, INITIAL_FLOW_STATE, language),
+      ...talk(['Barrie'], INITIAL_FLOW_STATE, language),
+      ...talk(['call me'], contact, language),
+    ])
       .map(({ reply }) => reply)
       .join('\n');
-    expect(replies).not.toMatch(/\$\s?\d|insur|licen[cs]e|review|weed|grub|pest|herbicide/i);
+    expect(replies).not.toMatch(/\$\s?\d|insur|assur|licen[cs]e|permis|review|weed|mauvaises herbes|grub|vers blancs|pest|herbicide/i);
   });
 
   test('knows the common towns outside the area', () => {
-    for (const answer of ['No, I am in Toronto', 'Newmarket', 'barrie', 'nope']) expect(isOutOfArea(answer)).toBe(true);
-    for (const answer of ['Yes, in Bradford', 'Bradford ON', 'BWG']) expect(isOutOfArea(answer)).toBe(false);
+    for (const answer of ['No, I am in Toronto', 'Newmarket', 'barrie', 'nope', 'Non', 'non, à Barrie', 'pas à Bradford']) expect(isOutOfArea(answer)).toBe(true);
+    for (const answer of ['Yes, in Bradford', 'Bradford ON', 'BWG', 'Oui, à Bradford', 'north Bradford']) expect(isOutOfArea(answer)).toBe(false);
   });
 });

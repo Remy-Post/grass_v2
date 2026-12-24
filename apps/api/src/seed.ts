@@ -5,10 +5,17 @@ import {
   SiteSettings as SiteSettingsSchema,
   ContentItem,
   CONTENT_KINDS,
+  inFrench,
+  settingsInFrench,
   type ContentKind,
 } from '@lawnguy/brand';
 import { connectDb, disconnectDb } from './config/db.js';
-import { upsertContentItem, upsertSiteSettings } from './services/contentRepo.js';
+import {
+  addMissingFrench,
+  addMissingFrenchSettings,
+  upsertContentItem,
+  upsertSiteSettings,
+} from './services/contentRepo.js';
 import { logger } from './config/logger.js';
 import { ContentItemModel } from './models/ContentItem.js';
 import { SiteSettingsModel } from './models/SiteSettings.js';
@@ -27,6 +34,7 @@ type RawWebsiteJson = {
       enabled: boolean;
       order: number;
       data: unknown;
+      fr?: Record<string, unknown>;
     }>
   >;
 };
@@ -39,7 +47,8 @@ async function readJson<T>(filename: string): Promise<T> {
 
 /**
  * `--keep-admin-edits` (used on every deploy) updates content from website.json but skips
- * anything last saved in the admin panel. Without it, website.json overwrites everything.
+ * anything last saved in the admin panel, except to add French words where there are none yet.
+ * Without it, website.json overwrites everything.
  */
 const keepAdminEdits = process.argv.includes('--keep-admin-edits');
 
@@ -59,7 +68,9 @@ async function main(): Promise<void> {
 
   // ── Site settings (singleton) ──
   const settings = SiteSettingsSchema.parse(website.siteSettings);
+  settingsInFrench(settings);
   if (settingsEdited) {
+    if (settings.fr) await addMissingFrenchSettings(settings.fr);
     logger.info('seed: siteSettings kept (edited in admin)');
   } else {
     await upsertSiteSettings(settings);
@@ -73,8 +84,12 @@ async function main(): Promise<void> {
   for (const kind of CONTENT_KINDS as ReadonlyArray<ContentKind>) {
     const items = website.contentCollections[kind] ?? [];
     for (const item of items) {
-      if (edited.has(`${kind}/${item.slug}`)) continue;
       const validated = ContentItem.parse({ kind, ...item });
+      inFrench(validated);
+      if (edited.has(`${kind}/${item.slug}`)) {
+        if (validated.fr) await addMissingFrench(kind, item.slug, validated.fr);
+        continue;
+      }
       await upsertContentItem({
         kind: validated.kind,
         title: validated.title,
@@ -82,6 +97,7 @@ async function main(): Promise<void> {
         enabled: validated.enabled,
         order: validated.order,
         data: validated.data,
+        fr: validated.fr,
       });
       total += 1;
     }

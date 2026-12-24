@@ -1,55 +1,28 @@
 import { describe, expect, test } from 'vitest';
-import {
-  services,
-  faqs,
-  processSteps,
-  benefits,
-  transformations,
-  ctaBlocks,
-  footerGroups,
-  addOns,
-  navItems,
-  seasons,
-  pageCopy,
-  siteSettings,
-} from '../lib/website-data.js';
+import { LANGUAGES } from '@lawnguy/brand';
 import { disallowedPhrases } from '../lib/brand-data.js';
+import { readPayload } from '../lib/site-content.js';
+import { pageCopy, savedContent, seoCopy } from '../lib/website-data.js';
+import { messages } from '../messages/index.js';
 
-/**
- * Concatenate every public-facing string in website.json so we can grep it
- * for compliance violations. Hidden items have already been filtered out by
- * the data loader; only enabled content reaches here.
- */
-function collectAllPublicText(): string {
-  return [
-    JSON.stringify(siteSettings),
-    JSON.stringify(pageCopy),
-    JSON.stringify(navItems),
-    JSON.stringify(services),
-    JSON.stringify(addOns),
-    JSON.stringify(processSteps),
-    JSON.stringify(benefits),
-    JSON.stringify(transformations),
-    JSON.stringify(seasons),
-    JSON.stringify(faqs),
-    JSON.stringify(ctaBlocks),
-    JSON.stringify(footerGroups),
-  ]
-    .join('\n')
-    .toLowerCase();
-}
-
-describe('Compliance lock — disallowed launch wording', () => {
+describe('Compliance lock: disallowed launch wording', () => {
   test('brand.json declares the list of disallowed phrases', () => {
     expect(disallowedPhrases.length).toBeGreaterThan(0);
   });
 
-  const allText = collectAllPublicText();
+  // Hidden items are filtered out by readPayload, so only words a visitor can read are checked.
+  const everything = LANGUAGES.map((lang) =>
+    JSON.stringify([
+      readPayload(savedContent, lang),
+      pageCopy[lang],
+      seoCopy[lang],
+      messages[lang],
+    ]),
+  )
+    .join('\n')
+    .toLowerCase();
 
-  test.each([...disallowedPhrases])(
-    'public website data does not contain disallowed phrase: "%s"',
-    (phrase) => {
-      expect(allText).not.toContain(phrase.toLowerCase());
-    },
-  );
+  test.each([...disallowedPhrases])('public words do not contain "%s"', (phrase) => {
+    expect(everything).not.toContain(phrase.toLowerCase());
+  });
 });

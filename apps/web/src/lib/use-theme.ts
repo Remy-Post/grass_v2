@@ -1,21 +1,19 @@
 import { useSyncExternalStore } from 'react';
-import { THEME_KEY } from './theme';
+import { THEME_CHANGE, THEME_KEY } from './theme';
 
 export type Theme = 'light' | 'night';
-
-const CHANGE_EVENT = 'lawnguy-theme-change';
 
 function currentTheme(): Theme {
   return document.documentElement.dataset.lawnguyTheme === 'night' ? 'night' : 'light';
 }
 
-function subscribe(onChange: () => void) {
-  window.addEventListener(CHANGE_EVENT, onChange);
-  return () => window.removeEventListener(CHANGE_EVENT, onChange);
+export function onThemeChange(onChange: () => void) {
+  window.addEventListener(THEME_CHANGE, onChange);
+  return () => window.removeEventListener(THEME_CHANGE, onChange);
 }
 
 export function useTheme(): Theme {
-  return useSyncExternalStore(subscribe, currentTheme, () => 'light');
+  return useSyncExternalStore(onThemeChange, currentTheme, () => 'light');
 }
 
 export function saveTheme(theme: Theme) {
@@ -25,5 +23,5 @@ export function saveTheme(theme: Theme) {
   } catch {
     // Private windows can refuse storage. The choice still holds for this visit.
   }
-  window.dispatchEvent(new Event(CHANGE_EVENT));
+  window.dispatchEvent(new Event(THEME_CHANGE));
 }

@@ -11,8 +11,10 @@ type Props = {
   alt: string;
   beforeSrc: string;
   afterSrc: string;
-  beforeLabel?: string;
-  afterLabel?: string;
+  beforeLabel: string;
+  afterLabel: string;
+  /** Names the divider for people who cannot see it */
+  sliderLabel: string;
   sizes?: string;
   /** Moves the divider while the page scrolls, until the visitor takes over */
   followScroll?: boolean;
@@ -24,8 +26,9 @@ export function BeforeAfter({
   alt,
   beforeSrc,
   afterSrc,
-  beforeLabel = 'Before',
-  afterLabel = 'After',
+  beforeLabel,
+  afterLabel,
+  sliderLabel,
   sizes = '(min-width: 1024px) 60vw, 100vw',
   followScroll = false,
   className,
@@ -66,20 +69,31 @@ export function BeforeAfter({
     };
   }, [followScroll]);
 
-  const label = 'pointer-events-none absolute top-3 rounded-sm bg-turf/85 px-2.5 py-1 text-sm font-semibold text-paper';
+  const label =
+    'pointer-events-none absolute top-3 rounded-sm bg-turf/85 px-2.5 py-1 text-sm font-semibold text-paper';
   return (
     <figure
       ref={figureRef}
       style={{ '--reveal': '50%' } as CSSProperties}
-      className={cn('group relative aspect-video overflow-hidden rounded-lg bg-surface-alt', className)}
+      className={cn(
+        'group relative aspect-video overflow-hidden rounded-lg bg-surface-alt',
+        className,
+      )}
     >
       <Image src={afterSrc} alt={alt} fill sizes={sizes} className="object-cover" />
-      <div className="absolute inset-0" style={{ clipPath: 'inset(0 calc(100% - var(--reveal)) 0 0)' }}>
+      <div
+        className="absolute inset-0"
+        style={{ clipPath: 'inset(0 calc(100% - var(--reveal)) 0 0)' }}
+      >
         <Image src={beforeSrc} alt="" fill sizes={sizes} className="object-cover" />
       </div>
       <span className={cn(label, 'left-3')}>{beforeLabel}</span>
       <span className={cn(label, 'right-3')}>{afterLabel}</span>
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-paper" style={{ left: 'var(--reveal)' }}>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-paper"
+        style={{ left: 'var(--reveal)' }}
+      >
         <span className="absolute left-1/2 top-1/2 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-paper text-asphalt shadow-lg outline-accent group-focus-within:outline-4">
           <ChevronsLeftRight size={22} />
         </span>
@@ -91,7 +105,7 @@ export function BeforeAfter({
         max={98}
         step="any"
         defaultValue={50}
-        aria-label="Compare before and after"
+        aria-label={sliderLabel}
         onChange={(event) => {
           takenOver.current = true;
           show(event.currentTarget.valueAsNumber);

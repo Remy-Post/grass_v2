@@ -17,6 +17,32 @@ function createNextConfig(phase: string): NextConfig {
       formats: ['image/avif', 'image/webp'],
     },
     poweredByHeader: false,
+    // Next lets browsers show a saved page for up to a year while they fetch the new one. A returning visitor
+    // would then miss the last edit, so browsers ask first. An unchanged page costs them one tiny answer.
+    async headers() {
+      return [
+        {
+          source: '/((?!_next/|images/|tour/|api/|admin).*)',
+          headers: [{ key: 'Cache-Control', value: 'no-cache' }],
+        },
+      ];
+    },
+    // Pages live in app/[lang]. English keeps its short addresses: /services shows /en/services.
+    async rewrites() {
+      const others = ['en', 'fr', 'admin', 'api', '_next']
+        .map((name) => `${name}(?:/|$)`)
+        .join('|');
+      return [
+        { source: '/', destination: '/en' },
+        { source: `/:path((?!${others}).+)`, destination: '/en/:path' },
+      ];
+    },
+    async redirects() {
+      return [
+        { source: '/en', destination: '/', permanent: true },
+        { source: '/en/:path*', destination: '/:path*', permanent: true },
+      ];
+    },
     // Allow NodeNext-style `.js` import specifiers from workspace TS packages
     // by letting webpack also resolve `.ts`/`.tsx` for those paths.
     // NOTE: Turbopack (`next dev --turbopack`) does NOT support webpack's

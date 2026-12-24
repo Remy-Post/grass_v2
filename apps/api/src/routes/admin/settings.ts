@@ -1,5 +1,5 @@
 import { Router, type Request, type Response, type NextFunction } from 'express';
-import { SiteSettings as SiteSettingsSchema } from '@lawnguy/brand';
+import { SiteSettings as SiteSettingsSchema, settingsInFrench } from '@lawnguy/brand';
 import { SiteSettingsModel } from '../../models/SiteSettings.js';
 import { upsertSiteSettings } from '../../services/contentRepo.js';
 
@@ -24,6 +24,12 @@ settingsAdminRouter.put(
       const parsed = SiteSettingsSchema.safeParse(req.body);
       if (!parsed.success) {
         res.status(400).json({ error: 'ValidationError', issues: parsed.error.flatten() });
+        return;
+      }
+      try {
+        settingsInFrench(parsed.data);
+      } catch (err) {
+        res.status(400).json({ error: 'FrenchError', message: (err as Error).message });
         return;
       }
       const doc = await upsertSiteSettings(parsed.data, { adminEditedAt: new Date() });

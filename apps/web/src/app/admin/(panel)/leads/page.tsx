@@ -9,6 +9,7 @@ type Lead = {
   cadence?: string;
   yardState?: string;
   notes?: string;
+  language?: 'en' | 'fr';
   source?: string;
   createdAt: string;
 };
@@ -68,7 +69,14 @@ export default async function LeadsPage() {
                   <td className="px-4 py-3 text-ink-soft">{lead.contact}</td>
                   <td className="px-4 py-3 text-ink-soft">{lead.address}</td>
                   <td className="px-4 py-3 text-ink-muted">
-                    {[lead.serviceNeed, lead.cadence, lead.yardState].filter(Boolean).join(' · ')}
+                    {[
+                      lead.serviceNeed,
+                      lead.cadence,
+                      lead.yardState,
+                      lead.language === 'fr' && 'French site',
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
                   </td>
                   <td className="px-4 py-3 text-ink-muted">{lead.notes ?? ''}</td>
                 </tr>

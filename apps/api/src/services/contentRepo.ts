@@ -22,6 +22,7 @@ export async function getHomepagePayload() {
       enabled: item.enabled,
       order: item.order,
       data: item.data,
+      fr: item.fr,
     });
   }
 
@@ -38,6 +39,7 @@ export async function upsertContentItem(args: {
   enabled: boolean;
   order: number;
   data: unknown;
+  fr?: Record<string, unknown>;
 }) {
   const { kind, slug, ...rest } = args;
   return ContentItemModel.findOneAndUpdate(
@@ -45,6 +47,15 @@ export async function upsertContentItem(args: {
     { kind, slug, ...rest },
     { upsert: true, new: true, setDefaultsOnInsert: true },
   ).lean();
+}
+
+/** Gives content that was edited in the admin panel its first French words. It never changes later ones. */
+export async function addMissingFrench(kind: ContentKind, slug: string, fr: Record<string, unknown>) {
+  await ContentItemModel.updateOne({ kind, slug, fr: { $exists: false } }, { $set: { fr } });
+}
+
+export async function addMissingFrenchSettings(fr: Record<string, unknown>) {
+  await SiteSettingsModel.updateOne({ key: 'default', 'data.fr': { $exists: false } }, { $set: { 'data.fr': fr } });
 }
 
 export async function upsertSiteSettings(

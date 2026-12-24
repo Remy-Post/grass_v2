@@ -181,7 +181,52 @@
       "Not sure"
     ],
     "processSeamlessScroll": true,
-    "footerDotAnimation": true
+    "footerDotAnimation": true,
+    "fr": {
+      "heroBadge": "Bradford West Gwillimbury seulement",
+      "heroTitle": "Votre pelouse,",
+      "heroEmphasis": "bien nette.",
+      "heroBody": "Je m’appelle Remy. Je tonds, je taille et je nettoie les terrains à Bradford West Gwillimbury. Parlez-moi du vôtre. Je passe le voir et je vous envoie un prix clair par texto.",
+      "heroPhotoLabel": "Visite du terrain : images d’exemple d’une propriété typique de Bradford",
+      "socialScore": "3 ans",
+      "socialCount": "D’expérience locale en entretien de pelouse, avec des clients réguliers à Bradford",
+      "trustBadges": [
+        {
+          "icon": "MapPin",
+          "label": "Bradford West Gwillimbury seulement"
+        },
+        {
+          "icon": "MessageCircle",
+          "label": "Un prix clair par texto"
+        },
+        {
+          "icon": "Scissors",
+          "label": "Chaque tonte : couper, tailler, souffler"
+        },
+        {
+          "icon": "CalendarDays",
+          "label": "Visites les soirs et les fins de semaine"
+        },
+        {
+          "icon": "ThumbsUp",
+          "label": "Un oubli? Corrigé dans les 48 heures"
+        }
+      ],
+      "quoteServices": [
+        "Tonte de pelouse",
+        "Taille et bordures",
+        "Ramassage des feuilles",
+        "Nettoyage saisonnier",
+        "Ensemencement et engrais",
+        "Entretien des plates-bandes"
+      ],
+      "lawnSizes": [
+        "Petite",
+        "Moyenne",
+        "Grande",
+        "Pas certain"
+      ]
+    }
   },
   "contentCollections": {
     "nav-items": [
@@ -193,6 +238,9 @@
         "data": {
           "label": "Services",
           "href": "/services"
+        },
+        "fr": {
+          "label": "Services"
         }
       },
       {
@@ -203,6 +251,9 @@
         "data": {
           "label": "About",
           "href": "/about"
+        },
+        "fr": {
+          "label": "À propos"
         }
       },
       {
@@ -213,6 +264,9 @@
         "data": {
           "label": "Quote visit",
           "href": "/quote-visit"
+        },
+        "fr": {
+          "label": "La visite"
         }
       },
       {
@@ -223,6 +277,9 @@
         "data": {
           "label": "Contact",
           "href": "/contact"
+        },
+        "fr": {
+          "label": "Contact"
         }
       }
     ],
@@ -259,6 +316,20 @@
           "problem": "The grass is getting long, and the weekend is already full.",
           "result": "An even cut and a yard that looks cared for all season.",
           "quoteNote": "I give you a price after seeing the yard."
+        },
+        "fr": {
+          "name": "Tonte de pelouse",
+          "includes": [
+            "Tonte à une hauteur nette et saine",
+            "Taille autour des clôtures, des arbres et des poteaux",
+            "Gazon soufflé hors des allées et de l’entrée",
+            "Rognures laissées en paillis quand le gazon est assez sec",
+            "Un dernier coup d’œil avant de partir"
+          ],
+          "freq": "Chaque semaine, aux deux semaines, ou une fois",
+          "problem": "Le gazon allonge et la fin de semaine est déjà pleine.",
+          "result": "Une coupe égale et un terrain soigné toute la saison.",
+          "quoteNote": "Je donne un prix après avoir vu le terrain."
         }
       },
       {
@@ -291,6 +362,19 @@
           "problem": "The lawn is cut, but the edges still look shaggy.",
           "result": "Straight, sharp lines where people look first.",
           "quoteNote": "Trimming is part of every standard mow. Edging is priced after I see it."
+        },
+        "fr": {
+          "name": "Taille et bordures",
+          "includes": [
+            "Taille autour des clôtures, des poteaux et des arbres",
+            "Une bordure nette le long des allées et de l’entrée, là où c’est possible",
+            "Rognures balayées hors du pavé",
+            "Va bien avec n’importe quelle tonte"
+          ],
+          "freq": "Avec une tonte, ou seule",
+          "problem": "La pelouse est tondue, mais les bords ont encore l’air négligés.",
+          "result": "Des lignes droites et nettes, là où l’œil se pose en premier.",
+          "quoteNote": "La taille fait partie de chaque tonte régulière. Je donne un prix pour les bordures après les avoir vues."
         }
       },
       {
@@ -322,6 +406,19 @@
           "problem": "Leaves are piling up and smothering the grass.",
           "result": "A clear lawn that can breathe before winter.",
           "quoteNote": "The price depends on how many leaves there are and where they go."
+        },
+        "fr": {
+          "name": "Ramassage des feuilles",
+          "includes": [
+            "Feuilles retirées de la pelouse",
+            "Allées et entrée soufflées",
+            "Brindilles et petits débris ramassés",
+            "Mise en sac ou transport, au besoin"
+          ],
+          "freq": "À l’automne, ou au besoin",
+          "problem": "Les feuilles s’empilent et étouffent le gazon.",
+          "result": "Une pelouse dégagée qui respire avant l’hiver.",
+          "quoteNote": "Le prix dépend de la quantité de feuilles et de l’endroit où elles vont."
         }
       },
       {
@@ -353,6 +450,19 @@
           "problem": "Winter left the yard flat, brown and full of bits.",
           "result": "A fresh start, ready for the first mow.",
           "quoteNote": "I give you a price after we walk the yard."
+        },
+        "fr": {
+          "name": "Nettoyage saisonnier",
+          "includes": [
+            "Remise en ordre du terrain au printemps ou à l’automne",
+            "Branches et petits débris ramassés",
+            "La première ou la dernière tonte de l’année",
+            "Un petit ménage des plates-bandes et des bordures"
+          ],
+          "freq": "Au printemps et à l’automne",
+          "problem": "L’hiver a laissé le terrain plat, brun et plein de débris.",
+          "result": "Un nouveau départ, prêt pour la première tonte.",
+          "quoteNote": "Je donne un prix après avoir fait le tour du terrain avec vous."
         }
       },
       {
@@ -385,6 +495,19 @@
           "problem": "The lawn is thin, patchy or worn out.",
           "result": "A simple plan to help it fill in over time.",
           "quoteNote": "Priced after I see the lawn. Grass takes time, so I will not promise overnight results."
+        },
+        "fr": {
+          "name": "Ensemencement et engrais",
+          "includes": [
+            "Un coup d’œil aux endroits clairsemés pendant la visite",
+            "Des semences là où elles seront utiles",
+            "De l’engrais là où il convient, selon l’étiquette",
+            "Des conseils simples pour l’arrosage"
+          ],
+          "freq": "Au printemps et à l’automne",
+          "problem": "La pelouse est clairsemée, inégale ou fatiguée.",
+          "result": "Un plan simple pour l’aider à se regarnir avec le temps.",
+          "quoteNote": "Je donne un prix après avoir vu la pelouse. Le gazon prend du temps, alors je ne promets pas de résultats du jour au lendemain."
         }
       },
       {
@@ -416,6 +539,19 @@
           "problem": "The beds are taking over and the front looks untidy.",
           "result": "Neat beds, without a big landscaping bill.",
           "quoteNote": "Light work only. I leave the big landscaping to landscapers."
+        },
+        "fr": {
+          "name": "Entretien des plates-bandes",
+          "includes": [
+            "Un petit ménage des plates-bandes",
+            "Désherbage de base, à la main",
+            "Des bords nets autour des petits espaces",
+            "Seulement le travail dont votre terrain a besoin"
+          ],
+          "freq": "Au besoin",
+          "problem": "Les plates-bandes débordent et l’avant a l’air négligé.",
+          "result": "Des plates-bandes soignées, sans grosse facture d’aménagement.",
+          "quoteNote": "Travaux légers seulement. Je laisse les gros aménagements aux paysagistes."
         }
       },
       {
@@ -454,6 +590,9 @@
         "data": {
           "label": "Overgrown first cut",
           "price": 0
+        },
+        "fr": {
+          "label": "Première coupe d’une pelouse très longue"
         }
       },
       {
@@ -464,6 +603,9 @@
         "data": {
           "label": "Leaf cleanup",
           "price": 0
+        },
+        "fr": {
+          "label": "Ramassage des feuilles"
         }
       },
       {
@@ -474,6 +616,9 @@
         "data": {
           "label": "Garden tidy-up",
           "price": 0
+        },
+        "fr": {
+          "label": "Petit ménage des plates-bandes"
         }
       },
       {
@@ -484,6 +629,9 @@
         "data": {
           "label": "Seeding",
           "price": 0
+        },
+        "fr": {
+          "label": "Ensemencement"
         }
       },
       {
@@ -494,6 +642,9 @@
         "data": {
           "label": "Fertilizing",
           "price": 0
+        },
+        "fr": {
+          "label": "Engrais"
         }
       },
       {
@@ -518,6 +669,10 @@
           "icon": "MessageCircle",
           "title": "Tell me about your yard",
           "description": "Use the form, the chat or a text. Send your address and what you need. A few photos help."
+        },
+        "fr": {
+          "title": "Parlez-moi de votre terrain",
+          "description": "Par le formulaire, le clavardage ou un texto. Donnez-moi votre adresse et ce qu’il vous faut. Quelques photos aident."
         }
       },
       {
@@ -530,6 +685,10 @@
           "icon": "CalendarDays",
           "title": "I come and take a look",
           "description": "We pick a time, most often an evening or a weekend. It is short and there is no pressure."
+        },
+        "fr": {
+          "title": "Je passe voir le terrain",
+          "description": "On choisit un moment, le plus souvent un soir ou une fin de semaine. C’est court et sans pression."
         }
       },
       {
@@ -542,6 +701,10 @@
           "icon": "ClipboardCheck",
           "title": "You get a clear price by text",
           "description": "I list what is included and what it costs, so you have it in writing."
+        },
+        "fr": {
+          "title": "Vous recevez un prix clair par texto",
+          "description": "J’indique ce qui est compris et ce que ça coûte. Vous l’avez par écrit."
         }
       },
       {
@@ -554,6 +717,10 @@
           "icon": "Sparkles",
           "title": "I do the work, you come home to it",
           "description": "You do not have to be there. If I missed something, I fix it within 48 hours when the weather allows."
+        },
+        "fr": {
+          "title": "Je fais le travail, vous en profitez",
+          "description": "Vous n’avez pas à être là. Si j’ai oublié quelque chose, je le corrige dans les 48 heures quand la météo le permet."
         }
       }
     ],
@@ -567,6 +734,10 @@
           "icon": "MapPin",
           "title": "Close by",
           "description": "I only work in Bradford West Gwillimbury, so I am never far away."
+        },
+        "fr": {
+          "title": "Tout près",
+          "description": "Je travaille seulement à Bradford West Gwillimbury, alors je ne suis jamais loin."
         }
       },
       {
@@ -578,6 +749,10 @@
           "icon": "Mower",
           "title": "Mowing comes first",
           "description": "Regular cuts are most of what I do. I suggest extras only when your yard needs them."
+        },
+        "fr": {
+          "title": "La tonte d’abord",
+          "description": "Les tontes régulières sont l’essentiel de mon travail. Je propose des extras seulement quand votre terrain en a besoin."
         }
       },
       {
@@ -589,6 +764,10 @@
           "icon": "MessageCircle",
           "title": "Easy to reach",
           "description": "Text, email or use the form. You talk to me, not a call centre."
+        },
+        "fr": {
+          "title": "Facile à joindre",
+          "description": "Par texto, par courriel ou par le formulaire. Vous parlez avec moi, pas avec un centre d’appels."
         }
       },
       {
@@ -600,6 +779,10 @@
           "icon": "Scissors",
           "title": "A clean finish",
           "description": "I cut, trim, blow the pavement clean, and look the yard over before I go."
+        },
+        "fr": {
+          "title": "Une finition propre",
+          "description": "Je tonds, je taille, je souffle le pavé et je fais le tour du terrain avant de partir."
         }
       },
       {
@@ -611,6 +794,10 @@
           "icon": "UserRound",
           "title": "The same person every time",
           "description": "I look at your yard, I give you the price, and I do the work."
+        },
+        "fr": {
+          "title": "La même personne à chaque visite",
+          "description": "Je regarde votre terrain, je vous donne le prix et je fais le travail."
         }
       },
       {
@@ -622,6 +809,10 @@
           "icon": "ShieldCheck",
           "title": "Fair prices",
           "description": "Your price depends on the size of the yard, its condition, and the work you want."
+        },
+        "fr": {
+          "title": "Des prix justes",
+          "description": "Votre prix dépend de la taille du terrain, de son état et du travail voulu."
         }
       }
     ],
@@ -643,6 +834,13 @@
           "afterLabel": "After",
           "beforeTone": "before",
           "afterTone": "after"
+        },
+        "fr": {
+          "title": "Un terrain,",
+          "emphasis": "une visite.",
+          "subtitle": "Glissez la poignée pour voir l’effet de la première coupe. Ce sont des images d’exemple. Des photos de vrais terrains de Bradford les remplaceront cette saison.",
+          "beforeLabel": "Avant",
+          "afterLabel": "Après"
         }
       }
     ],
@@ -672,6 +870,25 @@
               "detail": "Seed and feed for thin spots"
             }
           ]
+        },
+        "fr": {
+          "label": "Printemps",
+          "months": "avr. à juin",
+          "intro": "On enlève ce que l’hiver a laissé et on lance les premières tontes.",
+          "services": [
+            {
+              "serviceSlug": "seasonal-cleanup",
+              "detail": "Un ménage et un nouveau départ"
+            },
+            {
+              "serviceSlug": "mowing",
+              "detail": "Début des tontes régulières"
+            },
+            {
+              "serviceSlug": "seeding-fertilizing",
+              "detail": "Semences et engrais où c’est clairsemé"
+            }
+          ]
         }
       },
       {
@@ -697,6 +914,25 @@
             {
               "serviceSlug": "garden-maintenance",
               "detail": "A light tidy of the beds"
+            }
+          ]
+        },
+        "fr": {
+          "label": "Été",
+          "months": "juin à sept.",
+          "intro": "On suit le rythme du gazon quand il pousse le plus vite.",
+          "services": [
+            {
+              "serviceSlug": "mowing",
+              "detail": "Chaque semaine ou aux deux semaines"
+            },
+            {
+              "serviceSlug": "trimming-edging",
+              "detail": "Des bordures nettes le long du pavé"
+            },
+            {
+              "serviceSlug": "garden-maintenance",
+              "detail": "Un petit ménage des plates-bandes"
             }
           ]
         }
@@ -726,6 +962,25 @@
               "detail": "Final cuts as growth slows"
             }
           ]
+        },
+        "fr": {
+          "label": "Automne",
+          "months": "sept. à nov.",
+          "intro": "On ramasse les feuilles et on laisse le terrain en ordre pour l’hiver.",
+          "services": [
+            {
+              "serviceSlug": "leaf-cleanup",
+              "detail": "Pelouse libre de feuilles"
+            },
+            {
+              "serviceSlug": "seasonal-cleanup",
+              "detail": "Une dernière remise en ordre"
+            },
+            {
+              "serviceSlug": "mowing",
+              "detail": "Dernières tontes quand la pousse ralentit"
+            }
+          ]
         }
       },
       {
@@ -752,6 +1007,10 @@
         "data": {
           "question": "How do I get a quote?",
           "answer": "Fill in the form or text me your address and what you need. For most new yards I come and take a quick look first, then I text you the price."
+        },
+        "fr": {
+          "question": "Comment obtenir une soumission?",
+          "answer": "Remplissez le formulaire ou envoyez-moi par texto votre adresse et ce qu’il vous faut. Pour la plupart des nouveaux terrains, je passe d’abord jeter un coup d’œil, puis je vous envoie le prix par texto."
         }
       },
       {
@@ -762,6 +1021,10 @@
         "data": {
           "question": "Why are there no prices on the site?",
           "answer": "Two yards the same size can need very different work. I look at the size, the slope, the gates and how long the grass is, so the price I give you is the right one."
+        },
+        "fr": {
+          "question": "Pourquoi n’y a-t-il pas de prix sur le site?",
+          "answer": "Deux terrains de même taille peuvent demander un travail très différent. Je regarde la taille, la pente, les barrières et la longueur du gazon. Le prix que je vous donne est donc le bon."
         }
       },
       {
@@ -772,6 +1035,10 @@
         "data": {
           "question": "Where do you work?",
           "answer": "Only in Bradford West Gwillimbury. If you are just outside it, send me a text and I will tell you if I can help."
+        },
+        "fr": {
+          "question": "Où travaillez-vous?",
+          "answer": "Seulement à Bradford West Gwillimbury. Si vous habitez juste à côté, envoyez-moi un texto et je vous dirai si je peux aider."
         }
       },
       {
@@ -782,6 +1049,10 @@
         "data": {
           "question": "What does a standard mow include?",
           "answer": "I cut the lawn, trim around the edges and obstacles, and blow the walks and driveway clean. I mulch the clippings back into the lawn when it is dry enough."
+        },
+        "fr": {
+          "question": "Que comprend une tonte régulière?",
+          "answer": "Je tonds la pelouse, je taille les bords et autour des obstacles, et je souffle les allées et l’entrée. Je laisse les rognures en paillis quand le gazon est assez sec."
         }
       },
       {
@@ -792,6 +1063,10 @@
         "data": {
           "question": "What if it rains?",
           "answer": "If rain stops a visit, I move it to the next day that works. Rained-out customers go first."
+        },
+        "fr": {
+          "question": "Et s’il pleut?",
+          "answer": "Si la pluie empêche une visite, je la déplace au prochain jour qui convient. Les clients reportés à cause de la pluie passent en premier."
         }
       },
       {
@@ -802,6 +1077,10 @@
         "data": {
           "question": "Do I need to be home?",
           "answer": "It helps for the first look, so you can show me what matters to you. After that, I only need to know how to get in."
+        },
+        "fr": {
+          "question": "Est-ce que je dois être à la maison?",
+          "answer": "C’est utile pour la première visite, pour me montrer ce qui compte pour vous. Ensuite, il me suffit de savoir comment entrer."
         }
       },
       {
@@ -812,6 +1091,10 @@
         "data": {
           "question": "What should I do before a visit?",
           "answer": "Please pick up after your pets and tell me about anything hidden in the grass, like sprinkler heads or wires. I take care of the rest."
+        },
+        "fr": {
+          "question": "Que faire avant une visite?",
+          "answer": "Ramassez les besoins de vos animaux et dites-moi ce qui se cache dans le gazon, comme des gicleurs ou des fils. Je m’occupe du reste."
         }
       },
       {
@@ -822,6 +1105,10 @@
         "data": {
           "question": "My lawn is really long. Can you still cut it?",
           "answer": "Yes. The first cut of a very long lawn takes more time and is priced on its own. After that, regular mows are simpler."
+        },
+        "fr": {
+          "question": "Ma pelouse est vraiment longue. Pouvez-vous la tondre?",
+          "answer": "Oui. La première coupe d’une pelouse très longue prend plus de temps et a son propre prix. Ensuite, les tontes régulières sont plus simples."
         }
       },
       {
@@ -852,6 +1139,13 @@
           "helperText": "",
           "title": "",
           "subtitle": ""
+        },
+        "fr": {
+          "headline": "Votre pelouse,",
+          "emphasis": "bien nette.",
+          "body": "Je m’appelle Remy. Je tonds, je taille et je nettoie les terrains à Bradford West Gwillimbury. Parlez-moi du vôtre. Je passe le voir et je vous envoie un prix clair par texto.",
+          "placeholder": "De quoi votre terrain a-t-il besoin?",
+          "buttonLabel": "Soumission gratuite"
         }
       },
       {
@@ -870,6 +1164,13 @@
           "helperText": "I'll only use your details to answer you.",
           "title": "",
           "subtitle": ""
+        },
+        "fr": {
+          "headline": "Parlez-moi de votre terrain.",
+          "body": "Envoyez l’essentiel et je vous répondrai pour planifier une courte visite. La soumission est gratuite et sans inscription.",
+          "placeholder": "Votre adresse ou votre quartier",
+          "buttonLabel": "Envoyer ma demande",
+          "helperText": "Vos renseignements servent seulement à vous répondre."
         }
       },
       {
@@ -888,6 +1189,9 @@
           "helperText": "",
           "title": "",
           "subtitle": ""
+        },
+        "fr": {
+          "buttonLabel": "Soumission"
         }
       }
     ],
@@ -907,6 +1211,17 @@
             "Seeding and fertilizing",
             "Garden maintenance"
           ]
+        },
+        "fr": {
+          "title": "Services",
+          "links": [
+            "Tonte de pelouse",
+            "Taille et bordures",
+            "Ramassage des feuilles",
+            "Nettoyage saisonnier",
+            "Ensemencement et engrais",
+            "Entretien des plates-bandes"
+          ]
         }
       },
       {
@@ -920,6 +1235,15 @@
             "About",
             "Quote visit",
             "Service area",
+            "Contact"
+          ]
+        },
+        "fr": {
+          "title": "Entreprise",
+          "links": [
+            "À propos",
+            "La visite",
+            "Secteur desservi",
             "Contact"
           ]
         }
@@ -938,6 +1262,16 @@
             "Who made this website",
             "Privacy"
           ]
+        },
+        "fr": {
+          "title": "Aide",
+          "links": [
+            "Questions fréquentes",
+            "S’il pleut",
+            "Avant une visite",
+            "Qui a fait ce site",
+            "Confidentialité"
+          ]
         }
       }
     ],
@@ -945,13 +1279,6 @@
   },
   "pageCopy": {
     "home": {
-      "hero": {
-        "headline": "Bradford lawns,",
-        "emphasis": "cut clean.",
-        "body": "I'm Remy. I mow, trim and tidy yards in Bradford West Gwillimbury. Tell me about yours, and I'll take a look and text you a clear price.",
-        "primaryCta": "Get a free quote",
-        "secondaryCta": "Text Remy"
-      },
       "ownerNote": {
         "headline": "Hi, I'm Remy.",
         "body": "I look after lawns in Bradford West Gwillimbury, and I had regular mowing clients here in 2026. It's just me. I look at your yard, I give you the price, and I do the work. If something isn't right, you text me and I fix it."
@@ -972,6 +1299,30 @@
     "quoteVisit": {
       "headline": "I look first. Then I give you a price.",
       "body": "A price without seeing the yard is a guess. A short visit means the number I text you is the right one."
+    }
+  },
+  "pageCopyFr": {
+    "home": {
+      "ownerNote": {
+        "headline": "Bonjour, moi c’est Remy.",
+        "body": "Je m’occupe de pelouses à Bradford West Gwillimbury, et j’y avais des clients réguliers pour la tonte en 2026. C’est juste moi. Je regarde votre terrain, je vous donne le prix et je fais le travail. Si quelque chose cloche, un texto suffit et je le corrige."
+      }
+    },
+    "services": {
+      "headline": "Ce que je peux faire pour votre terrain.",
+      "body": "Commencez par une tonte, un nettoyage, ou la chose qui vous dérange le plus. Je donne un prix après avoir vu le terrain."
+    },
+    "about": {
+      "headline": "Une personne. Une ville.",
+      "body": "The Lawn Guy Bradford, c’est moi, Remy. Je garde les pelouses soignées à Bradford West Gwillimbury, et je garde les choses simples."
+    },
+    "contact": {
+      "headline": "Allons voir votre terrain.",
+      "body": "Utilisez le formulaire, ou envoyez-moi par texto votre adresse et quelques photos."
+    },
+    "quoteVisit": {
+      "headline": "Je regarde d’abord. Ensuite, je donne un prix.",
+      "body": "Donner un prix sans voir le terrain, c’est deviner. Après une courte visite, le prix que je vous envoie est le bon."
     }
   },
   "quoteHelper": {
@@ -1092,7 +1443,23 @@
       "Add real service photos as soon as possible.",
       "Ask for reviews after strong visits.",
       "Avoid listing unverified pesticide services on GBP."
-    ]
+    ],
+    "fr": {
+      "titleTags": {
+        "home": "Entretien de pelouse à Bradford, Ontario | The Lawn Guy Bradford",
+        "services": "Tonte de pelouse et nettoyage de terrain à Bradford",
+        "about": "À propos de Remy, votre gars de pelouse",
+        "contact": "Soumission gratuite pour votre pelouse à Bradford",
+        "quoteVisit": "Comment fonctionne une soumission"
+      },
+      "metaDescriptions": {
+        "home": "Tonte, taille, bordures et nettoyage de terrain à Bradford West Gwillimbury. Remy passe voir votre terrain, puis vous envoie un prix clair par texto.",
+        "services": "Tonte, bordures, ramassage des feuilles, nettoyages de printemps et d’automne, ensemencement et plates-bandes à Bradford West Gwillimbury.",
+        "about": "Voici Remy, la seule personne derrière The Lawn Guy Bradford. Tontes régulières, bordures nettes et communication simple.",
+        "contact": "Parlez de votre terrain à Remy et recevez une soumission gratuite. À Bradford West Gwillimbury seulement.",
+        "quoteVisit": "Voyez comment fonctionne une soumission gratuite à Bradford : une courte visite, puis un prix clair par texto. Ce qui change le prix, et ce qui ne le change pas."
+      }
+    }
   },
   "implementationNotes": {
     "recommendedFilesToUpdateLater": [

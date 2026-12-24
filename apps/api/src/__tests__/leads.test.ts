@@ -29,6 +29,7 @@ const lead: SavedLead = {
   contact: 'jane@example.com',
   address: '12 Main St, Bradford',
   serviceNeed: 'Mowing',
+  language: 'en',
 };
 type Answer = { ok?: boolean; id?: string; done?: boolean; issues?: { fieldErrors: Record<string, string[]> } };
 const FORM = { name: 'Jane Doe', contact: '905 555 0100', address: '12 Main St' };
@@ -55,9 +56,18 @@ describe('messages about a request', () => {
     expect(suggestedReply({ name: 'Jane' })).toContain('When is a good time');
   });
 
+  test('gives a French customer a French reply, and the owner the same words in English', () => {
+    const { subject, text } = ownerMessage({ ...lead, language: 'fr' });
+    expect(subject).toBe('Quote request from Jane Doe (in French)');
+    expect(text).toContain('Bonjour Jane, ici Remy');
+    expect(text).toContain("Hi Jane, it's Remy");
+    expect(suggestedReply({ name: 'Jane', serviceNeed: 'Mowing, starting in spring' }, 'fr')).toContain('le printemps');
+  });
+
   test('makes no promises that are not true', () => {
-    const all = [CONFIRMATION.text, ownerMessage(lead).text].join('\n');
-    expect(all).not.toMatch(/\$\s?\d|insur|licen[cs]e|weed|grub|pest/i);
+    const french = ownerMessage({ ...lead, language: 'fr' }).text;
+    const all = [CONFIRMATION.en.text, CONFIRMATION.fr.text, ownerMessage(lead).text, french].join('\n');
+    expect(all).not.toMatch(/\$\s?\d|insur|assur|licen[cs]e|permis|weed|mauvaises herbes|grub|vers blancs|pest|garanti/i);
   });
 });
 

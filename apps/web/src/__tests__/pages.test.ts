@@ -4,22 +4,22 @@ import { fileURLToPath } from 'node:url';
 import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest';
+import { LANGUAGES } from '@lawnguy/brand';
 import { disallowedPhrases } from '../lib/brand-data.js';
+import { localHref } from '../lib/i18n.js';
+import type { LangProps } from '../lib/public-page.js';
 
-const { at } = vi.hoisted(() => ({ at: { route: '/' } }));
-vi.mock('next/navigation', () => ({ usePathname: () => at.route }));
 vi.mock('../styles/tour.css', () => ({}));
 
-import PublicLayout from '../app/(public)/layout.js';
-import HomePage from '../app/(public)/page.js';
-import ServicesPage from '../app/(public)/services/page.js';
-import AboutPage from '../app/(public)/about/page.js';
-import ContactPage from '../app/(public)/contact/page.js';
-import QuoteVisitPage from '../app/(public)/quote-visit/page.js';
-import PrivacyPage from '../app/(public)/privacy/page.js';
-import PartnerPage from '../app/(public)/partner/page.js';
+import HomePage from '../app/[lang]/page.js';
+import ServicesPage from '../app/[lang]/services/page.js';
+import AboutPage from '../app/[lang]/about/page.js';
+import ContactPage from '../app/[lang]/contact/page.js';
+import QuoteVisitPage from '../app/[lang]/quote-visit/page.js';
+import PrivacyPage from '../app/[lang]/privacy/page.js';
+import PartnerPage from '../app/[lang]/partner/page.js';
 
-const PAGES: Record<string, () => ReactNode | Promise<ReactNode>> = {
+const PAGES: Record<string, (props: LangProps) => ReactNode | Promise<ReactNode>> = {
   '/': HomePage,
   '/services': ServicesPage,
   '/about': AboutPage,
@@ -33,7 +33,9 @@ const html: Record<string, string> = {};
 
 /** The words a visitor or a screen reader gets, with styles, scripts and tags taken out. */
 function words(page: string): string {
-  const spoken = [...page.matchAll(/\s(?:alt|aria-label|placeholder)="([^"]*)"/g)].map(([, text]) => text);
+  const spoken = [...page.matchAll(/\s(?:alt|aria-label|placeholder)="([^"]*)"/g)].map(
+    ([, text]) => text,
+  );
   return [page.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' '), ...spoken]
     .join(' ')
     .replace(/&#x27;/g, "'")
@@ -48,9 +50,11 @@ describe.each(['2027-01-15', '2027-07-15'])('every public page on %s', (day) => 
     // No database: the pages must work from website.json alone.
     vi.stubGlobal('fetch', () => Promise.reject(new Error('The API is down')));
     vi.spyOn(console, 'warn').mockImplementation(() => {});
-    for (const [route, page] of Object.entries(PAGES)) {
-      at.route = route;
-      html[route] = renderToStaticMarkup(await PublicLayout({ children: await page() }));
+    for (const lang of LANGUAGES) {
+      const props = { params: Promise.resolve({ lang }) };
+      for (const [path, page] of Object.entries(PAGES)) {
+        html[localHref(lang, path)] = renderToStaticMarkup(await page(props));
+      }
     }
   });
   afterAll(() => {
@@ -59,7 +63,10 @@ describe.each(['2027-01-15', '2027-07-15'])('every public page on %s', (day) => 
     vi.restoreAllMocks();
   });
 
-  const routes = Object.keys(PAGES);
+  const routes = LANGUAGES.flatMap((lang) =>
+    Object.keys(PAGES).map((path) => localHref(lang, path)),
+  );
+  const french = routes.filter((route) => route.startsWith('/fr'));
 
   test.each(routes)('%s has one main heading and unique ids', (route) => {
     expect(html[route]!.match(/<h1[\s>]/g)).toHaveLength(1);
@@ -70,10 +77,18 @@ describe.each(['2027-01-15', '2027-07-15'])('every public page on %s', (day) => 
   test.each(routes)('%s claims nothing that is not true', (route) => {
     const text = words(html[route]!).toLowerCase();
     for (const phrase of disallowedPhrases) expect(text).not.toContain(phrase.toLowerCase());
-    expect(text).not.toMatch(/insur|testimonial|reviews?\b|\bstars?\b|licen[cs]ed|certified|guarantee/);
-    expect(text).not.toMatch(/\bgrubs?\b|\bpests?\b|pesticide|herbicide|weed (control|treatment|spray)|weed-free/);
-    expect(text).not.toMatch(/\$\s?\d/);
-    expect(text).not.toMatch(/undefined|\[object|lorem/);
+    expect(text).not.toMatch(
+      /insur|testimonial|reviews?\b|\bstars?\b|licen[cs]ed|certified|guarantee/,
+    );
+    expect(text).not.toMatch(
+      /\bgrubs?\b|\bpests?\b|pesticide|herbicide|weed (control|treatment|spray)|weed-free/,
+    );
+    expect(text).not.toMatch(
+      /assur(é|ance)|témoignage|\bavis\b|étoiles|permis|certifi|garanti|satisfaction/,
+    );
+    expect(text).not.toMatch(/vers blancs|parasites?|mauvaises herbes|insectes/);
+    expect(text).not.toMatch(/\$\s?\d|\d\s?\$/);
+    expect(text).not.toMatch(/undefined|\[object|lorem|\{\w+\}/);
   });
 
   test.each(routes)('%s links only to places that exist', (route) => {
@@ -88,17 +103,59 @@ describe.each(['2027-01-15', '2027-07-15'])('every public page on %s', (day) => 
 
   test.each(routes)('%s uses only pictures that exist', (route) => {
     const decoded = html[route]!.replace(/%2F/g, '/');
-    const files = new Set([...decoded.matchAll(/\/(?:tour|images)\/[\w.-]+\.(?:webp|avif|jpg|png)/g)].map(([file]) => file));
+    const files = new Set(
+      [...decoded.matchAll(/\/(?:tour|images)\/[\w.-]+\.(?:webp|avif|jpg|png)/g)].map(
+        ([file]) => file,
+      ),
+    );
     for (const file of files) expect(existsSync(path.join(PUBLIC_DIR, file)), file).toBe(true);
   });
 
   test('pages with example pictures say so', () => {
-    for (const route of ['/', '/services', '/about']) expect(words(html[route]!)).toMatch(/example/i);
+    for (const route of ['/', '/services', '/about']) {
+      expect(words(html[route]!)).toMatch(/example/i);
+      expect(words(html[localHref('fr', route)]!)).toMatch(/exemple/i);
+    }
   });
 
   test('the spring list only shows in the cold months', () => {
     const winter = day.includes('-01-');
     expect(html['/']!.includes('id="spring-title"')).toBe(winter);
     expect(html['/contact']!.includes('Mowing, starting in spring')).toBe(winter);
+    expect(html['/fr/contact']!.includes('Tonte, à partir du printemps')).toBe(winter);
   });
+
+  test.each(french)('%s has no English left on it', (route) => {
+    const text = words(html[route]!).replace(
+      /The Lawn Guy Bradford|Bradford West Gwillimbury|English/g,
+      '',
+    );
+    expect(
+      text.match(
+        /\b(the|and|your|you|with|lawn|yard|mowing|quote visit|before|after|what|send|text me)\b/gi,
+      ),
+    ).toBeNull();
+  });
+
+  test.each(french)('%s only links to French pages, apart from the language switch', (route) => {
+    const links = [...html[route]!.matchAll(/<a [^>]*href="(\/[^"]*)"[^>]*>/g)].filter(
+      ([tag]) => !tag.includes('data-keep-place'),
+    );
+    expect(links.length).toBeGreaterThan(5);
+    for (const [, href] of links) expect(href).toMatch(/^\/fr(\/|#|$)/);
+  });
+
+  test.each(routes)(
+    '%s marks where the visitor is and links to the same page in the other language',
+    (route) => {
+      const switches = [...html[route]!.matchAll(/<a [^>]*data-keep-place[^>]*>/g)].map(
+        ([tag]) => tag,
+      );
+      const path = route.replace(/^\/fr(?=\/|$)/, '') || '/';
+      expect(new Set(switches.map((tag) => tag.match(/href="([^"]*)"/)![1]))).toEqual(
+        new Set([path, localHref('fr', path)]),
+      );
+      expect(switches.filter((tag) => tag.includes('aria-current'))).toHaveLength(2);
+    },
+  );
 });

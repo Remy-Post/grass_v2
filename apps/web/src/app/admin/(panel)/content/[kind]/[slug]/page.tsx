@@ -12,6 +12,7 @@ type Item = {
   enabled: boolean;
   order: number;
   data: unknown;
+  fr?: Record<string, unknown>;
 };
 
 export default async function ContentEditPage({
@@ -61,9 +62,7 @@ export default async function ContentEditPage({
         ← Back to {kind}
       </Link>
       <header>
-        <p className="text-sm font-medium uppercase tracking-wider text-ink-muted">
-          {kind}
-        </p>
+        <p className="text-sm font-medium uppercase tracking-wider text-ink-muted">{kind}</p>
         <h1 className="font-display text-3xl font-semibold">
           {isNew ? `New ${kind}` : initial.title}
         </h1>

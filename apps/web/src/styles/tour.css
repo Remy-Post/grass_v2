@@ -5,7 +5,7 @@
  * The opening screen is laid out the same way in both, so nothing jumps.
  */
 .tour {
-  --tour-min: 27rem;
+  --tour-min: 31rem;
   position: relative;
   background: var(--color-turf);
   color: var(--color-paper);
@@ -18,7 +18,7 @@
 
 .tour-stage {
   position: relative;
-  height: calc(100svh - var(--header));
+  height: 100svh;
   min-height: var(--tour-min);
   overflow: hidden;
   background: #8ba3b2;
@@ -52,12 +52,18 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(to top, rgb(14 36 22 / 0.94) 0%, rgb(14 36 22 / 0.8) 26%, rgb(14 36 22 / 0) 62%);
+  background: linear-gradient(
+    to top,
+    rgb(14 36 22 / 0.94) 0%,
+    rgb(14 36 22 / 0.8) 28%,
+    rgb(14 36 22 / 0.48) 52%,
+    rgb(14 36 22 / 0) 78%
+  );
 }
 
 .tour-stops {
   position: relative;
-  margin-top: calc(-1 * max(100svh - var(--header), var(--tour-min)));
+  margin-top: calc(-1 * max(100svh, var(--tour-min)));
 }
 
 .tour-frame {
@@ -68,7 +74,7 @@
 }
 
 .tour-stop[data-stop='arrive'] .tour-frame {
-  min-height: max(100svh - var(--header), var(--tour-min));
+  min-height: max(100svh, var(--tour-min));
 }
 
 .tour-copy {
@@ -80,7 +86,7 @@
 }
 
 .tour-stop[data-stop='arrive'] .tour-heading {
-  font-size: clamp(2.7rem, 1.3rem + 6.4vw, 6.25rem);
+  font-size: clamp(2.2rem, 1rem + 6.1vw, 6.25rem);
   line-height: 0.95;
 }
 
@@ -114,7 +120,12 @@
   .tour-shade {
     background:
       linear-gradient(to top, rgb(14 36 22 / 0.5) 0%, rgb(14 36 22 / 0) 34%),
-      radial-gradient(95% 105% at 0% 100%, rgb(14 36 22 / 0.82) 0%, rgb(14 36 22 / 0.58) 36%, rgb(14 36 22 / 0) 68%);
+      radial-gradient(
+        95% 105% at 0% 100%,
+        rgb(14 36 22 / 0.82) 0%,
+        rgb(14 36 22 / 0.58) 36%,
+        rgb(14 36 22 / 0) 68%
+      );
   }
 
   .tour-frame {
@@ -134,8 +145,8 @@
 /* ── Live ──────────────────────────────────────────────────────────────── */
 html[data-tour='live'] .tour-stage {
   position: sticky;
-  top: var(--header);
-  height: calc(100lvh - var(--header));
+  top: 0;
+  height: 100lvh;
 }
 
 html[data-tour='live'] .tour-canvas,
@@ -151,13 +162,13 @@ html[data-tour='live'] .tour-still-only {
 }
 
 html[data-tour='live'] .tour-stops {
-  margin-top: calc(-1 * max(100lvh - var(--header), var(--tour-min)));
+  margin-top: calc(-1 * max(100lvh, var(--tour-min)));
   pointer-events: none;
 }
 
 /* A stop is as tall as the screen plus the scroll distance its job takes. */
 html[data-tour='live'] .tour-stop {
-  --screen: max(100svh - var(--header), var(--tour-min));
+  --screen: max(100svh, var(--tour-min));
   height: calc(var(--screen) + var(--hold) * 1svh);
 }
 
@@ -168,7 +179,7 @@ html[data-tour='live'] .tour-stop + .tour-stop {
 
 html[data-tour='live'] .tour-frame {
   position: sticky;
-  top: var(--header);
+  top: 0;
   height: var(--screen);
   min-height: 0;
   padding-block: 1.5rem max(1.75rem, env(safe-area-inset-bottom));
@@ -193,8 +204,8 @@ html[data-tour='live'] .tour-stop[data-stop='home'] {
 
 .tour-map {
   position: absolute;
-  right: 0.75rem;
-  top: 0.75rem;
+  right: 0.9rem;
+  top: calc(var(--nav-space) + 0.25rem);
   width: 5.25rem;
   color: var(--color-paper);
 }
@@ -233,12 +244,17 @@ html[data-tour='live'] .tour-stop[data-stop='home'] {
 /* ── Low screens: small phones, and phones held sideways ───────────────── */
 @media (max-height: 40rem) {
   .tour {
-    --tour-min: 19rem;
+    --tour-min: 23rem;
   }
 
   /* The copy covers most of the picture here, so the shade has to as well. */
   .tour-shade {
-    background: linear-gradient(to top, rgb(14 36 22 / 0.94) 0%, rgb(14 36 22 / 0.78) 60%, rgb(14 36 22 / 0.5) 100%);
+    background: linear-gradient(
+      to top,
+      rgb(14 36 22 / 0.94) 0%,
+      rgb(14 36 22 / 0.78) 60%,
+      rgb(14 36 22 / 0.5) 100%
+    );
   }
 
   .tour-stop[data-stop='arrive'] .tour-heading {
@@ -257,7 +273,12 @@ html[data-tour='live'] .tour-stop[data-stop='home'] {
 
 @media (max-height: 40rem) and (min-aspect-ratio: 1) {
   .tour-shade {
-    background: linear-gradient(to right, rgb(14 36 22 / 0.92) 0%, rgb(14 36 22 / 0.8) 42%, rgb(14 36 22 / 0.1) 85%);
+    background: linear-gradient(
+      to right,
+      rgb(14 36 22 / 0.92) 0%,
+      rgb(14 36 22 / 0.8) 42%,
+      rgb(14 36 22 / 0.1) 85%
+    );
   }
 
   .tour-stop[data-stop='arrive'] .tour-copy {

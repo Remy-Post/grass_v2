@@ -46,6 +46,21 @@ Public pages read the database through `/api/public/homepage` and fall back to `
 A save in the admin panel shows on the site at once. Each deploy copies `website.json` into the database but keeps
 every item that was edited in the admin panel.
 
+## Two languages
+
+English pages live at `/services`, French ones at `/fr/services`. Both come from `apps/web/src/app/[lang]`.
+
+- Text that can be edited in the admin panel has its French beside it, in `fr`. A field without French shows in English.
+- All other words are in `apps/web/src/messages/en.ts` and `fr.ts`. A test fails when the two do not match.
+- A request from the French site reaches the owner in English, marked as French, with a French reply to copy.
+
+## Pages and motion
+
+Every page is its own document, with plain links. `apps/web/src/lib/page-motion.ts` and `styles/motion.css` make the
+changes between them smooth with the browser's own view transitions. Browsers without them, and visitors who ask for
+less motion, get normal links. The mower at the bottom of the pages is in `components/mown`. The admin setting that
+turns it off is still called `footerDotAnimation`.
+
 ## Quote requests
 
 The form and the chat both end in `saveLead` (`apps/api/src/services/leads.ts`). It saves the request first. Then, in

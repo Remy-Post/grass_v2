@@ -1,18 +1,17 @@
-import type { Faq } from '@lawnguy/brand';
+import type { Site } from '@/lib/site-content';
 import { Container } from './Container';
-import { RevealHash } from './RevealHash';
 import { Section } from './Section';
 
-export function FaqSection({ faqs }: { faqs: Faq[] }) {
+export function FaqSection({ faqs, t }: Pick<Site, 'faqs' | 't'>) {
   return (
     <Section id="faq" labelledBy="faq-title">
       <Container className="grid gap-8 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
         <h2 id="faq-title" className="display text-3xl sm:text-4xl">
-          Questions people ask me
+          {t.faq.title}
         </h2>
         <div className="border-t border-line">
           {faqs.map(({ slug, data }) => (
-            <details key={slug} id={`faq-${slug}`} className="group scroll-mt-24 border-b border-line">
+            <details key={slug} id={`faq-${slug}`} className="fold group border-b border-line">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg font-semibold hover:text-brand [&::-webkit-details-marker]:hidden">
                 {data.question}
                 <span aria-hidden className="relative size-4 shrink-0">
@@ -25,7 +24,6 @@ export function FaqSection({ faqs }: { faqs: Faq[] }) {
           ))}
         </div>
       </Container>
-      <RevealHash />
     </Section>
   );
 }

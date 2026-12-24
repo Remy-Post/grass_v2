@@ -1,10 +1,9 @@
-import type { Benefit } from '@lawnguy/brand';
-import { pageCopy } from '@/lib/website-data';
+import type { Site } from '@/lib/site-content';
 import { Container } from './Container';
 import { Section } from './Section';
 
-export function OwnerSection({ benefits }: { benefits: Benefit[] }) {
-  const { headline, body } = pageCopy.home.ownerNote;
+export function OwnerSection({ benefits, copy }: Pick<Site, 'benefits' | 'copy'>) {
+  const { headline, body } = copy.home.ownerNote;
   return (
     <Section tone="surface" labelledBy="owner-title">
       <Container className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">

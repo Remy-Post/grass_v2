@@ -2,7 +2,7 @@ import type { ProcessStep } from '@lawnguy/brand';
 import { Container } from './Container';
 import { Section } from './Section';
 
-export function QuoteSteps({ steps, title = 'From first message to finished yard' }: { steps: ProcessStep[]; title?: string }) {
+export function QuoteSteps({ steps, title }: { steps: ProcessStep[]; title: string }) {
   return (
     <Section labelledBy="steps-title">
       <Container>

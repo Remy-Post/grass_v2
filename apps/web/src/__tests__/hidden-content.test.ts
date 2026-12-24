@@ -1,5 +1,8 @@
 import { describe, expect, test } from 'vitest';
-import {
+import { readPayload } from '../lib/site-content.js';
+import { savedContent } from '../lib/website-data.js';
+
+const {
   services,
   addOns,
   seasons,
@@ -10,7 +13,7 @@ import {
   faqs,
   ctaBlocks,
   footerGroups,
-} from '../lib/website-data.js';
+} = readPayload(savedContent);
 
 const KNOWN_HIDDEN_SLUGS = [
   'weed-treatment-hidden',

@@ -1,42 +1,47 @@
 import type { Metadata } from 'next';
-import { seoSpec } from './website-data';
+import type { Language } from '@lawnguy/brand';
+import { messages } from '@/messages';
+import { HTML_LANG, localHref } from './i18n';
+import { seoCopy, type SeoCopy } from './website-data';
 
-type PageKey = 'home' | 'services' | 'about' | 'contact' | 'quoteVisit';
+type PageKey = keyof SeoCopy['titleTags'];
 
-const PAGE_PATHS: Record<PageKey, string> = {
-  home: '/',
-  services: '/services',
-  about: '/about',
-  contact: '/contact',
-  quoteVisit: '/quote-visit',
-};
+/** Tells search engines that a page exists in both languages. */
+export function alternates(lang: Language, path: string): Metadata['alternates'] {
+  return {
+    canonical: localHref(lang, path),
+    languages: {
+      [HTML_LANG.en]: path,
+      [HTML_LANG.fr]: localHref('fr', path),
+      'x-default': path,
+    },
+  };
+}
 
-export const SHARE_IMAGE = {
-  url: '/images/share.jpg',
-  width: 1200,
-  height: 630,
-  alt: 'A freshly mowed front lawn with straight stripes',
-};
-
-export function buildMetadata(page: PageKey): Metadata {
-  const title = seoSpec.titleTags[page] ?? 'The Lawn Guy Bradford';
-  const description = seoSpec.metaDescriptions[page] ?? '';
-  const path = PAGE_PATHS[page];
+export function buildMetadata(page: PageKey, path: string, lang: Language): Metadata {
+  const title = seoCopy[lang].titleTags[page];
+  const description = seoCopy[lang].metaDescriptions[page];
+  const image = {
+    url: '/images/share.jpg',
+    width: 1200,
+    height: 630,
+    alt: messages[lang].shareAlt,
+  };
 
   return {
     // The home title already carries the business name. The layout adds it to the others.
     title: page === 'home' ? { absolute: title } : title,
     description,
-    alternates: { canonical: path },
+    alternates: alternates(lang, path),
     openGraph: {
       type: 'website',
-      locale: 'en_CA',
+      locale: HTML_LANG[lang].replace('-', '_'),
       title,
       description,
-      url: path,
+      url: localHref(lang, path),
       siteName: 'The Lawn Guy Bradford',
-      images: [SHARE_IMAGE],
+      images: [image],
     },
-    twitter: { card: 'summary_large_image', title, description, images: [SHARE_IMAGE] },
+    twitter: { card: 'summary_large_image', title, description, images: [image] },
   };
 }
