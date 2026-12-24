@@ -28,7 +28,11 @@ lawnguybradford.ca {
 	}
 
 	@media path /images/* /tour/*
-	header @media Cache-Control "public, max-age=604800, stale-while-revalidate=86400"
+	# defer: replace the web container's own "max-age=0" instead of sending both
+	header @media {
+		Cache-Control "public, max-age=604800, stale-while-revalidate=86400"
+		defer
+	}
 
 	handle {
 		reverse_proxy lawnguy-web:3000
