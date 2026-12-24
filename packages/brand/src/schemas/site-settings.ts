@@ -40,8 +40,7 @@ export const SiteSettings = z.object({
   googleBusinessProfileUrl: z.string(),
   trustBadges: z.array(TrustBadge),
 
-  // Quote helper config
-  quoteServices: z.array(z.string()),
+  // Quote form. Its services are the services themselves.
   lawnSizes: z.array(z.string()),
 
   // Animation flags

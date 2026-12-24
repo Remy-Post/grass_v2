@@ -7,7 +7,7 @@ import type { Language } from '@lawnguy/brand';
 import { postLead } from '@/lib/api';
 import { withMessage } from '@/lib/contact-href';
 import { fill, localHref } from '@/lib/i18n';
-import type { Choice } from '@/lib/site-content';
+import type { Choice, ServiceChoice } from '@/lib/site-content';
 import { rememberName } from '@/lib/thanks';
 import type { Messages } from '@/messages';
 import { AddressAutocompleteInput } from './AddressAutocompleteInput';
@@ -18,9 +18,7 @@ type Status =
   | { kind: 'failed'; message: string; fields?: Record<string, string[]> };
 
 type Props = {
-  services: Choice[];
-  /** The service to pick for a visitor who comes from that service's page, by its address */
-  choiceFor: Record<string, string>;
+  services: ServiceChoice[];
   lawnSizes: Choice[];
   buttonLabel: string;
   helperText: string;
@@ -42,7 +40,6 @@ const INPUT =
 
 export function QuoteForm({
   services,
-  choiceFor,
   lawnSizes,
   buttonLabel,
   helperText,
@@ -57,9 +54,11 @@ export function QuoteForm({
   const serviceRef = useRef<HTMLSelectElement>(null);
 
   useEffect(() => {
-    const asked = choiceFor[new URLSearchParams(window.location.search).get('service') ?? ''];
-    if (asked) serviceRef.current!.value = asked;
-  }, [choiceFor]);
+    // A service page links here with ?service= and its own slug.
+    const asked = new URLSearchParams(window.location.search).get('service');
+    const choice = services.find(({ slug }) => slug === asked);
+    if (choice) serviceRef.current!.value = choice.value;
+  }, [services]);
 
   useEffect(() => {
     // Going back from the thank-you page finds this page as it was left: busy sending.
@@ -170,8 +169,8 @@ export function QuoteForm({
           ) : (
             <option value="">{t.choose}</option>
           )}
-          {services.map(({ value, label }) => (
-            <option key={value} value={value}>
+          {services.map(({ slug, value, label }) => (
+            <option key={slug} value={value}>
               {label}
             </option>
           ))}

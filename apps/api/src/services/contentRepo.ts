@@ -50,12 +50,27 @@ export async function upsertContentItem(args: {
 }
 
 /** Gives content that was edited in the admin panel its first French words. It never changes later ones. */
-export async function addMissingFrench(kind: ContentKind, slug: string, fr: Record<string, unknown>) {
+export async function addMissingFrench(
+  kind: ContentKind,
+  slug: string,
+  fr: Record<string, unknown>,
+) {
   await ContentItemModel.updateOne({ kind, slug, fr: { $exists: false } }, { $set: { fr } });
 }
 
 export async function addMissingFrenchSettings(fr: Record<string, unknown>) {
-  await SiteSettingsModel.updateOne({ key: 'default', 'data.fr': { $exists: false } }, { $set: { 'data.fr': fr } });
+  await SiteSettingsModel.updateOne(
+    { key: 'default', 'data.fr': { $exists: false } },
+    { $set: { 'data.fr': fr } },
+  );
+}
+
+/** The quote form had its own list of services once. Left behind, its French half makes all French settings invalid. */
+export async function dropOldFormServices() {
+  await SiteSettingsModel.updateOne(
+    { key: 'default' },
+    { $unset: { 'data.quoteServices': '', 'data.fr.quoteServices': '' } },
+  );
 }
 
 export async function upsertSiteSettings(

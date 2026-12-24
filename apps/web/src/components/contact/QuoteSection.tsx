@@ -6,25 +6,10 @@ import { Container } from '@/components/shared/Container';
 import { QuoteForm } from './QuoteForm';
 
 /** The quote form with the other ways to reach Remy: the top of the contact page. */
-export function QuoteSection({
-  settings,
-  services,
-  ctaBlocks,
-  quoteServices,
-  lawnSizes,
-  lang,
-  t,
-}: Site) {
+export function QuoteSection({ settings, ctaBlocks, quoteServices, lawnSizes, lang, t }: Site) {
   const cta = ctaBlocks.find((block) => block.slug === 'final')?.data;
   const textHref = getTextHref(settings, t);
   const say = t.quoteSection;
-  // A service page links here with ?service=its-address. The form has the same services by name.
-  const choiceFor = Object.fromEntries(
-    services.flatMap(({ slug, data }) => {
-      const choice = quoteServices.find(({ label }) => label === data.name);
-      return choice ? [[slug, choice.value]] : [];
-    }),
-  );
   const link =
     'font-semibold text-paper underline decoration-accent decoration-2 underline-offset-4';
   return (
@@ -68,7 +53,6 @@ export function QuoteSection({
         </div>
         <QuoteForm
           services={quoteServices}
-          choiceFor={choiceFor}
           lawnSizes={lawnSizes}
           buttonLabel={cta?.buttonLabel || say.send}
           helperText={cta?.helperText ?? ''}

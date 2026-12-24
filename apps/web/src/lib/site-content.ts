@@ -25,10 +25,12 @@ type Item<K extends ContentKind> = Extract<ContentItem, { kind: K }>;
 
 /** A choice in the quote form. Remy always gets the English value, whatever the visitor read. */
 export type Choice = { value: string; label: string };
+export type ServiceChoice = Choice & { slug: string };
 
 export type SiteContent = {
   settings: SiteSettings;
-  quoteServices: Choice[];
+  /** The services as choices in the quote form. A service page asks for its own by slug. */
+  quoteServices: ServiceChoice[];
   lawnSizes: Choice[];
   navItems: Item<'nav-items'>[];
   services: Item<'services'>[];
@@ -66,7 +68,7 @@ export function readPayload(payload: Payload, lang: Language = 'en'): SiteConten
   if (!content || Object.keys(content).length === 0)
     throw new Error('The database has no content yet');
 
-  const items = <K extends ContentKind>(kind: K): Item<K>[] =>
+  const items = <K extends ContentKind>(kind: K, language = lang): Item<K>[] =>
     (content[kind] ?? [])
       .flatMap((raw) => {
         const parsed = ContentItem.safeParse({ ...(raw as object), kind });
@@ -74,7 +76,7 @@ export function readPayload(payload: Payload, lang: Language = 'en'): SiteConten
           const { fr: _, ...item } = translated(
             parsed.data,
             inFrench,
-            lang,
+            language,
             `${kind}/${parsed.data.slug}`,
           );
           return [item as Item<K>];
@@ -90,12 +92,18 @@ export function readPayload(payload: Payload, lang: Language = 'en'): SiteConten
     ? settings.data
     : SiteSettingsSchema.parse(savedContent.siteSettings);
   const { fr: _, ...shown } = translated(english, settingsInFrench, lang, 'the settings');
+  const services = items('services');
+  const englishNames = new Map(items('services', 'en').map(({ slug, data }) => [slug, data.name]));
   return {
     settings: shown,
-    quoteServices: choices(english.quoteServices, shown.quoteServices),
+    quoteServices: services.map(({ slug, data }) => ({
+      slug,
+      value: englishNames.get(slug)!,
+      label: data.name,
+    })),
     lawnSizes: choices(english.lawnSizes, shown.lawnSizes),
     navItems: items('nav-items'),
-    services: items('services'),
+    services,
     addOns: items('add-ons'),
     processSteps: items('process-steps'),
     benefits: items('benefits'),

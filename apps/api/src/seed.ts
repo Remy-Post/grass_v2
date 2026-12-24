@@ -14,6 +14,7 @@ import {
   addMissingFrench,
   addMissingFrenchSettings,
   upsertContentItem,
+  dropOldFormServices,
   upsertSiteSettings,
 } from './services/contentRepo.js';
 import { logger } from './config/logger.js';
@@ -71,6 +72,7 @@ async function main(): Promise<void> {
   settingsInFrench(settings);
   if (settingsEdited) {
     if (settings.fr) await addMissingFrenchSettings(settings.fr);
+    await dropOldFormServices();
     logger.info('seed: siteSettings kept (edited in admin)');
   } else {
     await upsertSiteSettings(settings);

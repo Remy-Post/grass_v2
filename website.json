@@ -169,14 +169,6 @@
         "label": "Missed a spot? Fixed within 48 hours"
       }
     ],
-    "quoteServices": [
-      "Lawn mowing",
-      "Trimming and edging",
-      "Leaf cleanup",
-      "Seasonal cleanup",
-      "Seeding and fertilizing",
-      "Garden maintenance"
-    ],
     "lawnSizes": ["Small", "Medium", "Large", "Not sure"],
     "processSeamlessScroll": true,
     "footerDotAnimation": true,
@@ -209,14 +201,6 @@
           "icon": "ThumbsUp",
           "label": "Un oubli? Corrigé dans les 48 heures"
         }
-      ],
-      "quoteServices": [
-        "Tonte de pelouse",
-        "Taille et bordures",
-        "Ramassage des feuilles",
-        "Nettoyage saisonnier",
-        "Ensemencement et engrais",
-        "Entretien des plates-bandes"
       ],
       "lawnSizes": ["Petite", "Moyenne", "Grande", "Pas certain"]
     }
