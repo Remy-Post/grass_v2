@@ -1,8 +1,7 @@
 'use client';
 
 import { useEffect, useRef, type ReactNode } from 'react';
-import { TourMap, STOP_LABELS, toMap } from './TourMap';
-import { pickTourMode } from './mode';
+import { TourMap, toMap, type TourText } from './TourMap';
 import { STOPS, TALL_BELOW, clamp01, heading, type Shape } from './path';
 import type { Scene } from './scene';
 
@@ -13,7 +12,8 @@ export function timelineAt(y: number, spans: Pick<Span, 'start' | 'end'>[]): num
   let k = spans.length - 1;
   while (k > 0 && y < spans[k]!.start) k--;
   const { start, end } = spans[k]!;
-  if (y <= end || k === spans.length - 1) return 2 * k + clamp01((y - start) / Math.max(1, end - start));
+  if (y <= end || k === spans.length - 1)
+    return 2 * k + clamp01((y - start) / Math.max(1, end - start));
   return 2 * k + 1 + clamp01((y - end) / Math.max(1, spans[k + 1]!.start - end));
 }
 
@@ -26,6 +26,12 @@ function shownAt(timeline: number, k: number): number {
 
 /** Resolves once the page has loaded and the browser has a quiet moment, so the tour never slows the first screen. */
 async function pageSettled() {
+  // Chrome may get this page ready before anybody opens it.
+  if ((document as Document & { prerendering?: boolean }).prerendering) {
+    await new Promise((resolve) =>
+      document.addEventListener('prerenderingchange', resolve, { once: true }),
+    );
+  }
   if (document.readyState !== 'complete') {
     await new Promise((resolve) => window.addEventListener('load', resolve, { once: true }));
   }
@@ -35,18 +41,17 @@ async function pageSettled() {
   });
 }
 
-export function TourStage({ children }: { children: ReactNode }) {
+export function TourStage({ text, children }: { text: TourText; children: ReactNode }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pinRef = useRef<SVGGElement>(null);
   const labelRef = useRef<HTMLParagraphElement>(null);
+  const { stops } = text;
 
   useEffect(() => {
     const stage = stageRef.current!;
     const root = document.documentElement;
     const tour = stage.closest<HTMLElement>('.tour')!;
-    // The inline script does not run when the visitor arrives from another page of the site.
-    pickTourMode();
     if (root.dataset.tour !== 'live') return;
 
     let canvas = canvasRef.current!;
@@ -72,8 +77,10 @@ export function TourStage({ children }: { children: ReactNode }) {
     const onScroll = () => {
       if (!spans.length) return;
       const timeline = timelineAt(window.scrollY, spans);
-      spans.forEach(({ copy }, k) => copy?.style.setProperty('--shown', shownAt(timeline, k).toFixed(3)));
-      const next = STOP_LABELS[STOPS[Math.min(STOPS.length - 1, Math.round((timeline - 0.5) / 2))]!];
+      spans.forEach(({ copy }, k) =>
+        copy?.style.setProperty('--shown', shownAt(timeline, k).toFixed(3)),
+      );
+      const next = stops[STOPS[Math.min(STOPS.length - 1, Math.round((timeline - 0.5) / 2))]!];
       if (labelRef.current && next !== label) labelRef.current.textContent = label = next;
       scene?.seek(timeline);
     };
@@ -158,14 +165,14 @@ export function TourStage({ children }: { children: ReactNode }) {
       tour.removeEventListener('pointerleave', onLeave);
       scene?.destroy();
     };
-  }, []);
+  }, [stops]);
 
   return (
-    <div ref={stageRef} className="tour-stage">
+    <div ref={stageRef} className="tour-stage" data-move="photo">
       {children}
       <canvas ref={canvasRef} className="tour-canvas" aria-hidden />
       <div className="tour-shade" />
-      <TourMap pinRef={pinRef} labelRef={labelRef} />
+      <TourMap text={text} pinRef={pinRef} labelRef={labelRef} />
     </div>
   );
 }

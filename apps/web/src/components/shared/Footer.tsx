@@ -1,11 +1,11 @@
-import Link from 'next/link';
-import type { Route } from 'next';
 import Image from 'next/image';
-import type { FooterGroup, SiteSettings } from '@lawnguy/brand';
+import type { FooterGroup, Language, SiteSettings } from '@lawnguy/brand';
 import { hasPublicPhoneNumber } from '@/lib/contact-href';
+import { fill, localHref } from '@/lib/i18n';
+import type { Messages } from '@/messages';
 import { Container } from './Container';
 
-/** Footer links are edited by label in the admin panel. This says where each label goes. */
+/** Footer links are edited by label in the admin panel, in both languages. This says where each label goes. */
 const LINK_HREF: Record<string, string> = {
   'Lawn mowing': '/services#mowing',
   'Trimming and edging': '/services#trimming-edging',
@@ -22,9 +22,26 @@ const LINK_HREF: Record<string, string> = {
   'Before a visit': '/contact#faq-before-visit',
   'Who made this website': '/partner',
   Privacy: '/privacy',
+
+  'Tonte de pelouse': '/services#mowing',
+  'Taille et bordures': '/services#trimming-edging',
+  'Ramassage des feuilles': '/services#leaf-cleanup',
+  'Nettoyage saisonnier': '/services#seasonal-cleanup',
+  'Ensemencement et engrais': '/services#seeding-fertilizing',
+  'Entretien des plates-bandes': '/services#garden-maintenance',
+  'À propos': '/about',
+  'La visite': '/quote-visit',
+  'Secteur desservi': '/about#service-area',
+  'Questions fréquentes': '/contact#faq',
+  'S’il pleut': '/contact#faq-rain',
+  'Avant une visite': '/contact#faq-before-visit',
+  'Qui a fait ce site': '/partner',
+  Confidentialité: '/privacy',
 };
 
-export function Footer({ settings, groups }: { settings: SiteSettings; groups: FooterGroup[] }) {
+type Props = { settings: SiteSettings; groups: FooterGroup[]; lang: Language; t: Messages };
+
+export function Footer({ settings, groups, lang, t }: Props) {
   const link = 'inline-block py-1 text-ink-soft transition-colors hover:text-brand';
   return (
     <footer className="border-t border-line bg-surface">
@@ -49,7 +66,7 @@ export function Footer({ settings, groups }: { settings: SiteSettings; groups: F
               {settings.emailDisplay}
             </a>
           </address>
-          <p className="text-ink-soft">Serving {settings.serviceArea}, Ontario.</p>
+          <p className="text-ink-soft">{fill(t.footer.serving, { area: settings.serviceArea })}</p>
         </div>
         {groups.map(({ slug, data }) => (
           <nav key={slug} aria-label={data.title}>
@@ -59,9 +76,9 @@ export function Footer({ settings, groups }: { settings: SiteSettings; groups: F
                 const href = LINK_HREF[label];
                 return href ? (
                   <li key={label}>
-                    <Link href={href as Route} className={link}>
+                    <a href={localHref(lang, href)} className={link}>
                       {label}
-                    </Link>
+                    </a>
                   </li>
                 ) : null;
               })}

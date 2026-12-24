@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { Language } from './language.js';
 
 export const ChatMessageRole = z.enum(['user', 'assistant', 'system']);
 
@@ -28,6 +29,7 @@ export const ChatFlowState = z.object({
 export const ChatRequest = z.object({
   messages: z.array(ChatMessage).max(20),
   flowState: ChatFlowState.optional(),
+  language: Language.default('en'),
 });
 
 export const ChatResponse = z.object({

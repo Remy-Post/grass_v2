@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { normalizeLeadAddress } from '../helpers.js';
+import { Language } from './language.js';
 
 export const LeadInput = z.object({
   name: z.string().min(1, 'Please add your name').max(120),
@@ -9,6 +10,8 @@ export const LeadInput = z.object({
   cadence: z.string().max(40).optional(),
   yardState: z.string().max(40).optional(),
   notes: z.string().max(2000).optional(),
+  /** The version of the site the visitor used */
+  language: Language.default('en'),
   // Honeypot — must be empty. Bots tend to fill every field.
   website: z.string().max(0).optional().or(z.literal('')),
 });

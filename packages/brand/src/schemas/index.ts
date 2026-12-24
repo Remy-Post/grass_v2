@@ -1,4 +1,5 @@
 export * from './base.js';
+export * from './language.js';
 export * from './nav-item.js';
 export * from './service.js';
 export * from './add-on.js';

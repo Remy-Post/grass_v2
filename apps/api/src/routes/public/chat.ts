@@ -20,9 +20,11 @@ chatRouter.post(
         return;
       }
 
-      const { messages, flowState = INITIAL_FLOW_STATE } = parsed.data;
+      const { messages, flowState = INITIAL_FLOW_STATE, language } = parsed.data;
       const userMessage = lastUserMessage(messages);
-      const { lead, ...answer } = userMessage.trim() ? advance(flowState, userMessage) : openingReply();
+      const { lead, ...answer } = userMessage.trim()
+        ? advance(flowState, userMessage, language)
+        : openingReply(language);
 
       if (lead) {
         const { website: _honeypot, ...details } = LeadInput.parse(lead);

@@ -9,6 +9,7 @@ const LeadSchemaDef = new Schema(
     cadence: { type: String, trim: true },
     yardState: { type: String, trim: true },
     notes: { type: String, trim: true },
+    language: { type: String, enum: ['en', 'fr'], default: 'en' },
     source: { type: String, default: 'contact-form' },
     ip: String,
     userAgent: String,

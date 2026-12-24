@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './tour.css';
+@import './motion.css';
 
 /*
  * Colours come from the job: overcast sky and concrete for the page, turf greens, asphalt for text, and
@@ -26,7 +27,8 @@
   --color-paper: #ffffff;
   --color-asphalt: #1d2422;
 
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans:
+    var(--font-archivo), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --radius-sm: 0.25rem;
   --radius-md: 0.375rem;
@@ -35,7 +37,12 @@
 }
 
 :root {
-  --header: 4rem;
+  --nav-top: max(0.625rem, env(safe-area-inset-top));
+  --nav-height: 3.5rem;
+  /** From the top of the screen to just under the pill */
+  --nav-space: calc(var(--nav-top) + var(--nav-height) + 0.625rem);
+  --ease: cubic-bezier(0.3, 0.7, 0.2, 1);
+  interpolate-size: allow-keywords;
 }
 
 html[data-lawnguy-theme='night'] {
@@ -53,13 +60,31 @@ html[data-lawnguy-theme='night'] {
   --color-danger: #ff9d8f;
 }
 
+/* The nav pill is light by day and by night. At night it is a little dimmer. */
+.daylight {
+  color-scheme: light;
+  --color-brand: #1f5a3a;
+  --color-surface: #ffffff;
+  --color-surface-alt: #e3e9e7;
+  --color-ink: #1d2422;
+  --color-ink-soft: #434d49;
+  --color-ink-muted: #5d6863;
+  --color-line: #c9d1cf;
+  color: var(--color-ink);
+}
+
+html[data-lawnguy-theme='night'] .daylight {
+  --color-surface: #e9efec;
+  --color-surface-alt: #d3dcd8;
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);
     color: var(--color-ink);
     background-color: var(--color-bg);
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: calc(var(--header) + 1rem);
+    scroll-padding-top: calc(var(--nav-space) + 0.5rem);
   }
 
   body {
@@ -123,36 +148,142 @@ html[data-lawnguy-theme='night'] {
   }
 }
 
-/* ── Footer dot grid ───────────────────────────────────────────────────── */
-.footer-dot-grid {
-  display: grid;
-  --dot-size: clamp(0.28rem, 0.55vw, 0.5rem);
-  --dot-gap: clamp(0.28rem, 0.6vw, 0.5rem);
-  grid-template-columns: repeat(var(--cols), var(--dot-size));
-  grid-auto-rows: var(--dot-size);
-  gap: var(--dot-gap);
-  justify-content: center;
+/* ── Nav pill ──────────────────────────────────────────────────────────── */
+.pill,
+.pill-row {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: var(--nav-height);
+  padding-inline: 0.5rem 0.375rem;
+}
+
+.pill {
+  position: fixed;
+  z-index: 40;
+  top: var(--nav-top);
+  inset-inline: 0;
   margin-inline: auto;
-  width: max-content;
-  max-width: calc(100vw - 2rem);
-  pointer-events: none;
+  width: min(100% - 1rem, 66rem);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-surface) 93%, transparent);
+  backdrop-filter: blur(16px) saturate(1.5);
+  box-shadow:
+    0 0 0 1px rgb(14 36 22 / 0.07),
+    0 10px 30px -10px rgb(14 36 22 / 0.4);
 }
 
-.footer-dot {
-  width: var(--dot-size);
-  height: var(--dot-size);
-  border-radius: 50%;
-  background: color-mix(in oklab, var(--color-ink-muted) 84%, var(--color-brand));
-  opacity: var(--dot-opacity, 0.15);
-  transform: scale(var(--mouse-scale, 1));
-  transition:
-    opacity 1000ms steps(2, end) var(--delay, 0ms),
-    background-color 1000ms steps(2, end) var(--delay, 0ms),
-    transform 200ms ease;
-}
-
-.footer-dot[data-active='1'] {
+.nav-here {
+  position: absolute;
+  inset-inline: 1rem;
+  bottom: 0.45rem;
+  height: 3px;
+  border-radius: 3px;
   background: var(--color-brand);
+}
+
+.language-thumb {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--color-surface);
+  box-shadow: 0 1px 3px rgb(14 36 22 / 0.25);
+}
+
+.language-code {
+  position: relative;
+}
+
+/* Easier to hit with a thumb than it looks. */
+.language-choice::before {
+  content: '';
+  position: absolute;
+  inset: -0.375rem 0;
+}
+
+@media (min-width: 40rem) {
+  .pill,
+  .pill-row {
+    gap: 0.5rem;
+    padding-inline: 0.75rem 0.5rem;
+  }
+}
+
+/* Pages without a photo at the top start below the pill. */
+.under-pill {
+  padding-top: calc(var(--nav-space) + 3.5rem);
+}
+
+.site-menu {
+  width: min(100% - 1rem, 66rem);
+  max-width: none;
+  max-height: calc(100dvh - var(--nav-top) - 0.625rem);
+  margin: var(--nav-top) auto auto;
+  border-radius: calc(var(--nav-height) / 2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-surface);
+}
+
+/* ── Chat ──────────────────────────────────────────────────────────────── */
+.chat-button {
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.chat-panel {
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 4rem);
+  width: min(23rem, 100vw - 2rem);
+  height: min(30rem, 100dvh - var(--nav-space) - 6rem);
+}
+
+/* ── Mown sign-off ─────────────────────────────────────────────────────── */
+.sign-off {
+  --blades: #1c4d31 #235c3a #2b6a44 #2a6d47 #34794f #438a53 #3f8550 #56974f #6fa952;
+  /** Extra lawn in front of the words on small screens, where the chat button would cover them */
+  --lawn: calc(3.5rem + env(safe-area-inset-bottom));
+  --roots: #12331f;
+  --ground: #2a6d47;
+  --mower-deck: #14321f;
+  --mower-dark: #1d2422;
+  --mower-light: #dfe5e4;
+  position: relative;
+  overflow: hidden;
+  font-size: min(15.5vw, 150vw / var(--letters), 13.5rem);
+  height: calc(1.5em + var(--lawn));
+  background: var(--color-surface);
+  color: var(--color-brand);
+}
+
+@media (min-width: 64rem) {
+  .sign-off {
+    --lawn: 0px;
+  }
+}
+
+html[data-lawnguy-theme='night'] .sign-off {
+  --blades: #0f2a1b #143422 #193d28 #1a4029 #204b30 #275637 #265637 #30673f #3b7847;
+  --roots: #081a10;
+  --ground: #1a4029;
+  --mower-deck: #dfe5e4;
+  --mower-dark: #9aa8a1;
+  --mower-light: #22392b;
+}
+
+.sign-off p {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(0.07em + var(--lawn));
+  text-align: center;
+  white-space: nowrap;
+}
+
+.sign-off canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -163,11 +294,6 @@ html[data-lawnguy-theme='night'] {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
-  }
-
-  .footer-dot {
-    transition: none !important;
-    transform: none !important;
   }
 }
 

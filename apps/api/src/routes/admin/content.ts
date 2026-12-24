@@ -1,5 +1,5 @@
 import { Router, type Request, type Response, type NextFunction } from 'express';
-import { ContentItem, isContentKind } from '@lawnguy/brand';
+import { ContentItem, inFrench, isContentKind } from '@lawnguy/brand';
 import { ContentItemModel } from '../../models/ContentItem.js';
 
 export const contentAdminRouter = Router();
@@ -61,6 +61,12 @@ contentAdminRouter.put(
         return;
       }
       const v = parsed.data;
+      try {
+        inFrench(v);
+      } catch (err) {
+        res.status(400).json({ error: 'FrenchError', message: (err as Error).message });
+        return;
+      }
       const updated = await ContentItemModel.findOneAndUpdate(
         { kind, slug },
         {
@@ -69,6 +75,7 @@ contentAdminRouter.put(
           enabled: v.enabled,
           order: v.order,
           data: v.data,
+          fr: v.fr ?? {},
           adminEditedAt: new Date(),
         },
         { new: true, upsert: true, setDefaultsOnInsert: true },

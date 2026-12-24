@@ -15,6 +15,8 @@ type Props = {
   value: string;
   onChange: (value: string) => void;
   className: string;
+  /** Shown when suggestions cannot load */
+  help: string;
   required?: boolean;
   maxLength?: number;
 };
@@ -30,6 +32,7 @@ export function AddressAutocompleteInput({
   value,
   onChange,
   className,
+  help,
   required,
   maxLength,
 }: Props) {
@@ -170,11 +173,18 @@ export function AddressAutocompleteInput({
           }}
         >
           {suggestions.map((suggestion, index) => (
-            <li key={suggestion.id} id={`${listboxId}-${index}`} role="option" aria-selected={index === activeIndex}>
+            <li
+              key={suggestion.id}
+              id={`${listboxId}-${index}`}
+              role="option"
+              aria-selected={index === activeIndex}
+            >
               <button
                 type="button"
                 className={`flex w-full items-start gap-2 px-3 py-2 text-left transition-colors ${
-                  index === activeIndex ? 'bg-surface-alt text-ink' : 'text-ink hover:bg-surface-alt'
+                  index === activeIndex
+                    ? 'bg-surface-alt text-ink'
+                    : 'text-ink hover:bg-surface-alt'
                 }`}
                 onMouseEnter={() => setActiveIndex(index)}
                 onClick={() => selectSuggestion(suggestion)}
@@ -183,7 +193,9 @@ export function AddressAutocompleteInput({
                 <span className="min-w-0">
                   <span className="block truncate font-medium">{suggestion.primary}</span>
                   {suggestion.secondary ? (
-                    <span className="block truncate text-xs text-ink-muted">{suggestion.secondary}</span>
+                    <span className="block truncate text-xs text-ink-muted">
+                      {suggestion.secondary}
+                    </span>
                   ) : null}
                 </span>
               </button>
@@ -193,7 +205,7 @@ export function AddressAutocompleteInput({
       ) : null}
 
       {status === 'error' ? (
-        <span className="mt-1 block text-xs text-ink-muted">Keep typing the address manually.</span>
+        <span className="mt-1 block text-xs text-ink-muted">{help}</span>
       ) : null}
     </div>
   );

@@ -1,5 +1,3 @@
-import Link from 'next/link';
-import type { Route } from 'next';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
@@ -13,12 +11,12 @@ type StyleProps = {
 };
 
 const BASE =
-  'inline-flex items-center justify-center gap-[0.3em] rounded-md text-center font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60';
+  'inline-flex items-center justify-center gap-[0.3em] rounded-full text-center font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60';
 
 const SIZES: Record<Size, string> = {
-  sm: 'min-h-10 whitespace-nowrap px-3 text-sm sm:px-4',
+  sm: 'min-h-10 whitespace-nowrap px-3.5 text-sm sm:px-4.5',
   md: 'min-h-11 px-5 text-base',
-  lg: 'min-h-13 px-6 text-lg',
+  lg: 'min-h-13 px-7 text-lg',
 };
 
 /** Yellow means "ask for a quote" and nothing else. */
@@ -37,29 +35,26 @@ function buttonClasses({ variant = 'primary', size = 'md', className }: StylePro
 type LinkButtonProps = StyleProps & {
   href: string;
   children: ReactNode;
-  prefetch?: boolean;
-  ariaLabel?: string;
 };
 
-export function LinkButton({ href, children, prefetch, ariaLabel, ...style }: LinkButtonProps) {
-  const className = buttonClasses(style);
-  if (/^(https?:|sms:|tel:|mailto:|#)/.test(href)) {
-    return (
-      <a href={href} className={className} aria-label={ariaLabel}>
-        {children}
-      </a>
-    );
-  }
+export function LinkButton({ href, children, ...style }: LinkButtonProps) {
   return (
-    <Link href={href as Route} className={className} prefetch={prefetch} aria-label={ariaLabel}>
+    <a href={href} className={buttonClasses(style)}>
       {children}
-    </Link>
+    </a>
   );
 }
 
 type ButtonProps = StyleProps & ButtonHTMLAttributes<HTMLButtonElement> & { children: ReactNode };
 
-export function Button({ children, variant, size, className, type = 'button', ...rest }: ButtonProps) {
+export function Button({
+  children,
+  variant,
+  size,
+  className,
+  type = 'button',
+  ...rest
+}: ButtonProps) {
   return (
     <button {...rest} type={type} className={buttonClasses({ variant, size, className })}>
       {children}

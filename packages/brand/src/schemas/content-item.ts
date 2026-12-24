@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { withFrench } from './base.js';
 import { NavItem } from './nav-item.js';
 import { Service } from './service.js';
 import { AddOn } from './add-on.js';
@@ -24,6 +25,11 @@ export const ContentItem = z.discriminatedUnion('kind', [
 ]);
 
 export type ContentItem = z.infer<typeof ContentItem>;
+
+/** The item as a French visitor sees it. Throws when the French words do not fit the kind. */
+export function inFrench(item: ContentItem): ContentItem {
+  return ContentItem.parse({ ...item, data: withFrench<object>(item.data, item.fr) });
+}
 
 export const CONTENT_KINDS = [
   'nav-items',

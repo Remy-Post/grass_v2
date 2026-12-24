@@ -11,6 +11,7 @@ type Props = {
     enabled: boolean;
     order: number;
     data: unknown;
+    fr?: Record<string, unknown>;
   };
   isNew: boolean;
 };
@@ -21,6 +22,7 @@ export function ContentEditClient({ kind, slug, initial, isNew }: Props) {
   const [enabled, setEnabled] = useState(initial.enabled);
   const [order, setOrder] = useState(initial.order);
   const [dataJson, setDataJson] = useState(JSON.stringify(initial.data, null, 2));
+  const [frenchJson, setFrenchJson] = useState(JSON.stringify(initial.fr ?? {}, null, 2));
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const [pending, startTransition] = useTransition();
@@ -31,10 +33,17 @@ export function ContentEditClient({ kind, slug, initial, isNew }: Props) {
     setSuccess(false);
 
     let parsedData: unknown;
+    let parsedFrench: unknown;
     try {
       parsedData = JSON.parse(dataJson);
     } catch (err) {
       setError(`Invalid JSON in data field: ${(err as Error).message}`);
+      return;
+    }
+    try {
+      parsedFrench = JSON.parse(frenchJson);
+    } catch (err) {
+      setError(`Invalid JSON in French field: ${(err as Error).message}`);
       return;
     }
 
@@ -49,6 +58,7 @@ export function ContentEditClient({ kind, slug, initial, isNew }: Props) {
           enabled,
           order,
           data: parsedData,
+          fr: parsedFrench,
         }),
       });
       if (!res.ok) {
@@ -119,6 +129,20 @@ export function ContentEditClient({ kind, slug, initial, isNew }: Props) {
         </p>
       </Field>
 
+      <Field label="French (JSON)">
+        <textarea
+          value={frenchJson}
+          onChange={(e) => setFrenchJson(e.target.value)}
+          rows={12}
+          className={`${inputClass} font-mono text-xs`}
+          spellCheck={false}
+        />
+        <p className="mt-1 text-xs text-ink-muted">
+          The same field names as above, with French words. Anything left out shows in English on
+          the French site. When you change the English, change this too.
+        </p>
+      </Field>
+
       {error ? (
         <p
           role="alert"
@@ -161,9 +185,7 @@ const inputClass =
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block space-y-1.5">
-      <span className="text-xs font-medium uppercase tracking-wider text-ink-muted">
-        {label}
-      </span>
+      <span className="text-xs font-medium uppercase tracking-wider text-ink-muted">{label}</span>
       {children}
     </label>
   );
