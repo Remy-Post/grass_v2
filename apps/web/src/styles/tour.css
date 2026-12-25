@@ -117,17 +117,6 @@
 }
 
 @media (min-width: 48rem) {
-  .tour-shade {
-    background:
-      linear-gradient(to top, rgb(14 36 22 / 0.5) 0%, rgb(14 36 22 / 0) 34%),
-      radial-gradient(
-        95% 105% at 0% 100%,
-        rgb(14 36 22 / 0.82) 0%,
-        rgb(14 36 22 / 0.58) 36%,
-        rgb(14 36 22 / 0) 68%
-      );
-  }
-
   .tour-frame {
     padding-inline: clamp(2rem, 5vw, 5rem);
     padding-bottom: clamp(2.5rem, 7vh, 5rem);
@@ -139,6 +128,50 @@
 
   .tour-still:has(> :only-child) {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Screens that get the wide pictures. TALL_BELOW in path.ts is the same ratio. */
+@media (min-width: 48rem) and (min-aspect-ratio: 85/100) {
+  .tour-shade {
+    background:
+      linear-gradient(to top, rgb(14 36 22 / 0.5) 0%, rgb(14 36 22 / 0) 34%),
+      radial-gradient(
+        95% 105% at 0% 100%,
+        rgb(14 36 22 / 0.82) 0%,
+        rgb(14 36 22 / 0.58) 36%,
+        rgb(14 36 22 / 0) 68%
+      );
+  }
+
+  /* The white garage door starts at 57% of the screen. The headline ends before it. */
+  .tour-stop[data-stop='arrive'] .tour-heading {
+    max-width: 50vw;
+  }
+
+  /* "pelouse" sits right above "bien", and their letters would touch. */
+  @media (min-height: 40.01rem) {
+    .tour-stop[data-stop='arrive'] .tour-heading:lang(fr) {
+      line-height: 1.02;
+    }
+  }
+
+  /* More shade, always as big as the words in front of it. */
+  .tour-stop[data-stop='arrive'] .tour-copy {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .tour-stop[data-stop='arrive'] .tour-copy::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -7rem -8rem -2.5rem -5rem;
+    background: rgb(14 36 22 / 0.56);
+    mask-image:
+      linear-gradient(to right, #000 50%, transparent),
+      linear-gradient(to bottom, transparent, #000 9rem);
+    mask-composite: intersect;
   }
 }
 
@@ -258,7 +291,7 @@ html[data-tour='live'] .tour-stop[data-stop='home'] {
   }
 
   .tour-stop[data-stop='arrive'] .tour-heading {
-    font-size: clamp(2.2rem, 1.2rem + 4vw, 3.5rem);
+    font-size: clamp(2.2rem, min(1.2rem + 4vw, 12vh), 3.5rem);
   }
 
   .tour-copy > p:not(.text-sm) {
@@ -276,12 +309,20 @@ html[data-tour='live'] .tour-stop[data-stop='home'] {
     background: linear-gradient(
       to right,
       rgb(14 36 22 / 0.92) 0%,
-      rgb(14 36 22 / 0.8) 42%,
-      rgb(14 36 22 / 0.1) 85%
+      rgb(14 36 22 / 0.8) max(42%, 24rem),
+      rgb(14 36 22 / 0.1) max(85%, 44rem)
     );
   }
 
   .tour-stop[data-stop='arrive'] .tour-copy {
     max-width: 29rem;
+  }
+
+  .tour-stop[data-stop='arrive'] .tour-heading {
+    max-width: none;
+  }
+
+  html[data-tour='live'] .tour-frame {
+    padding-bottom: 1.5rem;
   }
 }
