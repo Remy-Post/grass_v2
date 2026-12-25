@@ -37,6 +37,7 @@ jobs:
           mkdir -p upload/site upload/stack/app
           printf '%s\n' "$GITHUB_SHA" > upload/site/version.txt
           printf '<!doctype html><title>The Lawn Guy Bradford</title>\n' > upload/site/index.html
+          cp infra/updating.html upload/site/
           cp infra/stack/compose.yml upload/stack/
           git archive HEAD | tar -x -C upload/stack/app
 

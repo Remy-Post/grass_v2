@@ -11,16 +11,12 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           href="/admin/dashboard"
           className="mb-6 flex items-center gap-2 font-display text-lg font-semibold text-ink"
         >
-          <span
-            aria-hidden
-            className="grid h-7 w-16 place-items-center overflow-hidden rounded-md"
-          >
+          <span aria-hidden className="grid h-7 w-16 place-items-center overflow-hidden rounded-md">
             <Image
-              src="/images/lawnguy-logo-text-transparent.webp"
+              src="/images/lawnguy-logo-full-transparent-624.webp"
               alt=""
-              width={1128}
-              height={635}
-              sizes="64px"
+              width={624}
+              height={351}
               className="h-full w-full object-contain"
             />
           </span>
@@ -40,10 +36,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           ))}
         </nav>
         <form action="/admin/logout" method="POST" className="mt-6 px-3">
-          <button
-            type="submit"
-            className="text-xs font-medium text-ink-muted hover:text-brand"
-          >
+          <button type="submit" className="text-xs font-medium text-ink-muted hover:text-brand">
             Sign out
           </button>
         </form>

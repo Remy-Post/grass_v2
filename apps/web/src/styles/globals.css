@@ -2,6 +2,9 @@
 @import './tour.css';
 @import './motion.css';
 
+/* A wide screen with a mouse. Only there can the nav pill be small and open under the pointer. */
+@custom-variant roomy (@media (min-width: 64rem) and (hover: hover) and (pointer: fine));
+
 /*
  * Colours come from the job: overcast sky and concrete for the page, turf greens, asphalt for text, and
  * the logo's yellow for the one thing to press.
@@ -173,9 +176,72 @@ html[data-lawnguy-theme='night'] .daylight {
     0 10px 30px -10px rgb(14 36 22 / 0.4);
 }
 
+/*
+ * Small by default, open under the pointer. The parts that come and go sit in a grid with one column that
+ * grows from nothing to the width of what is in it. nav-motion.ts sets data-nav. The links stay reachable
+ * with the Tab key all the time, and reaching one opens the pill as well.
+ */
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  .site-nav {
+    width: max-content;
+    max-width: calc(100% - 1rem);
+    gap: 0.25rem;
+  }
+
+  /* A little room around the pill, so it does not take aim to stay on it. */
+  .site-nav::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -0.625rem -0.75rem;
+  }
+
+  .nav-fold {
+    grid-template-columns: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-columns 0.46s var(--ease),
+      opacity 0.2s ease;
+  }
+
+  .nav-fold-inner {
+    min-width: 0;
+    overflow-x: clip;
+  }
+
+  .nav-fold-away,
+  html[data-nav='open'] .nav-fold:not(.nav-fold-away),
+  .site-nav:has(:focus-visible) .nav-fold:not(.nav-fold-away) {
+    grid-template-columns: 1fr;
+    opacity: 1;
+  }
+
+  html[data-nav='open'] .nav-fold-away,
+  .site-nav:has(:focus-visible) .nav-fold-away {
+    grid-template-columns: 0fr;
+    opacity: 0;
+  }
+
+  /* Without scripts nothing can open the pill under a pointer, so it is always open. */
+  @media (scripting: none) {
+    .nav-fold:not(.nav-fold-away) {
+      grid-template-columns: 1fr;
+      opacity: 1;
+    }
+
+    .nav-fold-away {
+      display: none;
+    }
+  }
+}
+
+.nav-chip {
+  cursor: default;
+}
+
 .nav-here {
   position: absolute;
-  inset-inline: 1rem;
+  inset-inline: 0.875rem;
   bottom: 0.45rem;
   height: 3px;
   border-radius: 3px;
@@ -262,6 +328,33 @@ html[data-lawnguy-theme='night'] .daylight {
   }
 }
 
+/* Pages that are nothing but a message: words at the top, and the lawn fills what is left of the screen. */
+.scene {
+  display: flex;
+  flex-direction: column;
+  /* The large height: on phones the lawn runs on under the browser's bar. */
+  min-height: 100lvh;
+  background: linear-gradient(var(--color-bg), var(--color-surface) 70%);
+}
+
+/* An iPhone has 58px of screen left below that height, behind its home bar. The lawn runs on there. */
+@supports (-webkit-touch-callout: none) {
+  .scene {
+    min-height: calc(100lvh + 4rem);
+  }
+}
+
+.scene-words {
+  padding-top: calc(var(--nav-space) + clamp(1rem, 5dvh, 5rem));
+  padding-bottom: 1.5rem;
+}
+
+.sign-off.is-scene {
+  margin-top: auto;
+  background: none;
+  font-size: min(118vw / var(--letters), 31dvh, 24rem);
+}
+
 html[data-lawnguy-theme='night'] .sign-off {
   --blades: #0f2a1b #143422 #193d28 #1a4029 #204b30 #275637 #265637 #30673f #3b7847;
   --roots: #081a10;
@@ -294,6 +387,33 @@ html[data-lawnguy-theme='night'] .sign-off {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ── Job photos ────────────────────────────────────────────────────────── */
+.job-photo-before {
+  clip-path: inset(0 58% 0 0);
+  transition: clip-path 900ms var(--ease);
+}
+
+/* The line between the two halves. It leaves with the last of the long grass. */
+.job-photo::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 42%;
+  width: 2px;
+  background: var(--color-paper);
+  transition: left 900ms var(--ease);
+}
+
+@media (hover: hover) {
+  .group:hover .job-photo-before {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .group:hover .job-photo::after {
+    left: -2px;
   }
 }
 
@@ -333,10 +453,6 @@ html[data-lawnguy-theme='night'] .sign-off {
 
 .lane[open] > .lane-name {
   height: 15rem;
-}
-
-.lane-photo {
-  object-fit: cover;
 }
 
 .lane-name::after {

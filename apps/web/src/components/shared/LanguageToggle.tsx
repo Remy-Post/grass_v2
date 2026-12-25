@@ -21,6 +21,7 @@ export function LanguageToggle({ lang, path, label, className, moves = false }: 
       aria-label={label}
       className={cn('language flex shrink-0 rounded-full bg-surface-alt p-1', className)}
       data-moves={moves || undefined}
+      data-anchor="button"
     >
       {LANGUAGES.map((code) => (
         <a

@@ -18,6 +18,16 @@ import ContactPage from '../app/[lang]/contact/page.js';
 import QuoteVisitPage from '../app/[lang]/quote-visit/page.js';
 import PrivacyPage from '../app/[lang]/privacy/page.js';
 import PartnerPage from '../app/[lang]/partner/page.js';
+import TermsPage from '../app/[lang]/terms/page.js';
+import FaqPage from '../app/[lang]/faq/page.js';
+import ServiceAreaPage from '../app/[lang]/service-area/page.js';
+import BeforeAndAfterPage from '../app/[lang]/before-and-after/page.js';
+import ThankYouPage from '../app/[lang]/thank-you/page.js';
+import OfflinePage from '../app/[lang]/offline/page.js';
+import ServicePage, { generateStaticParams } from '../app/[lang]/services/[slug]/page.js';
+import MissingPage from '../app/[lang]/404/page.js';
+import sitemap from '../app/sitemap.js';
+import { config } from '../middleware.js';
 
 const PAGES: Record<string, (props: LangProps) => ReactNode | Promise<ReactNode>> = {
   '/': HomePage,
@@ -27,7 +37,27 @@ const PAGES: Record<string, (props: LangProps) => ReactNode | Promise<ReactNode>
   '/quote-visit': QuoteVisitPage,
   '/privacy': PrivacyPage,
   '/partner': PartnerPage,
+  '/terms': TermsPage,
+  '/faq': FaqPage,
+  '/service-area': ServiceAreaPage,
+  '/before-and-after': BeforeAndAfterPage,
+  '/thank-you': ThankYouPage,
+  '/offline': OfflinePage,
+  '/404': MissingPage,
 };
+for (const slug of [
+  'mowing',
+  'trimming-edging',
+  'leaf-cleanup',
+  'seasonal-cleanup',
+  'seeding-fertilizing',
+  'garden-maintenance',
+]) {
+  PAGES[`/services/${slug}`] = async ({ params }) =>
+    ServicePage({ params: Promise.resolve({ ...(await params), slug }) });
+}
+/** Pages without an address of their own. Their language switch goes to the home pages. */
+const NOWHERE = new Set(['/offline', '/404']);
 const PUBLIC_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../public');
 const html: Record<string, string> = {};
 
@@ -94,7 +124,7 @@ describe.each(['2027-01-15', '2027-07-15'])('every public page on %s', (day) => 
   test.each(routes)('%s links only to places that exist', (route) => {
     for (const [, href] of html[route]!.matchAll(/<a [^>]*href="([^"]*)"/g)) {
       if (/^(https:|sms:|tel:|mailto:)/.test(href!)) continue;
-      const [target, id] = href!.split('#');
+      const [target, id] = href!.replace(/\?service=[\w-]+/, '').split('#');
       const page = html[target || route];
       expect(page, href).toBeDefined();
       if (id) expect(page, href).toContain(`id="${id}"`);
@@ -112,9 +142,55 @@ describe.each(['2027-01-15', '2027-07-15'])('every public page on %s', (day) => 
   });
 
   test('pages with example pictures say so', () => {
-    for (const route of ['/', '/services', '/about']) {
+    for (const route of ['/', '/services', '/services/mowing', '/before-and-after', '/about']) {
       expect(words(html[route]!)).toMatch(/example/i);
       expect(words(html[localHref('fr', route)]!)).toMatch(/exemple/i);
+    }
+  });
+
+  test('only the contact page has the form, and the others lead to it', () => {
+    for (const route of routes) {
+      const isContact = route.endsWith('/contact');
+      expect(html[route]!.includes('id="serviceNeed"'), route).toBe(isContact);
+      if (!isContact) expect(html[route], route).toMatch(/href="(\/fr)?\/contact/);
+    }
+  });
+
+  test('a service page asks the form for its own service, and the form knows it by that name', () => {
+    for (const slug of ['mowing', 'garden-maintenance']) {
+      expect(html[`/services/${slug}`]).toContain(`href="/contact?service=${slug}"`);
+      expect(html[`/fr/services/${slug}`]).toContain(`href="/fr/contact?service=${slug}"`);
+    }
+  });
+
+  test('every service has a page, and the site map lists every page worth finding', async () => {
+    const slugs = (await generateStaticParams()).map(({ slug }) => `/services/${slug}`);
+    expect(Object.keys(PAGES).filter((path) => path.startsWith('/services/'))).toEqual(slugs);
+    const listed = (await sitemap()).map(({ url }) => new URL(url).pathname);
+    const unlisted = ['/thank-you', '/offline', '/404'];
+    expect(new Set(listed)).toEqual(
+      new Set(
+        LANGUAGES.flatMap((lang) =>
+          Object.keys(PAGES)
+            .filter((path) => !unlisted.includes(path))
+            .map((path) => localHref(lang, path)),
+        ),
+      ),
+    );
+  });
+
+  test('only an address without a page goes to the 404 page', () => {
+    const [matcher] = config.matcher;
+    const goes = (path: string) => new RegExp(`^${matcher}$`).test(path);
+    for (const path of Object.keys(PAGES).filter((path) => path !== '/404')) {
+      expect(goes(path), path).toBe(false);
+      expect(goes(localHref('fr', path)), `French ${path}`).toBe(false);
+    }
+    for (const path of ['/admin', '/admin/leads', '/_next/a.js', '/tour/a.avif', '/sw.js']) {
+      expect(goes(path), path).toBe(false);
+    }
+    for (const path of ['/404', '/nope', '/fr/nope', '/aboutt', '/services/a/b', '/wp-login.php']) {
+      expect(goes(path), path).toBe(true);
     }
   });
 
@@ -151,7 +227,8 @@ describe.each(['2027-01-15', '2027-07-15'])('every public page on %s', (day) => 
       const switches = [...html[route]!.matchAll(/<a [^>]*data-keep-place[^>]*>/g)].map(
         ([tag]) => tag,
       );
-      const path = route.replace(/^\/fr(?=\/|$)/, '') || '/';
+      const own = route.replace(/^\/fr(?=\/|$)/, '') || '/';
+      const path = NOWHERE.has(own) ? '/' : own;
       expect(new Set(switches.map((tag) => tag.match(/href="([^"]*)"/)![1]))).toEqual(
         new Set([path, localHref('fr', path)]),
       );

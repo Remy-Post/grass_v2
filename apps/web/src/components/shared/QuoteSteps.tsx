@@ -1,8 +1,9 @@
-import type { ProcessStep } from '@lawnguy/brand';
 import { Container } from './Container';
 import { Section } from './Section';
 
-export function QuoteSteps({ steps, title }: { steps: ProcessStep[]; title: string }) {
+type Props = { title: string; steps: { id: string; title: string; description: string }[] };
+
+export function QuoteSteps({ steps, title }: Props) {
   return (
     <Section labelledBy="steps-title">
       <Container>
@@ -10,13 +11,13 @@ export function QuoteSteps({ steps, title }: { steps: ProcessStep[]; title: stri
           {title}
         </h2>
         <ol className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          {steps.map(({ slug, data }, i) => (
-            <li key={slug} className="border-t-4 border-brand pt-4">
+          {steps.map((step, i) => (
+            <li key={step.id} className="border-t-4 border-brand pt-4">
               <span aria-hidden className="display text-4xl text-brand">
                 {i + 1}
               </span>
-              <h3 className="title mt-3 text-xl">{data.title}</h3>
-              <p className="mt-2 text-ink-soft">{data.description}</p>
+              <h3 className="title mt-3 text-xl">{step.title}</h3>
+              <p className="mt-2 text-ink-soft">{step.description}</p>
             </li>
           ))}
         </ol>

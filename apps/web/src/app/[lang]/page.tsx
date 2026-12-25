@@ -1,40 +1,31 @@
-import { QuoteSection } from '@/components/contact/QuoteSection';
-import { BeforeAfterSection } from '@/components/home/BeforeAfterSection';
 import { ServiceLanes } from '@/components/home/ServiceLanes';
+import { Signposts } from '@/components/home/Signposts';
 import { SpringSpots } from '@/components/home/SpringSpots';
 import { TrustStrip } from '@/components/home/TrustStrip';
-import { FaqSection } from '@/components/shared/FaqSection';
-import { OwnerSection } from '@/components/shared/OwnerSection';
-import { QuoteSteps } from '@/components/shared/QuoteSteps';
+import { QuoteBand } from '@/components/shared/QuoteBand';
 import { Shell } from '@/components/shared/Shell';
+import { StructuredData } from '@/components/shared/StructuredData';
 import { Tour } from '@/components/tour/Tour';
 import { localBusiness } from '@/lib/local-business';
+import { seoWords } from '@/lib/metadata';
 import { publicPage, type LangProps } from '@/lib/public-page';
 import { isSpringSignUpSeason } from '@/lib/season';
 
-const { generateMetadata, siteFor } = publicPage('/', 'home');
+const { generateMetadata, siteFor } = publicPage('/', (lang) => seoWords('home', lang));
 export { generateMetadata };
 
+/** Shows the work, then points to the page that has the answer. */
 export default async function HomePage(props: LangProps) {
   const site = await siteFor(props);
-  const [transformation] = site.transformations;
   return (
     <Shell site={site} path="/">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(localBusiness(site)).replace(/</g, '\\u003c'),
-        }}
-      />
+      <StructuredData data={localBusiness(site)} />
       <Tour {...site} />
       <TrustStrip badges={site.settings.trustBadges} />
       <ServiceLanes {...site} />
-      {transformation ? <BeforeAfterSection data={transformation.data} t={site.t} /> : null}
-      <QuoteSteps steps={site.processSteps} title={site.t.steps.title} />
-      <OwnerSection {...site} />
-      {isSpringSignUpSeason() ? <SpringSpots t={site.t} /> : null}
-      <FaqSection {...site} />
-      <QuoteSection {...site} />
+      <Signposts {...site} />
+      {isSpringSignUpSeason() ? <SpringSpots {...site} /> : null}
+      <QuoteBand {...site} />
     </Shell>
   );
 }

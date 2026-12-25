@@ -4,6 +4,7 @@ import { isSpringSignUpSeason, nextSpring } from '../lib/season.js';
 import {
   ContentItem,
   CONTENT_KINDS,
+  LANGUAGES,
   SiteSettings,
   inFrench,
   settingsInFrench,
@@ -41,7 +42,6 @@ describe('content from the database', () => {
     const settings = SiteSettings.parse(payload().siteSettings);
     const french = settingsInFrench(settings);
     // The form pairs these by position: Remy gets the English, the visitor reads the French.
-    expect(french.quoteServices).toHaveLength(settings.quoteServices.length);
     expect(french.lawnSizes).toHaveLength(settings.lawnSizes.length);
   });
 
@@ -51,8 +51,28 @@ describe('content from the database', () => {
     const [english, french] = [readPayload(edited), readPayload(edited, 'fr')];
     expect(french.faqs[0]!.data.question).toBe('Comment obtenir une soumission?');
     expect(french.faqs[0]!.data.answer).toBe(english.faqs[0]!.data.answer);
-    expect(french.quoteServices[0]).toEqual({ value: 'Lawn mowing', label: 'Tonte de pelouse' });
+    expect(french.quoteServices[0]).toEqual({
+      slug: 'mowing',
+      value: 'Lawn mowing',
+      label: 'Tonte de pelouse',
+    });
     expect(french.settings.phoneHref).toBe(english.settings.phoneHref);
+  });
+
+  test('the quote form offers every service, also after a new name or without a French one', () => {
+    const edited = payload();
+    const mowing = edited.content.services!.find(({ slug }) => slug === 'mowing')!;
+    mowing.data.name = 'Weekly mowing';
+    delete mowing.fr.name;
+    for (const lang of LANGUAGES) {
+      const { services, quoteServices } = readPayload(edited, lang);
+      expect(quoteServices.map(({ slug }) => slug)).toEqual(services.map(({ slug }) => slug));
+      expect(quoteServices).toContainEqual({
+        slug: 'mowing',
+        value: 'Weekly mowing',
+        label: 'Weekly mowing',
+      });
+    }
   });
 
   test('falls back to English when the French does not fit', () => {

@@ -1,19 +1,20 @@
-import { QuoteSection } from '@/components/contact/QuoteSection';
 import { LinkButton } from '@/components/shared/Button';
 import { Container } from '@/components/shared/Container';
 import { OwnerSection } from '@/components/shared/OwnerSection';
 import { PageIntro } from '@/components/shared/PageIntro';
+import { QuoteBand } from '@/components/shared/QuoteBand';
 import { Section } from '@/components/shared/Section';
 import { Shell } from '@/components/shared/Shell';
-import { fill } from '@/lib/i18n';
+import { localHref } from '@/lib/i18n';
+import { seoWords } from '@/lib/metadata';
 import { publicPage, type LangProps } from '@/lib/public-page';
 
-const { generateMetadata, siteFor } = publicPage('/about', 'about');
+const { generateMetadata, siteFor } = publicPage('/about', (lang) => seoWords('about', lang));
 export { generateMetadata };
 
 export default async function AboutPage(props: LangProps) {
   const site = await siteFor(props);
-  const { settings, copy, t } = site;
+  const { copy, lang, t } = site;
   const say = t.about;
   return (
     <Shell site={site} path="/about">
@@ -23,7 +24,7 @@ export default async function AboutPage(props: LangProps) {
         photo="/tour/arrive-after-1600.webp"
         alt={say.photoAlt}
       >
-        <LinkButton href="#quote" variant="accent" size="lg">
+        <LinkButton href={localHref(lang, '/contact')} variant="accent" size="lg">
           {t.freeQuote}
         </LinkButton>
       </PageIntro>
@@ -46,20 +47,7 @@ export default async function AboutPage(props: LangProps) {
         </Container>
       </Section>
 
-      <Section id="service-area" tone="surface" labelledBy="area-title">
-        <Container className="grid gap-6 lg:grid-cols-2 lg:gap-16">
-          <h2 id="area-title" className="display text-3xl sm:text-4xl">
-            {fill(say.area, { area: settings.serviceArea })}
-          </h2>
-          <div className="space-y-4 text-lg text-ink-soft">
-            {say.areaBody.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      <Section labelledBy="photos-title">
+      <Section tone="surface" labelledBy="photos-title">
         <Container className="grid gap-6 lg:grid-cols-2 lg:gap-16">
           <h2 id="photos-title" className="display text-3xl sm:text-4xl">
             {say.pictures}
@@ -68,7 +56,7 @@ export default async function AboutPage(props: LangProps) {
         </Container>
       </Section>
 
-      <QuoteSection {...site} />
+      <QuoteBand {...site} />
     </Shell>
   );
 }

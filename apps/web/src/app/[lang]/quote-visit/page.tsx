@@ -1,18 +1,22 @@
-import { QuoteSection } from '@/components/contact/QuoteSection';
 import { LinkButton } from '@/components/shared/Button';
 import { Container } from '@/components/shared/Container';
 import { PageIntro } from '@/components/shared/PageIntro';
+import { QuoteBand } from '@/components/shared/QuoteBand';
 import { QuoteSteps } from '@/components/shared/QuoteSteps';
 import { Section } from '@/components/shared/Section';
 import { Shell } from '@/components/shared/Shell';
+import { localHref } from '@/lib/i18n';
+import { seoWords } from '@/lib/metadata';
 import { publicPage, type LangProps } from '@/lib/public-page';
 
-const { generateMetadata, siteFor } = publicPage('/quote-visit', 'quoteVisit');
+const { generateMetadata, siteFor } = publicPage('/quote-visit', (lang) =>
+  seoWords('quoteVisit', lang),
+);
 export { generateMetadata };
 
 export default async function QuoteVisitPage(props: LangProps) {
   const site = await siteFor(props);
-  const { copy, t } = site;
+  const { copy, lang, t } = site;
   const say = t.quoteVisit;
   return (
     <Shell site={site} path="/quote-visit">
@@ -22,12 +26,15 @@ export default async function QuoteVisitPage(props: LangProps) {
         photo="/tour/mow-before-1600.webp"
         alt={say.photoAlt}
       >
-        <LinkButton href="#quote" variant="accent" size="lg">
+        <LinkButton href={localHref(lang, '/contact')} variant="accent" size="lg">
           {say.ask}
         </LinkButton>
       </PageIntro>
 
-      <QuoteSteps steps={site.processSteps} title={t.steps.short} />
+      <QuoteSteps
+        title={t.steps}
+        steps={site.processSteps.map(({ slug, data }) => ({ id: slug, ...data }))}
+      />
 
       <Section tone="surface" labelledBy="factors-title">
         <Container className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
@@ -51,7 +58,7 @@ export default async function QuoteVisitPage(props: LangProps) {
         </Container>
       </Section>
 
-      <QuoteSection {...site} />
+      <QuoteBand {...site} />
     </Shell>
   );
 }

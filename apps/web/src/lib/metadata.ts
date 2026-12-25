@@ -18,9 +18,19 @@ export function alternates(lang: Language, path: string): Metadata['alternates']
   };
 }
 
-export function buildMetadata(page: PageKey, path: string, lang: Language): Metadata {
-  const title = seoCopy[lang].titleTags[page];
-  const description = seoCopy[lang].metaDescriptions[page];
+export type PageWords = {
+  title: string;
+  description: string;
+  /** The title already carries the business name. The layout adds it to the others. */
+  whole?: boolean;
+};
+
+/** What search engines and shared links show for a page. */
+export function buildMetadata(
+  { title, description, whole = false }: PageWords,
+  path: string,
+  lang: Language,
+): Metadata {
   const image = {
     url: '/images/share.jpg',
     width: 1200,
@@ -29,8 +39,7 @@ export function buildMetadata(page: PageKey, path: string, lang: Language): Meta
   };
 
   return {
-    // The home title already carries the business name. The layout adds it to the others.
-    title: page === 'home' ? { absolute: title } : title,
+    title: whole ? { absolute: title } : title,
     description,
     alternates: alternates(lang, path),
     openGraph: {
@@ -45,3 +54,10 @@ export function buildMetadata(page: PageKey, path: string, lang: Language): Meta
     twitter: { card: 'summary_large_image', title, description, images: [image] },
   };
 }
+
+/** The words for the main pages are in website.json. */
+export const seoWords = (page: PageKey, lang: Language): PageWords => ({
+  title: seoCopy[lang].titleTags[page],
+  description: seoCopy[lang].metaDescriptions[page],
+  whole: page === 'home',
+});

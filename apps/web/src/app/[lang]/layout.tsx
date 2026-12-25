@@ -1,9 +1,13 @@
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { LANGUAGES } from '@lawnguy/brand';
+import { HelpProvider } from '@/components/shared/Trouble';
 import { archivo } from '@/lib/font';
-import { HTML_LANG, isLanguage } from '@/lib/i18n';
+import { getTextHref } from '@/lib/contact-href';
+import { HTML_LANG, isLanguage, localHref } from '@/lib/i18n';
+import { NAV_MOTION_SCRIPT } from '@/lib/nav-motion';
 import { PAGE_MOTION_SCRIPT, SPECULATION_RULES } from '@/lib/page-motion';
+import { getSite } from '@/lib/site-content';
 import { THEME_SCRIPT } from '@/lib/theme';
 import '../../styles/globals.css';
 
@@ -26,12 +30,19 @@ export const viewport: Viewport = {
 
 export const generateStaticParams = () => LANGUAGES.map((lang) => ({ lang }));
 
+/** Keeps the offline page ready (app/sw.js). It waits until the page is done, so it never slows one down. */
+const OFFLINE_SCRIPT =
+  process.env.NODE_ENV === 'production'
+    ? "navigator.serviceWorker&&addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))"
+    : '';
+
 type Props = { children: React.ReactNode; params: Promise<{ lang: string }> };
 
 /** next.config.ts sends /services here as /en/services. French pages keep their /fr. */
 export default async function PublicLayout({ children, params }: Props) {
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
+  const { settings, t } = await getSite(lang);
   // The scripts set the theme and the tour mode on <html> before React starts.
   return (
     <html lang={HTML_LANG[lang]} className={archivo.variable} suppressHydrationWarning>
@@ -40,8 +51,20 @@ export default async function PublicLayout({ children, params }: Props) {
         <link rel="expect" href="#page-end" blocking="render" />
       </head>
       <body className="min-h-screen bg-bg text-ink antialiased">
-        <script dangerouslySetInnerHTML={{ __html: `${THEME_SCRIPT};${PAGE_MOTION_SCRIPT}` }} />
-        {children}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `${THEME_SCRIPT};${NAV_MOTION_SCRIPT};${PAGE_MOTION_SCRIPT};${OFFLINE_SCRIPT}`,
+          }}
+        />
+        <HelpProvider
+          help={{
+            text: { ...t.trouble, home: t.missing.home, textRemy: t.textRemy },
+            homeHref: localHref(lang, '/'),
+            textHref: getTextHref(settings, t),
+          }}
+        >
+          {children}
+        </HelpProvider>
         <span id="page-end" hidden />
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: SPECULATION_RULES }} />
       </body>

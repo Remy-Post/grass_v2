@@ -56,10 +56,26 @@ English pages live at `/services`, French ones at `/fr/services`. Both come from
 
 ## Pages and motion
 
+Every page has one purpose, and what it is about is told there and nowhere else. `website.json` lists the pages with
+their purpose under `siteArchitecture`. The quote form is only on the contact page; a link with `?service=mowing` picks
+that service in it. The form goes to `/thank-you`.
+
 Every page is its own document, with plain links. `apps/web/src/lib/page-motion.ts` and `styles/motion.css` make the
 changes between them smooth with the browser's own view transitions. Browsers without them, and visitors who ask for
-less motion, get normal links. The mower at the bottom of the pages is in `components/mown`. The admin setting that
-turns it off is still called `footerDotAnimation`.
+less motion, get normal links. The nav is a small pill that unfolds under a mouse (`lib/nav-motion.ts`); touch screens
+get the full-screen menu. The mower at the bottom of the pages is in `components/mown`. The admin setting that turns it
+off is still called `footerDotAnimation`.
+
+Pages for when something is off:
+
+- **Not found:** `app/[lang]/404`. `middleware.ts` sends every address without a page there, so a new page has to be
+  added to its list. A test compares the two.
+- **Something went wrong:** `app/[lang]/error.tsx`, and `app/global-error.tsx` when even the layout fails
+- **Offline:** `app/[lang]/offline`, kept in the browser by the service worker in `app/sw.js`
+- **Restarting after a deploy:** `infra/updating.html`, which Caddy shows while the site does not answer
+
+Site photos come in ready-made sizes (`components/shared/Photo.tsx`). A new photo in `public/tour` needs the same set:
+`-480`, `-1080`, `-1600` and `-2560` in AVIF, and `-480` and `-1600` in WebP.
 
 ## Quote requests
 

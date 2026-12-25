@@ -24,7 +24,7 @@ export function SiteMenu({ top, links, text, children }: Props) {
   useEffect(() => {
     // Going back to this page should not find the menu still open.
     window.addEventListener('pagehide', close);
-    const wide = window.matchMedia('(min-width: 64rem)');
+    const wide = window.matchMedia('(min-width: 64rem) and (hover: hover) and (pointer: fine)');
     wide.addEventListener('change', close);
     return () => {
       window.removeEventListener('pagehide', close);
@@ -41,7 +41,7 @@ export function SiteMenu({ top, links, text, children }: Props) {
         onClick={open}
         aria-haspopup="dialog"
         aria-label={text.open}
-        className={`${button} lg:hidden`}
+        className={`${button} roomy:hidden`}
       >
         <Icon name="Menu" size={24} />
       </button>

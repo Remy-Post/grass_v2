@@ -37,6 +37,17 @@ lawnguybradford.ca {
 	handle {
 		reverse_proxy lawnguy-web:3000
 	}
+
+	# While the site restarts after a deploy, visitors see a page that says so and tries again by itself.
+	handle_errors 502 503 504 {
+		root * /srv/sites/lawnguy/current
+		rewrite * /updating.html
+		header Cache-Control "no-store"
+		header Retry-After "10"
+		file_server {
+			status 503
+		}
+	}
 }
 
 www.lawnguybradford.ca {

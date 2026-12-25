@@ -8,6 +8,8 @@
 export function pageMotion() {
   const KEPT_PLACE = 'lawnguy-place';
   const root = document.documentElement;
+  /** The photo inside the link that was clicked last. It turns into the photo at the top of the next page. */
+  let clicked: Element | null = null;
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const targetOf = (hash: string) => document.getElementById(decodeURIComponent(hash.slice(1)));
 
@@ -16,10 +18,15 @@ export function pageMotion() {
    * name, so it turns into the next photo. Text gets two, so the old fades where it stood.
    */
   const nameMoving = (side: 'leaving' | 'arriving' | '') => {
-    for (const element of document.querySelectorAll<HTMLElement>('[data-move]')) {
+    const picked = side === 'leaving' ? clicked : null;
+    for (const element of document.querySelectorAll<HTMLElement>('[data-move], [data-photo]')) {
       const { top, bottom } = element.getBoundingClientRect();
-      const name = element.dataset.move === 'copy' ? `copy-${side}` : 'photo';
-      element.style.viewTransitionName = side && bottom > 0 && top < innerHeight ? name : '';
+      const moves = element.dataset.move;
+      const name = moves === 'copy' ? `copy-${side}` : 'photo';
+      // Two elements with one name would call off the whole transition.
+      const takesPart = moves === 'copy' || (picked ? element === picked : Boolean(moves));
+      element.style.viewTransitionName =
+        side && takesPart && bottom > 0 && top < innerHeight ? name : '';
     }
   };
 
@@ -120,6 +127,7 @@ export function pageMotion() {
       return;
     const link = (event.target as Element).closest<HTMLAnchorElement | SVGAElement>('a[href]');
     if (!link) return;
+    clicked = link.querySelector('[data-photo]');
 
     if ('keepPlace' in link.dataset) {
       keepPlace((link as HTMLAnchorElement).pathname);

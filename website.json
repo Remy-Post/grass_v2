@@ -28,75 +28,73 @@
     "Paid pesticide/weed/grub/pest treatment claims unless licensing is verified"
   ],
   "siteArchitecture": {
-    "structure": "Mini multi-page",
+    "structure": "Multi-page. Every page has one purpose, and its content is told there and nowhere else.",
     "primaryPages": [
       {
         "route": "/",
         "name": "Home",
-        "purpose": "Show the work with a scroll tour of one yard, then get the visitor to ask for a quote.",
+        "purpose": "Show the work with a scroll tour of one yard, then point to the page that has the answer.",
         "sections": [
           "Yard tour",
           "Services",
-          "Before and after",
-          "How a quote works",
-          "Owner note",
+          "Where to next",
           "Spring sign-up (winter only)",
-          "FAQ",
-          "Quote form"
+          "Quote band"
         ]
       },
       {
         "route": "/services",
         "name": "Services",
-        "purpose": "Walk service by service through the problems customers recognize and the clean result Remy provides.",
+        "purpose": "Help a visitor pick a job.",
+        "sections": ["Service pictures", "Season by season", "Quote band"]
+      },
+      {
+        "route": "/services/[slug]",
+        "name": "One service",
+        "purpose": "Everything about one job.",
         "sections": [
-          "Problem-first service scroll",
-          "Mowing core",
-          "Edges and trimming",
-          "Leaf cleanup",
-          "Seasonal cleanup",
-          "Seeding and fertilizing",
-          "Garden maintenance",
-          "Hidden/unavailable services note",
-          "Quote CTA"
+          "Before and after",
+          "What you get",
+          "How often, price, best time, good to know",
+          "Other jobs",
+          "Quote band"
         ]
+      },
+      {
+        "route": "/before-and-after",
+        "name": "Before and after",
+        "purpose": "Let the pictures talk.",
+        "sections": ["One yard, one visit", "Every job", "Quote band"]
+      },
+      {
+        "route": "/quote-visit",
+        "name": "Quote visit",
+        "purpose": "Explain why the price comes after a look at the yard.",
+        "sections": ["Steps", "What changes the price", "Quote band"]
       },
       {
         "route": "/about",
         "name": "About",
-        "purpose": "Make the business feel personal and trustworthy without overexplaining Remy's age.",
-        "sections": [
-          "Owner photo and note",
-          "Why Bradford",
-          "Service standards",
-          "How photos and reviews will be built",
-          "Contact CTA"
-        ]
+        "purpose": "Show who does the work and what people can count on.",
+        "sections": ["Owner note", "Standards", "About the pictures", "Quote band"]
+      },
+      {
+        "route": "/service-area",
+        "name": "Service area",
+        "purpose": "Say where Remy works and why only there.",
+        "sections": ["What it means for you", "Just outside", "Quote band"]
+      },
+      {
+        "route": "/faq",
+        "name": "FAQ",
+        "purpose": "Answer questions.",
+        "sections": ["Questions", "Ask your own", "Quote band"]
       },
       {
         "route": "/contact",
         "name": "Contact",
-        "purpose": "Give people a direct way to text or email and collect a short quote request.",
-        "sections": [
-          "Text-first CTA",
-          "Short quote-helper form",
-          "Evening/weekend quote visits",
-          "Service area",
-          "FAQ snippets"
-        ]
-      },
-      {
-        "route": "/quote-visit",
-        "name": "Quote Visit",
-        "replaces": "/pricing",
-        "purpose": "Explain why pricing is quoted after seeing the yard instead of using instant prices.",
-        "sections": [
-          "No instant price promise",
-          "What affects a quote",
-          "First appointment quote flow",
-          "Overgrown-yard note",
-          "Text for quote CTA"
-        ]
+        "purpose": "Get the request in. The only page with the form.",
+        "sections": ["Quote form", "Read more first"]
       }
     ],
     "navigation": [
@@ -105,18 +103,23 @@
         "href": "/services"
       },
       {
-        "label": "About",
-        "href": "/about"
+        "label": "Before and after",
+        "href": "/before-and-after"
       },
       {
-        "label": "Quote Visit",
+        "label": "Quote visit",
         "href": "/quote-visit"
+      },
+      {
+        "label": "About",
+        "href": "/about"
       },
       {
         "label": "Contact",
         "href": "/contact"
       }
-    ]
+    ],
+    "supportPages": ["/thank-you", "/terms", "/privacy", "/partner", "/offline", "404", "error"]
   },
   "siteSettings": {
     "businessName": "The Lawn Guy Bradford",
@@ -166,20 +169,7 @@
         "label": "Missed a spot? Fixed within 48 hours"
       }
     ],
-    "quoteServices": [
-      "Lawn mowing",
-      "Trimming and edging",
-      "Leaf cleanup",
-      "Seasonal cleanup",
-      "Seeding and fertilizing",
-      "Garden maintenance"
-    ],
-    "lawnSizes": [
-      "Small",
-      "Medium",
-      "Large",
-      "Not sure"
-    ],
+    "lawnSizes": ["Small", "Medium", "Large", "Not sure"],
     "processSeamlessScroll": true,
     "footerDotAnimation": true,
     "fr": {
@@ -212,20 +202,7 @@
           "label": "Un oubli? Corrigé dans les 48 heures"
         }
       ],
-      "quoteServices": [
-        "Tonte de pelouse",
-        "Taille et bordures",
-        "Ramassage des feuilles",
-        "Nettoyage saisonnier",
-        "Ensemencement et engrais",
-        "Entretien des plates-bandes"
-      ],
-      "lawnSizes": [
-        "Petite",
-        "Moyenne",
-        "Grande",
-        "Pas certain"
-      ]
+      "lawnSizes": ["Petite", "Moyenne", "Grande", "Pas certain"]
     }
   },
   "contentCollections": {
@@ -244,29 +221,42 @@
         }
       },
       {
-        "title": "About",
-        "slug": "about",
+        "title": "Before and after",
+        "slug": "before-and-after",
         "enabled": true,
-        "order": 20,
+        "order": 15,
         "data": {
-          "label": "About",
-          "href": "/about"
+          "label": "Before and after",
+          "href": "/before-and-after"
         },
         "fr": {
-          "label": "À propos"
+          "label": "Avant et après"
         }
       },
       {
         "title": "Quote Visit",
         "slug": "quote-visit",
         "enabled": true,
-        "order": 30,
+        "order": 20,
         "data": {
           "label": "Quote visit",
           "href": "/quote-visit"
         },
         "fr": {
           "label": "La visite"
+        }
+      },
+      {
+        "title": "About",
+        "slug": "about",
+        "enabled": true,
+        "order": 35,
+        "data": {
+          "label": "About",
+          "href": "/about"
+        },
+        "fr": {
+          "label": "À propos"
         }
       },
       {
@@ -351,14 +341,7 @@
           "beforeImageSrc": "/tour/edge-before-1600.webp",
           "afterImageSrc": "/tour/edge-after-1600.webp",
           "itemImageSrc": "/tour/edge-after-1600.webp",
-          "reviewKeywords": [
-            "edge",
-            "edging",
-            "trim",
-            "trimming",
-            "clean edges",
-            "walkways"
-          ],
+          "reviewKeywords": ["edge", "edging", "trim", "trimming", "clean edges", "walkways"],
           "problem": "The lawn is cut, but the edges still look shaggy.",
           "result": "Straight, sharp lines where people look first.",
           "quoteNote": "Trimming is part of every standard mow. Edging is priced after I see it."
@@ -396,13 +379,7 @@
           "beforeImageSrc": "/tour/leaves-before-1600.webp",
           "afterImageSrc": "/tour/leaves-after-1600.webp",
           "itemImageSrc": "/tour/leaves-after-1600.webp",
-          "reviewKeywords": [
-            "leaf",
-            "leaves",
-            "fall cleanup",
-            "yard cleanup",
-            "debris"
-          ],
+          "reviewKeywords": ["leaf", "leaves", "fall cleanup", "yard cleanup", "debris"],
           "problem": "Leaves are piling up and smothering the grass.",
           "result": "A clear lawn that can breathe before winter.",
           "quoteNote": "The price depends on how many leaves there are and where they go."
@@ -529,13 +506,7 @@
           "beforeImageSrc": "/tour/garden-before-1600.webp",
           "afterImageSrc": "/tour/garden-after-1600.webp",
           "itemImageSrc": "/tour/garden-after-1600.webp",
-          "reviewKeywords": [
-            "garden",
-            "garden maintenance",
-            "beds",
-            "tidy",
-            "yard care"
-          ],
+          "reviewKeywords": ["garden", "garden maintenance", "beds", "tidy", "yard care"],
           "problem": "The beds are taking over and the front looks untidy.",
           "result": "Neat beds, without a big landscaping bill.",
           "quoteNote": "Light work only. I leave the big landscaping to landscapers."
@@ -563,18 +534,12 @@
           "name": "Weed treatment",
           "icon": "ShieldX",
           "price": 0,
-          "includes": [
-            "Hidden until Ontario licensing and product-label compliance are confirmed"
-          ],
+          "includes": ["Hidden until Ontario licensing and product-label compliance are confirmed"],
           "freq": "Not advertised at launch",
           "beforeImageSrc": "/images/services/weed-before.png",
           "afterImageSrc": "/images/services/weed-after.png",
           "itemImageSrc": "/images/service-items/weed-item.png",
-          "reviewKeywords": [
-            "weed",
-            "weeds",
-            "weed control"
-          ],
+          "reviewKeywords": ["weed", "weeds", "weed control"],
           "problem": "Customers may ask about weeds.",
           "result": "Discuss lawn-health concerns during the quote visit without advertising unverified pesticide treatment.",
           "quoteNote": "Do not publish as an active paid treatment unless licensing is verified."
@@ -1231,21 +1196,11 @@
         "order": 20,
         "data": {
           "title": "Company",
-          "links": [
-            "About",
-            "Quote visit",
-            "Service area",
-            "Contact"
-          ]
+          "links": ["Before and after", "Quote visit", "About", "Service area", "Contact"]
         },
         "fr": {
           "title": "Entreprise",
-          "links": [
-            "À propos",
-            "La visite",
-            "Secteur desservi",
-            "Contact"
-          ]
+          "links": ["Avant et après", "La visite", "À propos", "Secteur desservi", "Contact"]
         }
       },
       {
@@ -1259,8 +1214,9 @@
             "FAQ",
             "If it rains",
             "Before a visit",
-            "Who made this website",
-            "Privacy"
+            "Terms",
+            "Privacy",
+            "Who made this website"
           ]
         },
         "fr": {
@@ -1269,8 +1225,9 @@
             "Questions fréquentes",
             "S’il pleut",
             "Avant une visite",
-            "Qui a fait ce site",
-            "Confidentialité"
+            "Conditions",
+            "Confidentialité",
+            "Qui a fait ce site"
           ]
         }
       }
@@ -1292,10 +1249,6 @@
       "headline": "One person. One town.",
       "body": "The Lawn Guy Bradford is me, Remy. I keep lawns neat in Bradford West Gwillimbury, and I keep it simple to deal with me."
     },
-    "contact": {
-      "headline": "Let's take a look at your yard.",
-      "body": "Use the form, or text me your address and a few photos."
-    },
     "quoteVisit": {
       "headline": "I look first. Then I give you a price.",
       "body": "A price without seeing the yard is a guess. A short visit means the number I text you is the right one."
@@ -1315,10 +1268,6 @@
     "about": {
       "headline": "Une personne. Une ville.",
       "body": "The Lawn Guy Bradford, c’est moi, Remy. Je garde les pelouses soignées à Bradford West Gwillimbury, et je garde les choses simples."
-    },
-    "contact": {
-      "headline": "Allons voir votre terrain.",
-      "body": "Utilisez le formulaire, ou envoyez-moi par texto votre adresse et quelques photos."
     },
     "quoteVisit": {
       "headline": "Je regarde d’abord. Ensuite, je donne un prix.",

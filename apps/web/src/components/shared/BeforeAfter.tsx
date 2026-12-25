@@ -1,10 +1,10 @@
 'use client';
 
-import Image from 'next/image';
 import { ChevronsLeftRight } from 'lucide-react';
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { cn } from '@/lib/cn';
 import { calculateViewportScrollProgress } from '@/lib/scroll-motion';
+import { Photo } from './Photo';
 
 type Props = {
   /** What the two pictures show, for people who cannot see them */
@@ -18,6 +18,10 @@ type Props = {
   sizes?: string;
   /** Moves the divider while the page scrolls, until the visitor takes over */
   followScroll?: boolean;
+  /** For a comparison at the top of a page */
+  eager?: boolean;
+  /** Its proportions and corners */
+  shape?: string;
   className?: string;
 };
 
@@ -31,6 +35,8 @@ export function BeforeAfter({
   sliderLabel,
   sizes = '(min-width: 1024px) 60vw, 100vw',
   followScroll = false,
+  eager = false,
+  shape = 'aspect-video rounded-lg',
   className,
 }: Props) {
   const figureRef = useRef<HTMLElement>(null);
@@ -69,23 +75,21 @@ export function BeforeAfter({
     };
   }, [followScroll]);
 
+  // The nav covers the top of a photo on large screens, the chat button the bottom on phones.
   const label =
-    'pointer-events-none absolute top-3 rounded-sm bg-turf/85 px-2.5 py-1 text-sm font-semibold text-paper';
+    'pointer-events-none absolute top-3 lg:bottom-3 lg:top-auto rounded-sm bg-turf/85 px-2.5 py-1 text-sm font-semibold text-paper';
   return (
     <figure
       ref={figureRef}
       style={{ '--reveal': '50%' } as CSSProperties}
-      className={cn(
-        'group relative aspect-video overflow-hidden rounded-lg bg-surface-alt',
-        className,
-      )}
+      className={cn('group relative overflow-hidden bg-surface-alt', shape, className)}
     >
-      <Image src={afterSrc} alt={alt} fill sizes={sizes} className="object-cover" />
+      <Photo src={afterSrc} alt={alt} sizes={sizes} eager={eager} />
       <div
         className="absolute inset-0"
         style={{ clipPath: 'inset(0 calc(100% - var(--reveal)) 0 0)' }}
       >
-        <Image src={beforeSrc} alt="" fill sizes={sizes} className="object-cover" />
+        <Photo src={beforeSrc} alt="" sizes={sizes} eager={eager} />
       </div>
       <span className={cn(label, 'left-3')}>{beforeLabel}</span>
       <span className={cn(label, 'right-3')}>{afterLabel}</span>

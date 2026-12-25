@@ -1,37 +1,40 @@
 import { QuoteSection } from '@/components/contact/QuoteSection';
-import { LinkButton } from '@/components/shared/Button';
-import { FaqSection } from '@/components/shared/FaqSection';
-import { PageIntro } from '@/components/shared/PageIntro';
+import { Container } from '@/components/shared/Container';
+import { Section } from '@/components/shared/Section';
 import { Shell } from '@/components/shared/Shell';
-import { getTextHref, hasPublicPhoneNumber } from '@/lib/contact-href';
-import { fill } from '@/lib/i18n';
+import { localHref } from '@/lib/i18n';
+import { seoWords } from '@/lib/metadata';
 import { publicPage, type LangProps } from '@/lib/public-page';
 
-const { generateMetadata, siteFor } = publicPage('/contact', 'contact');
+const { generateMetadata, siteFor } = publicPage('/contact', (lang) => seoWords('contact', lang));
 export { generateMetadata };
 
+/** The one page with the form, and the form comes first. */
 export default async function ContactPage(props: LangProps) {
   const site = await siteFor(props);
-  const { settings, copy, t } = site;
+  const { lang, t } = site;
   return (
     <Shell site={site} path="/contact">
-      <PageIntro
-        title={copy.contact.headline}
-        body={copy.contact.body}
-        photo="/tour/edge-after-1600.webp"
-        alt={t.contact.photoAlt}
-      >
-        <LinkButton href="#quote" variant="accent" size="lg">
-          {t.contact.form}
-        </LinkButton>
-        <LinkButton href={getTextHref(settings, t)} variant="on-photo" size="lg">
-          {hasPublicPhoneNumber(settings)
-            ? fill(t.contact.text, { phone: settings.phoneDisplay })
-            : t.emailRemy}
-        </LinkButton>
-      </PageIntro>
       <QuoteSection {...site} />
-      <FaqSection {...site} />
+      <Section labelledBy="first-title" className="py-14 sm:py-20">
+        <Container className="grid gap-6 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+          <h2 id="first-title" className="display text-3xl">
+            {t.contact.first}
+          </h2>
+          <ul className="border-t border-line">
+            {t.contact.links.map(({ href, title }) => (
+              <li key={href} className="border-b border-line">
+                <a
+                  href={localHref(lang, href)}
+                  className="title block py-4 text-xl transition-colors hover:text-brand"
+                >
+                  {title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </Section>
     </Shell>
   );
 }
