@@ -49,6 +49,8 @@ export default async function PublicLayout({ children, params }: Props) {
       <head>
         {/* Browsers that know this wait for the whole page before they show it, so a transition has its target. */}
         <link rel="expect" href="#page-end" blocking="render" />
+        {/* Counts visits without cookies, on our own server. Caddy serves /_a/ (infra/Caddyfile). */}
+        {process.env.NODE_ENV === 'production' && <script defer src="/_a/a.js" />}
       </head>
       <body className="min-h-screen bg-bg text-ink antialiased">
         <script

@@ -358,7 +358,7 @@ export const fr: Messages = {
     title: 'Confidentialité',
     description: 'Ce que The Lawn Guy Bradford fait des renseignements que vous envoyez.',
     intro:
-      'Je demande seulement ce qu’il me faut pour m’occuper de votre terrain. Dernière mise à jour de cette page : 24 décembre 2026.',
+      'Je demande seulement ce qu’il me faut pour m’occuper de votre terrain. Dernière mise à jour de cette page : 26 décembre 2026.',
     parts: [
       {
         title: 'Ce que je recueille',
@@ -371,6 +371,10 @@ export const fr: Messages = {
       {
         title: 'Qui d’autre les traite',
         body: 'Votre demande est gardée sur un serveur que je gère. Elle m’est envoyée par courriel. Si vous avez donné une adresse courriel, le site vous confirme que votre demande est arrivée. Un outil d’IA peut lire votre demande pour m’aider à écrire une réponse, et je vérifie cette réponse avant l’envoi.',
+      },
+      {
+        title: 'Comment je compte les visites',
+        body: 'Le site compte les visites avec son propre logiciel, sur le serveur que je gère, sans témoins (cookies). Il note les pages que vous ouvrez, le site d’où vous venez, votre région, votre type d’appareil et ce sur quoi vous appuyez, mais pas ce que vous écrivez. Votre adresse Internet sert seulement à trouver votre région et à vous compter une fois par jour. Elle n’est pas gardée avec le compte. Les comptes sont effacés après 25 mois. Si votre navigateur envoie le signal Global Privacy Control, vous n’êtes pas compté.',
       },
       {
         title: 'Ce qui reste dans votre navigateur',
