@@ -18,6 +18,20 @@ lawnguybradford.ca {
 		file_server
 	}
 
+	# Visitor statistics (analytics.postscripts.digital): the script and the visits it sends. No cookies.
+	handle /_a/* {
+		request_body {
+			max_size 8KB
+		}
+		reverse_proxy unix//srv/sites/analytics/run/collect/collect.sock {
+			header_up X-Real-IP {remote_host}
+			header_up -X-Forwarded-For
+			header_up -X-Forwarded-Host
+			header_up -Forwarded
+			header_up -Cookie
+		}
+	}
+
 	# Only the public API is reachable from outside. The admin panel calls /api/admin over the Docker network.
 	@api path /api/public/* /api/health
 	handle @api {

@@ -359,7 +359,7 @@ export const en = {
     title: 'Privacy',
     description: 'What The Lawn Guy Bradford does with the details you send.',
     intro:
-      'I only ask for what I need to look after your yard. This page was last updated on December 24, 2026.',
+      'I only ask for what I need to look after your yard. This page was last updated on December 26, 2026.',
     parts: [
       {
         title: 'What I collect',
@@ -372,6 +372,10 @@ export const en = {
       {
         title: 'Who else handles it',
         body: 'Your request is stored on a server I run. It is sent to me by email. If you gave an email address, the site sends you a note that your request arrived. An AI tool may read your request to help me write a reply, and I check that reply before it goes to you.',
+      },
+      {
+        title: 'How I count visits',
+        body: 'The site counts visits with its own software, on the server I run, without cookies. It notes the pages you open, the site you came from, your region, your type of device and what you press, but not what you type. Your internet address is only used to find your region and to count you once a day. It is not kept with the count. Counts are deleted after 25 months. If your browser sends the Global Privacy Control signal, you are not counted.',
       },
       {
         title: 'What stays in your browser',
